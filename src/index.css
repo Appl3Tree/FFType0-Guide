@@ -10,6 +10,8 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+
   /* Light Theme — Rubrum Classified Military Archive */
   --bg-ground: #efe8da;
   --bg-dossier: #f9f5ec;
@@ -50,6 +52,8 @@
 }
 
 .dark {
+  color-scheme: dark;
+
   /* Dark Default — Akademeia War Room Obsidian */
   --bg-ground: #0c0d11;
   --bg-dossier: #14161d;
@@ -108,6 +112,27 @@
     background-color: var(--bg-ground);
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
+  }
+
+  select option {
+    background-color: var(--bg-dossier);
+    color: var(--text-primary);
+  }
+
+  /* Keep hidden auth helper iframes completely off-screen under strict style-src 'self' CSP */
+  iframe[src*='/__/auth/iframe'] {
+    position: fixed;
+    left: -9999px;
+    top: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  input[type='search']::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
   }
 
   :focus-visible {
