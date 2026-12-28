@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Final Fantasy Type-0 HD — Orience Military-Academy Crimson Codex Theme
+   Dark Default: Akademeia Command Obsidian + Vermilion Bird Crimson & Brass
+   Light Mode:   Dominion Rubrum Classified Archive Parchment + Ink & Crimson
+   Zero backdrop-filter on content panels (prevents native <select> occlusion).
+   ========================================================================== */
+
+:root {
+  /* Light Theme — Rubrum Classified Military Archive */
+  --bg-ground: #efe8da;
+  --bg-dossier: #f9f5ec;
+  --bg-elevated: #f3ecde;
+  --bg-inset: #e8dfcd;
+  --bg-rail: #e5dcc9;
+  --scrim: rgba(18, 14, 16, 0.62);
+
+  --text-primary: #17151a;
+  --text-secondary: #3b353e;
+  --text-muted: #5a525e;
+
+  --border-subtle: #c8bc9f;
+  --border-brass: #9e7425;
+  --border-control: #786a52; /* >= 3.6:1 non-text contrast against archive surfaces */
+
+  /* Vermilion Bird Crimson (Primary Dominion Accent) */
+  --accent-crimson: #9f1b28;
+  --accent-crimson-strong: #85121d;
+  --accent-crimson-soft: #f6e0e3;
+  --accent-crimson-ink: #ffffff;
+
+  /* Cadet Command Brass / Gold (Free Time, S-Rank, SPP) */
+  --accent-brass: #8a5e10;
+  --accent-brass-strong: #6e4806;
+  --accent-brass-soft: #f5ebd2;
+  --accent-brass-ink: #ffffff;
+
+  /* Militesi / Lorican Tactical Steel (Bestiary, RTS, Airship) */
+  --accent-steel: #274f78;
+  --accent-steel-strong: #1c3d5e;
+  --accent-steel-soft: #dfeaf5;
+
+  /* Crystal / Phantoma Emerald (Cleared, Verified, Eidolon) */
+  --accent-crystal: #17694f;
+  --accent-crystal-strong: #0f523d;
+  --accent-crystal-soft: #d9efe7;
+}
+
+.dark {
+  /* Dark Default — Akademeia War Room Obsidian */
+  --bg-ground: #0c0d11;
+  --bg-dossier: #14161d;
+  --bg-elevated: #1b1e28;
+  --bg-inset: #101218;
+  --bg-rail: #11131a;
+  --scrim: rgba(5, 6, 9, 0.78);
+
+  --text-primary: #f2ece1;
+  --text-secondary: #c9c0b2;
+  --text-muted: #9b9286;
+
+  --border-subtle: #2c3040;
+  --border-brass: #a87e30;
+  --border-control: #6e758d; /* >= 3.6:1 non-text contrast on dark surfaces */
+
+  /* Vermilion Bird Crimson */
+  --accent-crimson: #d93848;
+  --accent-crimson-strong: #f05a68;
+  --accent-crimson-soft: rgba(217, 56, 72, 0.16);
+  --accent-crimson-ink: #ffffff;
+
+  /* Cadet Command Brass */
+  --accent-brass: #d4a246;
+  --accent-brass-strong: #e8be6c;
+  --accent-brass-soft: rgba(212, 162, 70, 0.15);
+  --accent-brass-ink: #12100b;
+
+  /* Tactical Steel */
+  --accent-steel: #689cd2;
+  --accent-steel-strong: #92bce6;
+  --accent-steel-soft: rgba(104, 156, 210, 0.16);
+
+  /* Phantoma Emerald */
+  --accent-crystal: #3ab38a;
+  --accent-crystal-strong: #67d1ac;
+  --accent-crystal-soft: rgba(58, 179, 138, 0.16);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-ground);
+    color: var(--text-primary);
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-ground);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-brass);
+    outline-offset: 2px;
+  }
+}
+
+/* Architectural Military Dossier Plates — sharp 2px beveled corners, engraved rules */
+.t0-dossier {
+  background-color: var(--bg-dossier);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+}
+
+.t0-brass-rule {
+  border-top: 2px solid var(--accent-crimson);
+  box-shadow: inset 0 1px 0 var(--border-brass);
+}
+
+.t0-inset {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+}
+
+.t0-touch {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Controls — strict >= 44px touch target & AA non-text border contrast */
+.t0-control {
+  background-color: var(--bg-inset);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  border-radius: 2px;
+  min-height: 44px;
+}
+
+.t0-control:focus {
+  border-color: var(--accent-crimson);
+}
+
+/* Buttons */
+.t0-btn-primary {
+  background-color: var(--accent-crimson);
+  color: var(--accent-crimson-ink);
+  border: 1px solid var(--accent-crimson-strong);
+  border-radius: 2px;
+  font-weight: 700;
+  transition: filter 120ms ease, background-color 120ms ease;
+}
+
+.t0-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.t0-btn-ghost {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  border-radius: 2px;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.t0-btn-ghost:hover:not(:disabled) {
+  border-color: var(--accent-crimson);
+}
+
+.t0-btn-active {
+  background-color: var(--accent-crimson-soft);
+  color: var(--accent-crimson-strong);
+  border: 1px solid var(--accent-crimson);
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+/* Left-Docked Akademeia Command Rail Item */
+.t0-rail-item {
+  border-left: 3px solid transparent;
+  color: var(--text-secondary);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.t0-rail-item:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.t0-rail-item[aria-current='page'] {
+  background-color: var(--accent-crimson-soft);
+  border-left-color: var(--accent-crimson);
+  color: var(--accent-crimson-strong);
+  font-weight: 700;
+}
+
+/* Classification Badges */
+.t0-badge-crimson {
+  background-color: var(--accent-crimson-soft);
+  color: var(--accent-crimson-strong);
+  border: 1px solid var(--accent-crimson);
+}
+
+.t0-badge-brass {
+  background-color: var(--accent-brass-soft);
+  color: var(--accent-brass-strong);
+  border: 1px solid var(--border-brass);
+}
+
+.t0-badge-steel {
+  background-color: var(--accent-steel-soft);
+  color: var(--accent-steel-strong);
+  border: 1px solid var(--accent-steel);
+}
+
+.t0-badge-crystal {
+  background-color: var(--accent-crystal-soft);
+  color: var(--accent-crystal-strong);
+  border: 1px solid var(--accent-crystal);
+}
+
+.t0-badge-muted {
+  background-color: var(--bg-inset);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Tactical Callout Strips */
+.t0-callout-crimson {
+  background-color: var(--accent-crimson-soft);
+  border-left: 3px solid var(--accent-crimson);
+  border-top: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 2px;
+}
+
+.t0-callout-brass {
+  background-color: var(--accent-brass-soft);
+  border-left: 3px solid var(--accent-brass);
+  border-top: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 2px;
+}
+
+.t0-callout-steel {
+  background-color: var(--accent-steel-soft);
+  border-left: 3px solid var(--accent-steel);
+  border-top: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 2px;
+}
+
+.t0-callout-crystal {
+  background-color: var(--accent-crystal-soft);
+  border-left: 3px solid var(--accent-crystal);
+  border-top: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 2px;
+}
