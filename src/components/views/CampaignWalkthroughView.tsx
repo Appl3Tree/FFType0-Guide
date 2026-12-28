@@ -1,0 +1,1381 @@
+import { memo, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  AlertTriangle,
+  Award,
+  Bookmark,
+  BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  Clock,
+  Compass,
+  Eye,
+  EyeOff,
+  Flame,
+  Gem,
+  GraduationCap,
+  ListChecks,
+  ShieldAlert,
+  Skull,
+  Sparkles,
+  Swords,
+  Users,
+} from 'lucide-react';
+import { CAMPAIGN_WALKTHROUGH } from '../../data/campaignWalkthrough';
+import { CHAPTER_META } from '../../data/chapterMeta';
+import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { cleanSpoilerText, safeTitle, scrollAndFocusElement } from '../../lib/spoiler';
+import { ALL_SCOPES, type ValidNoteKey } from '../../lib/storage';
+import type {
+  AchievementEntry,
+  BestiaryEntry,
+  Ch8MissableScene,
+  EidolonEntry,
+  EndgameMilestoneEntry,
+  ExpertTrialEntry,
+  GuidePlatform,
+  GuidePreferences,
+  LcieCrystalEntry,
+  MoglinLectureEntry,
+  RecruitEntry,
+  TaskEntry,
+  WalkthroughStep,
+} from '../../types/guide';
+import { ScopeFilterBar } from '../ui/scopeFilter';
+import { matchesScope } from '../ui/scopeUtils';
+import { ScratchpadBox } from '../ui/ScratchpadBox';
+import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
+import { T0Checkbox } from '../ui/T0Checkbox';
+import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
+import {
+  ACHIEVEMENT_BY_ID,
+  BESTIARY_BY_ID,
+  CH8_SCENE_BY_ID,
+  CRYSTAL_BY_ID,
+  EIDOLON_BY_ID,
+  ENDGAME_BY_ID,
+  LECTURE_BY_ID,
+  RECRUIT_BY_ID,
+  TASK_BY_ID,
+  TRIAL_BY_ID,
+} from './catalogMaps';
+import {
+  AchievementDossierBody,
+  BestiaryDossierBody,
+  CrystalDossierBody,
+  EidolonDossierBody,
+  EndgameDossierBody,
+  TaskDossierBody,
+  TrialDossierBody,
+} from './entryBodies';
+
+interface CampaignWalkthroughViewProps {
+  pendingNav: NavigationRequest | null;
+  onConsumeNav: () => void;
+}
+
+const CHAPTER_NOTE_KEYS: readonly ValidNoteKey[] = [
+  'ch-1',
+  'ch-2',
+  'ch-3',
+  'ch-4',
+  'ch-5',
+  'ch-6',
+  'ch-7',
+  'ch-8',
+];
+
+const EMPTY_STEPS: readonly WalkthroughStep[] = [];
+
+const STEP_BY_ID: ReadonlyMap<string, WalkthroughStep> = (() => {
+  const map = new Map<string, WalkthroughStep>();
+  for (const step of CAMPAIGN_WALKTHROUGH) {
+    map.set(step.id, step);
+  }
+  return map;
+})();
+
+const STEPS_BY_CHAPTER: ReadonlyMap<number, readonly WalkthroughStep[]> = (() => {
+  const grouped = new Map<number, WalkthroughStep[]>();
+  for (const step of CAMPAIGN_WALKTHROUGH) {
+    const existing = grouped.get(step.chapter);
+    if (existing) {
+      existing.push(step);
+    } else {
+      grouped.set(step.chapter, [step]);
+    }
+  }
+  return grouped;
+})();
+
+const STEP_KIND_META: Record<
+  WalkthroughStep['kind'],
+  { label: string; badgeClass: string; borderClass: string }
+> = {
+  mission: {
+    label: 'Story Mission',
+    badgeClass: 't0-badge-crimson',
+    borderClass: 'border-l-[var(--accent-crimson)]',
+  },
+  freetime: {
+    label: 'Free Time',
+    badgeClass: 't0-badge-brass',
+    borderClass: 'border-l-[var(--accent-brass)]',
+  },
+  'code-crimson': {
+    label: 'Code Crimson (NG+)',
+    badgeClass: 't0-badge-crimson',
+    borderClass: 'border-l-[var(--accent-crimson-strong)]',
+  },
+  rts: {
+    label: 'RTS Sortie',
+    badgeClass: 't0-badge-steel',
+    borderClass: 'border-l-[var(--accent-steel)]',
+  },
+  finale: {
+    label: 'Finale',
+    badgeClass: 't0-badge-crimson',
+    borderClass: 'border-l-[var(--accent-crimson-strong)]',
+  },
+};
+
+function resolveLinkedEntries<T>(
+  ids: readonly string[] | undefined,
+  lookup: ReadonlyMap<string, T>,
+): T[] {
+  if (!ids || ids.length === 0) return [];
+  const results: T[] = [];
+  for (const id of ids) {
+    const item = lookup.get(id);
+    if (item !== undefined) {
+      results.push(item);
+    }
+  }
+  return results;
+}
+
+interface InlineDossierDisclosureProps {
+  title: string;
+  icon: ReactNode;
+  doneCount: number;
+  totalCount: number;
+  accent?: 'default' | 'crimson' | 'brass' | 'crystal';
+  children: () => ReactNode;
+}
+
+function InlineDossierDisclosure({
+  title,
+  icon,
+  doneCount,
+  totalCount,
+  accent = 'default',
+  children,
+}: InlineDossierDisclosureProps) {
+  const [open, setOpen] = useState(false);
+  const allDone = totalCount > 0 && doneCount >= totalCount;
+
+  const wrapperClass =
+    accent === 'crimson'
+      ? 'rounded-[2px] border border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)]'
+      : 't0-inset';
+
+  const countBadgeClass = allDone
+    ? 't0-badge-crystal'
+    : accent === 'crimson'
+      ? 't0-badge-crimson'
+      : accent === 'brass'
+        ? 't0-badge-brass'
+        : accent === 'crystal'
+          ? 't0-badge-crystal'
+          : 't0-badge-steel';
+
+  return (
+    <details
+      open={open}
+      onToggle={(e) => setOpen(e.currentTarget.open)}
+      className={wrapperClass}
+    >
+      <summary className="t0-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-bold text-[var(--text-primary)] [&::-webkit-details-marker]:hidden">
+        <span className="inline-flex min-w-0 items-center gap-2">
+          <span className="shrink-0" aria-hidden="true">
+            {icon}
+          </span>
+          <span className="truncate">{title}</span>
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-2">
+          <span
+            className={`rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${countBadgeClass}`}
+          >
+            {doneCount}/{totalCount}
+          </span>
+          {open ? (
+            <ChevronDown className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
+          ) : (
+            <ChevronRight className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
+          )}
+        </span>
+      </summary>
+
+      {open && (
+        <div className="space-y-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-dossier)] p-3">
+          {children()}
+        </div>
+      )}
+    </details>
+  );
+}
+
+interface WalkthroughStepCardProps {
+  step: WalkthroughStep;
+  checkedMap: Record<string, true>;
+  isStepChecked: boolean;
+  isBookmarked: boolean;
+  spoilerSafe: boolean;
+  platform: GuidePlatform;
+  onToggleChecked: (id: string) => void;
+  onToggleBookmark: (chapter: number, stepId: string, currentlyBookmarked: boolean) => void;
+}
+
+const WalkthroughStepCard = memo(function WalkthroughStepCard({
+  step,
+  checkedMap,
+  isStepChecked,
+  isBookmarked,
+  spoilerSafe,
+  platform,
+  onToggleChecked,
+  onToggleBookmark,
+}: WalkthroughStepCardProps) {
+  const kindMeta = STEP_KIND_META[step.kind];
+  const safeStepTitle = safeTitle(step.title, step.spoilerSafeTitle, spoilerSafe);
+
+  const linkedBestiary = useMemo<BestiaryEntry[]>(
+    () => resolveLinkedEntries(step.linkedBestiaryIds, BESTIARY_BY_ID),
+    [step.linkedBestiaryIds],
+  );
+  const linkedTrials = useMemo<ExpertTrialEntry[]>(
+    () => resolveLinkedEntries(step.linkedTrialIds, TRIAL_BY_ID),
+    [step.linkedTrialIds],
+  );
+  const linkedTasks = useMemo<TaskEntry[]>(
+    () => resolveLinkedEntries(step.linkedTaskIds, TASK_BY_ID),
+    [step.linkedTaskIds],
+  );
+  const linkedLectures = useMemo<MoglinLectureEntry[]>(
+    () => resolveLinkedEntries(step.linkedLectureIds, LECTURE_BY_ID),
+    [step.linkedLectureIds],
+  );
+  const linkedRecruits = useMemo<RecruitEntry[]>(
+    () => resolveLinkedEntries(step.linkedRecruitIds, RECRUIT_BY_ID),
+    [step.linkedRecruitIds],
+  );
+  const linkedCh8Scenes = useMemo<Ch8MissableScene[]>(
+    () => resolveLinkedEntries(step.linkedCh8SceneIds, CH8_SCENE_BY_ID),
+    [step.linkedCh8SceneIds],
+  );
+  const linkedCrystals = useMemo<LcieCrystalEntry[]>(
+    () => resolveLinkedEntries(step.linkedCrystalIds, CRYSTAL_BY_ID),
+    [step.linkedCrystalIds],
+  );
+  const linkedEidolons = useMemo<EidolonEntry[]>(
+    () => resolveLinkedEntries(step.linkedEidolonIds, EIDOLON_BY_ID),
+    [step.linkedEidolonIds],
+  );
+  const linkedEndgame = useMemo<EndgameMilestoneEntry[]>(
+    () => resolveLinkedEntries(step.linkedEndgameIds, ENDGAME_BY_ID),
+    [step.linkedEndgameIds],
+  );
+  const linkedAchievements = useMemo<AchievementEntry[]>(
+    () =>
+      resolveLinkedEntries(step.linkedAchievementIds, ACHIEVEMENT_BY_ID).filter((ach) =>
+        ach.platforms.includes(platform),
+      ),
+    [step.linkedAchievementIds, platform],
+  );
+
+  const pt1Lectures = useMemo(
+    () => linkedLectures.filter((lec) => lec.playthrough === 'PT1'),
+    [linkedLectures],
+  );
+  const ngLectures = useMemo(
+    () => linkedLectures.filter((lec) => lec.playthrough === 'NG+'),
+    [linkedLectures],
+  );
+
+  const countDone = (items: readonly { id: string }[]): number => {
+    let n = 0;
+    for (const item of items) {
+      if (checkedMap[item.id]) n += 1;
+    }
+    return n;
+  };
+
+  const trackableBestiary = useMemo(
+    () => linkedBestiary.filter((entry) => !entry.lookupOnly),
+    [linkedBestiary],
+  );
+
+  const hasLinkedDossiers =
+    linkedCh8Scenes.length > 0 ||
+    linkedTrials.length > 0 ||
+    linkedTasks.length > 0 ||
+    linkedLectures.length > 0 ||
+    linkedRecruits.length > 0 ||
+    linkedCrystals.length > 0 ||
+    linkedEidolons.length > 0 ||
+    linkedEndgame.length > 0 ||
+    linkedBestiary.length > 0 ||
+    linkedAchievements.length > 0;
+
+  return (
+    <article
+      id={step.id}
+      tabIndex={-1}
+      className={`t0-dossier scroll-mt-36 border-l-[3px] p-4 focus:outline-none sm:p-5 ${
+        isStepChecked ? 'border-l-[var(--accent-crystal)]' : kindMeta.borderClass
+      }`}
+    >
+      {/* Card Header */}
+      <div className="flex items-start gap-2.5">
+        <T0Checkbox
+          checked={isStepChecked}
+          onChange={() => onToggleChecked(step.id)}
+          ariaLabel={`Mark step ${step.order} complete: ${safeStepTitle}`}
+        />
+
+        <div className="min-w-0 flex-1 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="t0-badge-muted rounded-[2px] px-2 py-0.5 font-mono text-xs font-bold tabular-nums">
+                Step {String(step.order).padStart(2, '0')}
+              </span>
+              <span
+                className={`rounded-[2px] px-2 py-0.5 text-xs font-bold ${kindMeta.badgeClass}`}
+              >
+                {kindMeta.label}
+              </span>
+              {step.recommendedLevel && (
+                <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 font-mono text-xs font-semibold">
+                  {step.recommendedLevel}
+                </span>
+              )}
+              {(step.freeTimeLabel || step.freeTimeHours !== undefined) && (
+                <span className="t0-badge-brass inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 font-mono text-xs font-semibold">
+                  <Clock className="h-3 w-3" aria-hidden="true" />
+                  <span>{step.freeTimeLabel ?? `${step.freeTimeHours}h`}</span>
+                </span>
+              )}
+              {isStepChecked && (
+                <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-mono text-xs font-bold">
+                  Cleared
+                </span>
+              )}
+            </div>
+
+            <button
+              type="button"
+              aria-pressed={isBookmarked}
+              aria-label={`Bookmark Step ${step.order}: ${safeStepTitle}`}
+              onClick={() => onToggleBookmark(step.chapter, step.id, isBookmarked)}
+              className={`t0-touch inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold ${
+                isBookmarked ? 't0-btn-active' : 't0-btn-ghost'
+              }`}
+            >
+              <Bookmark className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span aria-hidden="true">{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
+            </button>
+          </div>
+
+          <h3 className="text-[var(--text-primary)]">
+            <SpoilerRevealTitle
+              safeText={step.spoilerSafeTitle}
+              realText={step.title}
+              itemLabel={`Step ${step.order}`}
+              className="font-codex text-base font-bold leading-snug sm:text-lg"
+            />
+          </h3>
+        </div>
+      </div>
+
+      {/* Prominent Crimson Warning Banner */}
+      {step.warningBanner && (
+        <div className="t0-callout-crimson mt-3.5 flex items-start gap-2.5 p-3 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
+          <AlertTriangle
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
+            aria-hidden="true"
+          />
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
+              Critical Cutoff Warning
+            </p>
+            <p className="mt-0.5 font-medium">
+              <SpoilerText text={step.warningBanner} />
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Step Summary */}
+      <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+        <SpoilerText text={step.summary} />
+      </p>
+
+      {/* Numbered Tactical Objectives */}
+      <div className="mt-4 space-y-2">
+        <h4 className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
+          <ListChecks className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Tactical Objectives</span>
+        </h4>
+        <ol className="space-y-1.5">
+          {step.objectives.map((objective, idx) => (
+            <li
+              key={idx}
+              className="t0-inset flex items-start gap-2.5 px-3 py-2 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm"
+            >
+              <span className="mt-0.5 shrink-0 font-mono text-[11px] font-bold tabular-nums text-[var(--accent-crimson-strong)]">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span>
+                <SpoilerText text={objective} />
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {/* Field Tactics Callout */}
+      {step.tactics && (
+        <div className="t0-callout-steel mt-3.5 p-3 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
+          <p>
+            <span className="font-bold text-[var(--accent-steel-strong)]">Field Tactics: </span>
+            <SpoilerText text={step.tactics} />
+          </p>
+        </div>
+      )}
+
+      {/* Zero-Redirect Inline Collapsible Dossiers */}
+      {hasLinkedDossiers && (
+        <div className="mt-4 space-y-2 border-t border-[var(--border-subtle)] pt-3.5">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+            Inline Step Dossiers — Check Off Directly Without Leaving This Chapter
+          </p>
+
+          {/* 1. Ch. 8 PT1-Mandatory Missable Scenes (Crimson Framed) */}
+          {linkedCh8Scenes.length > 0 && (
+            <InlineDossierDisclosure
+              title="Ch. 8 PT1-Mandatory Rubicus Scenes"
+              icon={
+                <ShieldAlert className="h-4 w-4 text-[var(--accent-crimson-strong)]" />
+              }
+              doneCount={countDone(linkedCh8Scenes)}
+              totalCount={linkedCh8Scenes.length}
+              accent="crimson"
+            >
+              {() =>
+                linkedCh8Scenes.map((scene) => {
+                  const sceneDone = Boolean(checkedMap[scene.id]);
+                  const cleanTitle = cleanSpoilerText(scene.annalsTitle, spoilerSafe);
+                  return (
+                    <div
+                      key={scene.id}
+                      className="t0-callout-crimson flex items-start gap-2.5 p-3"
+                    >
+                      <T0Checkbox
+                        checked={sceneDone}
+                        onChange={() => onToggleChecked(scene.id)}
+                        ariaLabel={`Mark Chapter 8 Playthrough 1 scene viewed: ${scene.npc} — ${cleanTitle}`}
+                      />
+                      <div className="min-w-0 flex-1 space-y-1 text-xs">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold uppercase">
+                            PT1 Mandatory · 0h
+                          </span>
+                          <span className="font-bold text-[var(--text-primary)]">
+                            {scene.npc} · {scene.location}
+                          </span>
+                          <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-semibold">
+                            {scene.reward}
+                          </span>
+                        </div>
+                        <p className="font-codex text-sm font-bold text-[var(--text-primary)]">
+                          &ldquo;
+                          <SpoilerText text={scene.annalsTitle} />
+                          &rdquo;
+                        </p>
+                        <p className="leading-relaxed text-[var(--text-secondary)]">
+                          <SpoilerText text={scene.hdWarning} />
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })
+              }
+            </InlineDossierDisclosure>
+          )}
+
+          {/* 2. Expert Trials */}
+          {linkedTrials.length > 0 && (
+            <InlineDossierDisclosure
+              title="Expert Trials"
+              icon={<Swords className="h-4 w-4 text-[var(--accent-crimson-strong)]" />}
+              doneCount={countDone(linkedTrials)}
+              totalCount={linkedTrials.length}
+              accent="default"
+            >
+              {() =>
+                linkedTrials.map((trial) => {
+                  const done = Boolean(checkedMap[trial.id]);
+                  const cleanName = cleanSpoilerText(trial.name, spoilerSafe);
+                  return (
+                    <div
+                      key={trial.id}
+                      className="t0-inset flex items-start gap-2.5 p-3"
+                    >
+                      <T0Checkbox
+                        checked={done}
+                        onChange={() => onToggleChecked(trial.id)}
+                        ariaLabel={`Mark Expert Trial complete: ${cleanName}`}
+                      />
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <p className="font-codex text-sm font-bold text-[var(--text-primary)]">
+                          <SpoilerText text={trial.name} />
+                        </p>
+                        <TrialDossierBody trial={trial} />
+                      </div>
+                    </div>
+                  );
+                })
+              }
+            </InlineDossierDisclosure>
+          )}
+
+          {/* 3. Tasks */}
+          {linkedTasks.length > 0 && (
+            <InlineDossierDisclosure
+              title="Akademeia & Town Tasks"
+              icon={<Compass className="h-4 w-4 text-[var(--accent-brass-strong)]" />}
+              doneCount={countDone(linkedTasks)}
+              totalCount={linkedTasks.length}
+              accent="brass"
+            >
+              {() =>
+                linkedTasks.map((task) => {
+                  const done = Boolean(checkedMap[task.id]);
+                  const cleanName = cleanSpoilerText(task.name, spoilerSafe);
+                  return (
+                    <div
+                      key={task.id}
+                      className="t0-inset flex items-start gap-2.5 p-3"
+                    >
+                      <T0Checkbox
+                        checked={done}
+                        onChange={() => onToggleChecked(task.id)}
+                        ariaLabel={`Mark Task complete: ${cleanName}`}
+                      />
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <p className="font-codex text-sm font-bold text-[var(--text-primary)]">
+                          <SpoilerText text={task.name} />
+                        </p>
+                        <TaskDossierBody task={task} />
+                      </div>
+                    </div>
+                  );
+                })
+              }
+            </InlineDossierDisclosure>
+          )}
+
+          {/* 4. Moglin Lectures (PT1 & NG+) */}
+          {linkedLectures.length > 0 && (
+            <InlineDossierDisclosure
+              title="Moglin Lectures (Playthrough 1 & New Game+)"
+              icon={<GraduationCap className="h-4 w-4 text-[var(--accent-brass-strong)]" />}
+              doneCount={countDone(linkedLectures)}
+              totalCount={linkedLectures.length}
+              accent="brass"
+            >
+              {() => (
+                <div className="space-y-3">
+                  {pt1Lectures.length > 0 && (
+                    <div className="space-y-1.5">
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
+                        Playthrough 1 Lectures ({countDone(pt1Lectures)}/{pt1Lectures.length})
+                      </p>
+                      <div className="grid gap-1.5 sm:grid-cols-2">
+                        {pt1Lectures.map((lec) => {
+                          const done = Boolean(checkedMap[lec.id]);
+                          return (
+                            <div
+                              key={lec.id}
+                              className="t0-inset flex items-center gap-2 p-2 text-xs"
+                            >
+                              <T0Checkbox
+                                checked={done}
+                                onChange={() => onToggleChecked(lec.id)}
+                                ariaLabel={`Mark Playthrough 1 Moglin lecture ${lec.code} complete`}
+                              />
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="t0-badge-brass rounded-[2px] px-1.5 py-0.5 font-mono font-bold">
+                                    {lec.code}
+                                  </span>
+                                  {lec.isSpellUnlock && (
+                                    <span className="t0-badge-crystal rounded-[2px] px-1.5 py-0.5 font-bold">
+                                      Spell Unlock
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="mt-1 text-[var(--text-primary)]">
+                                  <SpoilerText text={lec.reward} />
+                                </p>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {ngLectures.length > 0 && (
+                    <div className="space-y-1.5">
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
+                        New Game+ Upgraded Lectures ({countDone(ngLectures)}/{ngLectures.length})
+                      </p>
+                      <div className="grid gap-1.5 sm:grid-cols-2">
+                        {ngLectures.map((lec) => {
+                          const done = Boolean(checkedMap[lec.id]);
+                          return (
+                            <div
+                              key={lec.id}
+                              className="t0-inset flex items-center gap-2 p-2 text-xs"
+                            >
+                              <T0Checkbox
+                                checked={done}
+                                onChange={() => onToggleChecked(lec.id)}
+                                ariaLabel={`Mark New Game+ Moglin lecture ${lec.code} complete`}
+                              />
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="t0-badge-crimson rounded-[2px] px-1.5 py-0.5 font-mono font-bold">
+                                    {lec.code}
+                                  </span>
+                                  <span className="t0-badge-muted rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-semibold">
+                                    NG+
+                                  </span>
+                                </div>
+                                <p className="mt-1 text-[var(--text-primary)]">
+                                  <SpoilerText text={lec.reward} />
+                                </p>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </InlineDossierDisclosure>
+          )}
+
+          {/* 5. Class Zero Recruits */}
+          {linkedRecruits.length > 0 && (
+            <InlineDossierDisclosure
+              title="Class Zero Recruits"
+              icon={<Users className="h-4 w-4 text-[var(--accent-crystal-strong)]" />}
+              doneCount={countDone(linkedRecruits)}
+              totalCount={linkedRecruits.length}
+              accent="crystal"
+            >
+              {() =>
+                linkedRecruits.map((recruit) => {
+                  const done = Boolean(checkedMap[recruit.id]);
+                  return (
+                    <div
+                      key={recruit.id}
+                      className="t0-inset flex items-start gap-2.5 p-3 text-xs"
+                    >
+                      <T0Checkbox
+                        checked={done}
+                        onChange={() => onToggleChecked(recruit.id)}
+                        ariaLabel={`Mark Class Zero recruit complete: ${recruit.name}`}
+                      />
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-codex text-sm font-bold text-[var(--text-primary)]">
+                            {recruit.name}
+                          </span>
+                          <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-semibold">
+                            Class Zero Recruit
+                          </span>
+                        </div>
+                        <p className="leading-relaxed text-[var(--text-secondary)]">
+                          <span className="font-semibold text-[var(--text-primary)]">
+                            Route:{' '}
+                          </span>
+                          <SpoilerText text={recruit.stepsSummary} />
+                        </p>
+                        <p className="leading-relaxed text-[var(--accent-crystal-strong)]">
+                          <span className="font-semibold text-[var(--text-primary)]">
+                            Reward:{' '}
+                          </span>
+                          <SpoilerText text={recruit.finalReward} />
+                        </p>
+                        {recruit.ch8SceneTitle && (
+                          <p className="text-[11px] font-semibold text-[var(--accent-crimson-strong)]">
+                            Ch. 8 PT1 Farewell Scene: &ldquo;
+                            <SpoilerText text={recruit.ch8SceneTitle} />
+                            &rdquo;
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })
+              }
+            </InlineDossierDisclosure>
+          )}
+
+          {/* 6. l'Cie Crystals */}
+          {linkedCrystals.length > 0 && (
+            <InlineDossierDisclosure
+              title="l'Cie Crystals"
+              icon={<Gem className="h-4 w-4 text-[var(--accent-crystal-strong)]" />}
+              doneCount={countDone(linkedCrystals)}
+              totalCount={linkedCrystals.length}
+              accent="crystal"
+            >
+              {() =>
+                linkedCrystals.map((crystal) => {
+                  const done = Boolean(checkedMap[crystal.id]);
+                  const realTitle = crystal.name.endsWith("'s")
+                    ? `l'Cie ${crystal.name} Crystal`
+                    : `l'Cie ${crystal.name}'s Crystal`;
+                  const safeName = safeTitle(realTitle, crystal.spoilerSafeName, spoilerSafe);
+                  return (
+                    <div
+                      key={crystal.id}
+                      className="t0-inset flex items-start gap-2.5 p-3"
+                    >
+                      <T0Checkbox
+                        checked={done}
+                        onChange={() => onToggleChecked(crystal.id)}
+                        ariaLabel={`Mark l'Cie Crystal collected: ${safeName}`}
+                      />
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <p className="text-[var(--text-primary)]">
+                          <SpoilerRevealTitle
+                            safeText={crystal.spoilerSafeName}
+                            realText={realTitle}
+                            itemLabel={`Crystal #${crystal.number}`}
+                            className="font-codex text-sm font-bold"
+                          />
+                        </p>
+                        <CrystalDossierBody crystal={crystal} />
+                      </div>
+                    </div>
+                  );
+                })
+              }
+            </InlineDossierDisclosure>
+          )}
+
+          {/* 7. Eidolons */}
+          {linkedEidolons.length > 0 && (
+            <InlineDossierDisclosure
+              title="Eidolons"
+              icon={<Flame className="h-4 w-4 text-[var(--accent-crimson-strong)]" />}
+              doneCount={countDone(linkedEidolons)}
+              totalCount={linkedEidolons.length}
+              accent="default"
+            >
+              {() =>
+                linkedEidolons.map((eidolon) => {
+                  const done = Boolean(checkedMap[eidolon.id]);
+                  const cleanName = cleanSpoilerText(eidolon.name, spoilerSafe);
+                  return (
+                    <div
+                      key={eidolon.id}
+                      className="t0-inset flex items-start gap-2.5 p-3"
+                    >
+                      <T0Checkbox
+                        checked={done}
+                        onChange={() => onToggleChecked(eidolon.id)}
+                        ariaLabel={`Mark Eidolon unlocked: ${cleanName}`}
+                      />
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <p className="font-codex text-sm font-bold text-[var(--text-primary)]">
+                          <SpoilerText text={eidolon.name} />
+                        </p>
+                        <EidolonDossierBody eidolon={eidolon} />
+                      </div>
+                    </div>
+                  );
+                })
+              }
+            </InlineDossierDisclosure>
+          )}
+
+          {/* 8. Endgame Milestones */}
+          {linkedEndgame.length > 0 && (
+            <InlineDossierDisclosure
+              title="Endgame Milestones"
+              icon={<Sparkles className="h-4 w-4 text-[var(--accent-brass-strong)]" />}
+              doneCount={countDone(linkedEndgame)}
+              totalCount={linkedEndgame.length}
+              accent="brass"
+            >
+              {() =>
+                linkedEndgame.map((milestone) => {
+                  const done = Boolean(checkedMap[milestone.id]);
+                  const safeMilestoneTitle = safeTitle(
+                    milestone.title,
+                    milestone.spoilerSafeTitle,
+                    spoilerSafe,
+                  );
+                  return (
+                    <div
+                      key={milestone.id}
+                      className="t0-inset flex items-start gap-2.5 p-3"
+                    >
+                      <T0Checkbox
+                        checked={done}
+                        onChange={() => onToggleChecked(milestone.id)}
+                        ariaLabel={`Mark endgame milestone complete: ${safeMilestoneTitle}`}
+                      />
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <p className="text-[var(--text-primary)]">
+                          <SpoilerRevealTitle
+                            safeText={milestone.spoilerSafeTitle}
+                            realText={milestone.title}
+                            itemLabel={safeMilestoneTitle}
+                            className="font-codex text-sm font-bold"
+                          />
+                        </p>
+                        <EndgameDossierBody milestone={milestone} />
+                      </div>
+                    </div>
+                  );
+                })
+              }
+            </InlineDossierDisclosure>
+          )}
+
+          {/* 9. Rubicus Bestiary */}
+          {linkedBestiary.length > 0 && (
+            <InlineDossierDisclosure
+              title="Rubicus Bestiary Targets"
+              icon={<Skull className="h-4 w-4 text-[var(--accent-steel-strong)]" />}
+              doneCount={countDone(trackableBestiary)}
+              totalCount={trackableBestiary.length}
+              accent="default"
+            >
+              {() =>
+                linkedBestiary.map((entry) => {
+                  const done = Boolean(checkedMap[entry.id]);
+                  const safeName = safeTitle(entry.name, entry.spoilerSafeName, spoilerSafe);
+                  return (
+                    <div
+                      key={entry.id}
+                      className="t0-inset flex items-start gap-2.5 p-3"
+                    >
+                      {!entry.lookupOnly ? (
+                        <T0Checkbox
+                          checked={done}
+                          onChange={() => onToggleChecked(entry.id)}
+                          ariaLabel={`Log Rubicus bestiary entry: ${safeName}`}
+                        />
+                      ) : (
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-[var(--accent-steel-strong)]"
+                        >
+                          <Skull className="h-4 w-4" />
+                        </span>
+                      )}
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <p className="text-[var(--text-primary)]">
+                          <SpoilerRevealTitle
+                            safeText={entry.spoilerSafeName}
+                            realText={entry.name}
+                            itemLabel={safeName}
+                            className="font-codex text-sm font-bold"
+                          />
+                        </p>
+                        <BestiaryDossierBody entry={entry} />
+                      </div>
+                    </div>
+                  );
+                })
+              }
+            </InlineDossierDisclosure>
+          )}
+
+          {/* 10. Trophies & Achievements (Filtered by active platform) */}
+          {linkedAchievements.length > 0 && (
+            <InlineDossierDisclosure
+              title="Trophies & Achievements"
+              icon={<Award className="h-4 w-4 text-[var(--accent-brass-strong)]" />}
+              doneCount={countDone(linkedAchievements)}
+              totalCount={linkedAchievements.length}
+              accent="brass"
+            >
+              {() =>
+                linkedAchievements.map((ach) => {
+                  const done = Boolean(checkedMap[ach.id]);
+                  const cleanName = cleanSpoilerText(ach.name, spoilerSafe);
+                  return (
+                    <div
+                      key={ach.id}
+                      className="t0-inset flex items-start gap-2.5 p-3"
+                    >
+                      <T0Checkbox
+                        checked={done}
+                        onChange={() => onToggleChecked(ach.id)}
+                        ariaLabel={`Mark trophy or achievement earned: ${cleanName}`}
+                      />
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <p className="font-codex text-sm font-bold text-[var(--text-primary)]">
+                          <SpoilerText text={ach.name} />
+                        </p>
+                        <AchievementDossierBody ach={ach} />
+                      </div>
+                    </div>
+                  );
+                })
+              }
+            </InlineDossierDisclosure>
+          )}
+        </div>
+      )}
+    </article>
+  );
+});
+
+export function CampaignWalkthroughView({
+  pendingNav,
+  onConsumeNav,
+}: CampaignWalkthroughViewProps) {
+  const {
+    state,
+    toggleChecked,
+    setActiveChapter,
+    setRouteBookmark,
+    setHideCompleted,
+    toggleScope,
+    updatePreferences,
+  } = useGuideProgress();
+
+  const {
+    activeChapter,
+    activeScopes,
+    hideCompleted,
+    routeBookmark,
+    spoilerSafe,
+    platform,
+  } = state.preferences;
+
+  // Handle cross-view navigation requests (chapter switch + step anchor),
+  // automatically revealing hideCompleted or scope-folded steps before focusing.
+  useEffect(() => {
+    if (!pendingNav || pendingNav.view !== 'walkthrough') return;
+
+    const targetStep = pendingNav.anchorId ? STEP_BY_ID.get(pendingNav.anchorId) : undefined;
+    const requestedChapter =
+      targetStep?.chapter ??
+      (pendingNav.chapter !== undefined && pendingNav.chapter >= 1 && pendingNav.chapter <= 8
+        ? pendingNav.chapter
+        : undefined);
+
+    const needsChapterSwitch =
+      requestedChapter !== undefined && requestedChapter !== activeChapter;
+    const needsUnhide =
+      targetStep !== undefined && hideCompleted && Boolean(state.checked[targetStep.id]);
+    const needsScopeExpand =
+      targetStep !== undefined && !matchesScope(targetStep.scopes, activeScopes);
+
+    if (needsChapterSwitch || needsUnhide || needsScopeExpand) {
+      const patch: Partial<GuidePreferences> = {};
+      if (needsChapterSwitch && requestedChapter !== undefined) {
+        patch.activeChapter = requestedChapter;
+      }
+      if (needsUnhide) {
+        patch.hideCompleted = false;
+      }
+      if (needsScopeExpand) {
+        patch.activeScopes = [...ALL_SCOPES];
+      }
+      updatePreferences(patch);
+      return;
+    }
+
+    const anchorTarget = pendingNav.anchorId ?? 'walkthrough-chapter-banner';
+    return scheduleAnchorFocus(anchorTarget, onConsumeNav, {
+      fallbackId: 'walkthrough-chapter-banner',
+    });
+  }, [
+    pendingNav,
+    activeChapter,
+    hideCompleted,
+    activeScopes,
+    state.checked,
+    updatePreferences,
+    onConsumeNav,
+  ]);
+
+  const chapterMeta = CHAPTER_META[activeChapter - 1] ?? CHAPTER_META[0];
+  const chapterSteps = STEPS_BY_CHAPTER.get(activeChapter) ?? EMPTY_STEPS;
+
+  const chapterStatsByNumber = useMemo(() => {
+    const stats = new Map<number, { done: number; total: number }>();
+    for (const ch of CHAPTER_META) {
+      const steps = STEPS_BY_CHAPTER.get(ch.chapter) ?? EMPTY_STEPS;
+      let done = 0;
+      for (const s of steps) {
+        if (state.checked[s.id]) done += 1;
+      }
+      stats.set(ch.chapter, { done, total: steps.length });
+    }
+    return stats;
+  }, [state.checked]);
+
+  const currentChapterStats = chapterStatsByNumber.get(activeChapter) ?? {
+    done: 0,
+    total: chapterSteps.length,
+  };
+
+  const scopeMatchedSteps = useMemo(
+    () => chapterSteps.filter((step) => matchesScope(step.scopes, activeScopes)),
+    [chapterSteps, activeScopes],
+  );
+
+  const visibleSteps = useMemo(() => {
+    if (!hideCompleted) return scopeMatchedSteps;
+    return scopeMatchedSteps.filter((step) => !state.checked[step.id]);
+  }, [scopeMatchedSteps, hideCompleted, state.checked]);
+
+  const hiddenClearedCount = scopeMatchedSteps.length - visibleSteps.length;
+  const hiddenScopeCount = chapterSteps.length - scopeMatchedSteps.length;
+
+  const handleResetScopes = useCallback(() => {
+    updatePreferences({ activeScopes: [...ALL_SCOPES] });
+  }, [updatePreferences]);
+
+  const handleToggleBookmark = useCallback(
+    (chapter: number, stepId: string, currentlyBookmarked: boolean) => {
+      setRouteBookmark(currentlyBookmarked ? '' : `ch-${chapter}:${stepId}`);
+    },
+    [setRouteBookmark],
+  );
+
+  const chapterNoteKey = CHAPTER_NOTE_KEYS[activeChapter - 1] ?? 'ch-1';
+
+  return (
+    <div className="space-y-5">
+      {/* Top Chapter 1–8 Tactical Selector Bar */}
+      <section className="t0-dossier t0-brass-rule p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
+          <div className="flex items-center gap-2">
+            <BookOpen
+              className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
+              aria-hidden="true"
+            />
+            <h1 className="font-codex text-lg font-bold tracking-wide text-[var(--text-primary)] sm:text-xl">
+              Campaign Walkthrough
+            </h1>
+          </div>
+          <span className="font-mono text-xs font-semibold text-[var(--text-muted)]">
+            Select Chapter 1–8 · 32 Sequential Steps
+          </span>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Campaign chapter selector"
+          className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-8"
+        >
+          {CHAPTER_META.map((ch) => {
+            const isActive = ch.chapter === activeChapter;
+            const stat = chapterStatsByNumber.get(ch.chapter) ?? { done: 0, total: 0 };
+            const isChDone = stat.total > 0 && stat.done >= stat.total;
+
+            return (
+              <button
+                key={ch.chapter}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveChapter(ch.chapter)}
+                className={`t0-touch flex flex-col items-start justify-center px-2.5 py-2 text-left text-xs ${
+                  isActive ? 't0-btn-active' : 't0-btn-ghost'
+                }`}
+              >
+                <div className="flex w-full items-center justify-between gap-1">
+                  <span className="font-mono font-bold">{ch.shortLabel}</span>
+                  <span
+                    className={`font-mono text-[10px] tabular-nums ${
+                      isChDone
+                        ? 'font-bold text-[var(--accent-crystal-strong)]'
+                        : 'text-[var(--text-muted)]'
+                    }`}
+                  >
+                    {stat.done}/{stat.total}
+                  </span>
+                </div>
+                <span className="mt-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+                  {ch.freeTimeTotalHours > 0 ? `${ch.freeTimeTotalHours}h FT` : '0h FT'}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Scope Filter Bar + Hide Cleared Steps Toggle */}
+        <div className="mt-4 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-3.5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0 flex-1">
+            <ScopeFilterBar
+              activeScopes={activeScopes}
+              onToggleScope={toggleScope}
+              onResetScopes={handleResetScopes}
+              compact
+            />
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              aria-pressed={hideCompleted}
+              aria-label="Hide cleared walkthrough steps"
+              onClick={() => setHideCompleted(!hideCompleted)}
+              className={`t0-touch inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold ${
+                hideCompleted ? 't0-btn-active' : 't0-btn-ghost'
+              }`}
+            >
+              {hideCompleted ? (
+                <EyeOff className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              <span aria-hidden="true">Hide Cleared Steps</span>
+              {hiddenClearedCount > 0 && (
+                <span className="font-mono text-[11px] tabular-nums" aria-hidden="true">
+                  ({hiddenClearedCount})
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Active Chapter Summary Banner */}
+      {chapterMeta && (
+        <section
+          id="walkthrough-chapter-banner"
+          tabIndex={-1}
+          className="t0-dossier scroll-mt-36 p-4 focus:outline-none sm:p-5"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0 flex-1 space-y-1">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
+                Chapter {chapterMeta.chapter} of 8 · Operations Briefing
+              </p>
+              <h2 className="text-[var(--text-primary)]">
+                <SpoilerRevealTitle
+                  safeText={chapterMeta.spoilerSafeTitle}
+                  realText={chapterMeta.title}
+                  itemLabel={`Chapter ${chapterMeta.chapter}`}
+                  className="font-codex text-xl font-bold sm:text-2xl"
+                />
+              </h2>
+            </div>
+
+            <div className="flex flex-col items-end gap-1.5">
+              <span className="font-mono text-xs font-bold tabular-nums text-[var(--text-secondary)]">
+                {currentChapterStats.done}/{currentChapterStats.total} Steps Cleared
+              </span>
+              <progress
+                value={currentChapterStats.done}
+                max={currentChapterStats.total}
+                aria-label={`Chapter ${chapterMeta.chapter} steps cleared: ${currentChapterStats.done} of ${currentChapterStats.total}`}
+                className="t0-progress t0-progress-crimson block h-1.5 w-40"
+              />
+            </div>
+          </div>
+
+          <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <SpoilerText text={chapterMeta.summary} />
+          </p>
+
+          <div className="mt-3.5 grid gap-2.5 md:grid-cols-3">
+            <div className="t0-inset p-3 text-xs">
+              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Free Time Budget ({chapterMeta.freeTimeTotalHours}h)</span>
+              </p>
+              <p className="mt-1 leading-relaxed text-[var(--text-primary)]">
+                {chapterMeta.freeTimeBreaks}
+              </p>
+            </div>
+
+            <div className="t0-inset p-3 text-xs">
+              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-steel-strong)]">
+                <Swords className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Primary Operations</span>
+              </p>
+              <p className="mt-1 leading-relaxed text-[var(--text-primary)]">
+                <SpoilerText text={chapterMeta.primaryMissions} />
+              </p>
+            </div>
+
+            <div className="t0-inset p-3 text-xs">
+              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
+                <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>NG+ Code Crimson</span>
+              </p>
+              <p className="mt-1 leading-relaxed text-[var(--text-primary)]">
+                {chapterMeta.codeCrimsonMission ? (
+                  <SpoilerText text={chapterMeta.codeCrimsonMission} />
+                ) : (
+                  <span className="text-[var(--text-muted)]">
+                    No Code Crimson alternate mission in {chapterMeta.shortLabel}.
+                  </span>
+                )}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Desktop Sticky Step Index Sidebar + Main Step Cards */}
+      <div className="xl:grid xl:grid-cols-[248px_minmax(0,1fr)] xl:items-start xl:gap-5">
+        {/* Desktop Sticky Step Index Sidebar */}
+        <aside
+          aria-label={`Chapter ${activeChapter} step index`}
+          className="hidden xl:sticky xl:top-20 xl:block"
+        >
+          <div className="t0-dossier max-h-[calc(100vh-6rem)] overflow-y-auto p-3">
+            <div className="mb-2.5 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
+                Ch. {activeChapter} Step Index
+              </span>
+              <span className="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
+                {visibleSteps.length}/{chapterSteps.length}
+              </span>
+            </div>
+
+            {visibleSteps.length > 0 ? (
+              <nav aria-label={`Jump to Chapter ${activeChapter} steps`} className="space-y-1.5">
+                {visibleSteps.map((step) => {
+                  const done = Boolean(state.checked[step.id]);
+                  const bookmarked = routeBookmark === `ch-${step.chapter}:${step.id}`;
+                  const kindMeta = STEP_KIND_META[step.kind];
+
+                  return (
+                    <button
+                      key={step.id}
+                      type="button"
+                      onClick={() => scrollAndFocusElement(step.id)}
+                      className="t0-btn-ghost t0-touch flex w-full flex-col items-start gap-1 px-2.5 py-2 text-left text-xs"
+                    >
+                      <div className="flex w-full items-center justify-between gap-1.5">
+                        <span className="font-mono text-[11px] font-bold text-[var(--accent-crimson-strong)]">
+                          Step {String(step.order).padStart(2, '0')}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          {bookmarked && (
+                            <>
+                              <Bookmark
+                                className="h-3.5 w-3.5 text-[var(--accent-brass-strong)]"
+                                aria-hidden="true"
+                              />
+                              <span className="sr-only">Bookmarked</span>
+                            </>
+                          )}
+                          {done && (
+                            <>
+                              <CheckCircle2
+                                className="h-3.5 w-3.5 text-[var(--accent-crystal-strong)]"
+                                aria-hidden="true"
+                              />
+                              <span className="sr-only">Cleared</span>
+                            </>
+                          )}
+                        </span>
+                      </div>
+                      <span className="line-clamp-2 font-semibold leading-snug text-[var(--text-primary)]">
+                        <SpoilerText safeText={step.spoilerSafeTitle} realText={step.title} />
+                      </span>
+                      <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                        {kindMeta.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </nav>
+            ) : (
+              <p className="py-2 text-xs text-[var(--text-muted)]">
+                No visible steps under current filters.
+              </p>
+            )}
+          </div>
+        </aside>
+
+        {/* Main Step Cards + Chapter Scratchpad */}
+        <div className="min-w-0 space-y-4">
+          {visibleSteps.length > 0 ? (
+            visibleSteps.map((step) => (
+              <WalkthroughStepCard
+                key={step.id}
+                step={step}
+                checkedMap={state.checked}
+                isStepChecked={Boolean(state.checked[step.id])}
+                isBookmarked={routeBookmark === `ch-${step.chapter}:${step.id}`}
+                spoilerSafe={spoilerSafe}
+                platform={platform}
+                onToggleChecked={toggleChecked}
+                onToggleBookmark={handleToggleBookmark}
+              />
+            ))
+          ) : (
+            <div className="t0-dossier space-y-3 p-6 text-center">
+              <p className="font-codex text-base font-bold text-[var(--text-primary)]">
+                No Steps Visible in Chapter {activeChapter}
+              </p>
+              <p className="mx-auto max-w-md text-xs leading-relaxed text-[var(--text-muted)]">
+                {hiddenClearedCount > 0 && hiddenScopeCount === 0
+                  ? `Every step in Chapter ${activeChapter} is marked cleared and currently hidden by Hide Cleared Steps.`
+                  : `Your active scope filter or Hide Cleared Steps toggle is hiding all ${chapterSteps.length} steps in Chapter ${activeChapter}.`}
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                {hideCompleted && (
+                  <button
+                    type="button"
+                    onClick={() => setHideCompleted(false)}
+                    className="t0-btn-primary t0-touch px-4 py-2 text-xs font-bold"
+                  >
+                    Show Cleared Steps
+                  </button>
+                )}
+                {activeScopes.length < ALL_SCOPES.length && (
+                  <button
+                    type="button"
+                    onClick={handleResetScopes}
+                    className="t0-btn-ghost t0-touch px-4 py-2 text-xs font-bold"
+                  >
+                    Reset Scope Filters
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Per-Chapter Scratchpad */}
+          <ScratchpadBox
+            noteKey={chapterNoteKey}
+            label={`Chapter ${activeChapter} Field Notes`}
+            placeholder={`Jot Chapter ${activeChapter} Free Time plans, trial loadouts, task reminders, or crystal pickups…`}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

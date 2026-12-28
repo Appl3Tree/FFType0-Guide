@@ -1,0 +1,817 @@
+import { useId, useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  Award,
+  Bookmark,
+  BookOpen,
+  ChevronDown,
+  ChevronRight,
+  Clock,
+  Compass,
+  GitBranch,
+  RotateCcw,
+  Shield,
+  ShieldAlert,
+  Target,
+} from 'lucide-react';
+import { CHAPTER_META, CRITICAL_WATCHPOINTS } from '../../data/chapterMeta';
+import { ALL_STEP_IDS, getProgressSummary } from '../../data/progressIds';
+import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { cleanSpoilerText } from '../../lib/spoiler';
+import type { ActiveView, GuidePlatform } from '../../types/guide';
+import { MultiPlaythroughBranchSvg } from '../svg/MultiPlaythroughBranchSvg';
+import { ScratchpadBox } from '../ui/ScratchpadBox';
+import { SpoilerText } from '../ui/SpoilerText';
+import { T0Checkbox } from '../ui/T0Checkbox';
+
+interface CommandHubViewProps {
+  onNavigateView: (view: ActiveView, chapter?: number, anchorId?: string) => void;
+}
+
+interface ParsedBookmark {
+  chapter: number;
+  stepId: string;
+  stepNumber: number;
+}
+
+interface LedgerRow {
+  id: string;
+  label: string;
+  sublabel: string;
+  done: number;
+  total: number;
+  trackLabel: string;
+  progressTone: 't0-progress-crimson' | 't0-progress-brass' | 't0-progress-crystal';
+  targetView: ActiveView;
+  targetChapter?: number;
+  targetAnchorId?: string;
+}
+
+const VALID_STEP_ID_SET: ReadonlySet<string> = new Set(ALL_STEP_IDS);
+const BOOKMARK_PARSE_PATTERN = /^ch-([1-8]):(step-(\d{2}))$/;
+
+const PLATFORM_LABELS: Record<
+  GuidePlatform,
+  { badge: string; shortSummary: string; trophyRowSublabel: string }
+> = {
+  ps4: {
+    badge: 'PS4 · 50 Trophies',
+    shortSummary: 'PS4 50 (49 Core + Auto Platinum) · Xbox 49 = 1,000G · Steam 49',
+    trophyRowSublabel: '49 core trophies + automatic Platinum on PS4',
+  },
+  xbox: {
+    badge: 'Xbox · 49 = 1,000G',
+    shortSummary: 'Xbox 49 = 1,000G · PS4 50 (incl. Platinum) · Steam 49',
+    trophyRowSublabel: '49 achievements totaling 1,000G on Xbox',
+  },
+  steam: {
+    badge: 'Steam · 49 Achievements',
+    shortSummary: 'Steam 49 · PS4 50 (incl. Platinum) · Xbox 49 = 1,000G',
+    trophyRowSublabel: '49 Steam achievements across a single routed run',
+  },
+};
+
+function parseRouteBookmark(raw: string): ParsedBookmark | null {
+  const match = BOOKMARK_PARSE_PATTERN.exec(raw);
+  if (!match) return null;
+  const rawChapter = match[1];
+  const stepId = match[2];
+  const rawStepNum = match[3];
+  if (!rawChapter || !stepId || !rawStepNum || !VALID_STEP_ID_SET.has(stepId)) {
+    return null;
+  }
+  const chapter = Number(rawChapter);
+  const stepNumber = Number(rawStepNum);
+  if (!Number.isInteger(chapter) || chapter < 1 || chapter > 8 || !Number.isInteger(stepNumber)) {
+    return null;
+  }
+  return { chapter, stepId, stepNumber };
+}
+
+export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
+  const { state, toggleReviewedWatchpoint, setRouteBookmark } = useGuideProgress();
+  const { platform, spoilerSafe, activeChapter, routeBookmark, reviewedWatchpoints } =
+    state.preferences;
+
+  const schematicPanelId = useId();
+  const [schematicOpen, setSchematicOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return true;
+    }
+    return window.matchMedia('(min-width: 1024px)').matches;
+  });
+
+  const summary = useMemo(
+    () => getProgressSummary(state.checked, platform),
+    [state.checked, platform],
+  );
+
+  const reviewedSet = useMemo(() => new Set(reviewedWatchpoints), [reviewedWatchpoints]);
+  const reviewedCount = useMemo(() => {
+    let count = 0;
+    for (const wp of CRITICAL_WATCHPOINTS) {
+      if (reviewedSet.has(wp.id)) count += 1;
+    }
+    return count;
+  }, [reviewedSet]);
+
+  const parsedBookmark = useMemo(() => parseRouteBookmark(routeBookmark), [routeBookmark]);
+  const bookmarkedChapterMeta = parsedBookmark
+    ? CHAPTER_META[parsedBookmark.chapter - 1]
+    : undefined;
+
+  const platformInfo = PLATFORM_LABELS[platform];
+
+  const ledgerRows = useMemo<readonly LedgerRow[]>(() => {
+    const totalLecturesDone = summary.lecturesPt1Done + summary.lecturesNgDone;
+    return [
+      {
+        id: 'ledger-steps',
+        label: 'Campaign Steps',
+        sublabel: 'Story missions, Free Time breaks, RTS sorties, NG+ Code Crimson & finale',
+        done: summary.stepsDone,
+        total: summary.stepsTotal,
+        trackLabel: 'True 100%',
+        progressTone: 't0-progress-crimson',
+        targetView: 'walkthrough',
+        targetChapter: activeChapter,
+      },
+      {
+        id: 'ledger-trials',
+        label: 'Expert Trials',
+        sublabel: '20 Main Gate operations across Ch. 3, Ch. 5 & Ch. 7 (6 expire after Ch. 7 FT1)',
+        done: summary.trialsDone,
+        total: summary.trialsTotal,
+        trackLabel: 'True 100%',
+        progressTone: 't0-progress-crimson',
+        targetView: 'freetime',
+        targetAnchorId: 'freetime-tab-trials',
+      },
+      {
+        id: 'ledger-tasks',
+        label: 'Tasks',
+        sublabel: '58 Akademeia, 2 Ingram & 17 Town assignments (0h clock cost)',
+        done: summary.tasksDone,
+        total: summary.tasksTotal,
+        trackLabel: 'True 100%',
+        progressTone: 't0-progress-brass',
+        targetView: 'freetime',
+        targetAnchorId: 'freetime-tab-tasks',
+      },
+      {
+        id: 'ledger-lectures',
+        label: 'Moglin Lectures',
+        sublabel: `Playthrough 1: ${summary.lecturesPt1Done}/30 · New Game+: ${summary.lecturesNgDone}/30`,
+        done: totalLecturesDone,
+        total: summary.lecturesTotal,
+        trackLabel: 'True 100%',
+        progressTone: 't0-progress-brass',
+        targetView: 'freetime',
+        targetAnchorId: 'freetime-tab-lectures',
+      },
+      {
+        id: 'ledger-recruits',
+        label: 'Class Zero Recruits',
+        sublabel: 'Naghi, Quon, Carla, Mutsuki & Ryid full recruitment chains',
+        done: summary.recruitsDone,
+        total: summary.recruitsTotal,
+        trackLabel: 'True 100%',
+        progressTone: 't0-progress-crystal',
+        targetView: 'freetime',
+        targetAnchorId: 'freetime-tab-lectures',
+      },
+      {
+        id: 'ledger-ch8-scenes',
+        label: 'Ch. 8 PT1 Scenes',
+        sublabel: 'Four HD Playthrough 1 permanent missable Rubicus farewell scenes',
+        done: summary.ch8ScenesDone,
+        total: summary.ch8ScenesTotal,
+        trackLabel: 'Critical Missable',
+        progressTone: 't0-progress-crimson',
+        targetView: 'freetime',
+        targetAnchorId: 'freetime-tab-lectures',
+      },
+      {
+        id: 'ledger-crystals',
+        label: "l'Cie Crystals",
+        sublabel: '41 overworld, town & dungeon crystals + 2 Ch. 8 finale crystals',
+        done: summary.crystalsDone,
+        total: summary.crystalsTotal,
+        trackLabel: 'True 100%',
+        progressTone: 't0-progress-crystal',
+        targetView: 'collectibles',
+        targetAnchorId: 'collectibles-tab-crystals',
+      },
+      {
+        id: 'ledger-eidolons',
+        label: 'Eidolons',
+        sublabel: '22 permanently unlockable covenants across 6 classes',
+        done: summary.eidolonsDone,
+        total: summary.eidolonsTotal,
+        trackLabel: 'True 100%',
+        progressTone: 't0-progress-crimson',
+        targetView: 'collectibles',
+        targetAnchorId: 'collectibles-tab-eidolons',
+      },
+      {
+        id: 'ledger-ultimates',
+        label: 'True Gilgamesh Ultimates',
+        sublabel: '14 Playthrough 3 solo duel ultimate weapons (1 per Class Zero cadet)',
+        done: summary.ultWeaponsDone,
+        total: summary.ultWeaponsTotal,
+        trackLabel: 'PT3 Endgame',
+        progressTone: 't0-progress-brass',
+        targetView: 'arsenal',
+        targetAnchorId: 'arsenal-tab-cadets',
+      },
+      {
+        id: 'ledger-endgame',
+        label: 'Endgame Milestones',
+        sublabel: 'Airship Setzer, Tower of Agito, secret superboss, Kazusa, Emina, Chocobos & SPP',
+        done: summary.endgameDone,
+        total: summary.endgameTotal,
+        trackLabel: 'True 100%',
+        progressTone: 't0-progress-brass',
+        targetView: 'collectibles',
+        targetAnchorId: 'collectibles-tab-endgame',
+      },
+      {
+        id: 'ledger-bestiary',
+        label: 'Rubicus Bestiary',
+        sublabel: '81 tracked Rubicus Enemy Compendium entries + 3 lookup-only personae',
+        done: summary.bestiaryDone,
+        total: summary.bestiaryTotal,
+        trackLabel: 'True 100%',
+        progressTone: 't0-progress-crystal',
+        targetView: 'bestiary',
+      },
+      {
+        id: 'ledger-trophies',
+        label: 'Trophies',
+        sublabel: platformInfo.trophyRowSublabel,
+        done: summary.achievementsDone,
+        total: summary.achievementsTotal,
+        trackLabel: 'Platform 100%',
+        progressTone: 't0-progress-brass',
+        targetView: 'trophies',
+      },
+    ];
+  }, [summary, activeChapter, platformInfo.trophyRowSublabel]);
+
+  return (
+    <div className="space-y-6">
+      {/* Hero Command Header */}
+      <section className="t0-dossier t0-brass-rule p-4 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+          <div className="min-w-0 space-y-1">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
+              Dominion of Rubrum · Vermilion Peristylium
+            </p>
+            <h1 className="font-codex text-2xl font-bold tracking-wide text-[var(--text-primary)] sm:text-3xl">
+              Class Zero Command Hub
+            </h1>
+            <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
+              Track your single-run Platform 100% trophy sweep alongside a full three-playthrough
+              True 100% Perfect campaign — including Chapter 7 cutoffs, Chapter 8 Playthrough 1
+              farewell scenes, New Game+ Code Crimson sorties, and Playthrough 3 True Gilgamesh.
+            </p>
+          </div>
+          <span className="t0-badge-brass rounded-[2px] px-2.5 py-1 font-mono text-xs font-bold">
+            {platformInfo.badge}
+          </span>
+        </div>
+
+        {/* Dual-Track Summary Cards */}
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {/* Card 1: Platform 100% */}
+          <div className="t0-inset flex flex-col justify-between gap-3 border-l-[3px] border-l-[var(--accent-brass)] p-4">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2">
+                  <Award
+                    className="h-4 w-4 shrink-0 text-[var(--accent-brass-strong)]"
+                    aria-hidden="true"
+                  />
+                  <h2 className="font-codex text-base font-bold text-[var(--text-primary)]">
+                    Platform 100%
+                  </h2>
+                </div>
+                <span className="font-mono text-sm font-bold tabular-nums text-[var(--accent-brass-strong)]">
+                  {summary.achievementsDone}/{summary.achievementsTotal} ({summary.platformPercent}%)
+                </span>
+              </div>
+
+              <p className="font-mono text-[11px] text-[var(--text-muted)]">
+                {platformInfo.shortSummary}
+              </p>
+              {platform === 'ps4' && (
+                <p className="font-mono text-[11px] font-semibold text-[var(--accent-brass-strong)]">
+                  + Auto Platinum on PS4 at 49/49
+                </p>
+              )}
+
+              <progress
+                value={summary.achievementsDone}
+                max={summary.achievementsTotal}
+                aria-label={`Platform 100% progress: ${summary.achievementsDone} of ${summary.achievementsTotal} core objectives`}
+                className="t0-progress t0-progress-brass block h-2 w-full"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
+              <div className="inline-flex items-center gap-1.5 text-xs">
+                <ShieldAlert
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
+                  aria-hidden="true"
+                />
+                <span className="font-semibold text-[var(--text-primary)]">Ch. 7 Cutoff:</span>
+                <span
+                  className={`rounded-[2px] px-2 py-0.5 font-mono font-bold tabular-nums ${
+                    summary.ch7CutoffAchDone >= summary.ch7CutoffAchTotal
+                      ? 't0-badge-crystal'
+                      : 't0-badge-crimson'
+                  }`}
+                >
+                  {summary.ch7CutoffAchDone}/{summary.ch7CutoffAchTotal}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigateView('trophies')}
+                className="t0-btn-ghost t0-touch inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold"
+              >
+                <span>Open Trophies</span>
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {/* Card 2: True 100% Perfect */}
+          <div className="t0-inset flex flex-col justify-between gap-3 border-l-[3px] border-l-[var(--accent-crimson)] p-4">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2">
+                  <Shield
+                    className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
+                    aria-hidden="true"
+                  />
+                  <h2 className="font-codex text-base font-bold text-[var(--text-primary)]">
+                    True 100% Perfect
+                  </h2>
+                </div>
+                <span className="font-mono text-sm font-bold tabular-nums text-[var(--accent-crimson-strong)]">
+                  {summary.overallDone}/{summary.overallTotal} ({summary.overallPercent}%)
+                </span>
+              </div>
+
+              <p className="text-xs text-[var(--text-muted)]">
+                Every campaign step, Trial, Task, Lecture, Recruit, Ch. 8 scene, Crystal, Eidolon,
+                Ultimate Weapon, Endgame milestone, Rubicus entry &amp; Trophy.
+              </p>
+
+              <progress
+                value={summary.overallDone}
+                max={summary.overallTotal}
+                aria-label={`True 100% Perfect progress: ${summary.overallDone} of ${summary.overallTotal} objectives`}
+                className="t0-progress t0-progress-crimson block h-2 w-full"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px]">
+              <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-semibold tabular-nums">
+                Crystals {summary.crystalsDone}/{summary.crystalsTotal}
+              </span>
+              <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-semibold tabular-nums">
+                Eidolons {summary.eidolonsDone}/{summary.eidolonsTotal}
+              </span>
+              <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 font-semibold tabular-nums">
+                Rubicus {summary.bestiaryDone}/{summary.bestiaryTotal}
+              </span>
+              <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-semibold tabular-nums">
+                Ultimates {summary.ultWeaponsDone}/{summary.ultWeaponsTotal}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Resume Bookmark Banner */}
+      <section
+        aria-label="Quick resume route bookmark"
+        className="t0-dossier flex flex-col justify-between gap-3 border-l-[3px] border-l-[var(--accent-crimson)] p-4 sm:flex-row sm:items-center"
+      >
+        <div className="flex min-w-0 items-start gap-3">
+          <span
+            aria-hidden="true"
+            className="t0-badge-crimson mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px]"
+          >
+            <Bookmark className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
+              Quick Resume Bookmark
+            </p>
+            {parsedBookmark ? (
+              <>
+                <p className="mt-0.5 text-sm font-bold text-[var(--text-primary)]">
+                  Chapter {parsedBookmark.chapter} · Step{' '}
+                  {String(parsedBookmark.stepNumber).padStart(2, '0')} of 32
+                  {bookmarkedChapterMeta && (
+                    <span className="font-normal text-[var(--text-secondary)]">
+                      {' '}
+                      —{' '}
+                      <SpoilerText
+                        safeText={bookmarkedChapterMeta.spoilerSafeTitle}
+                        realText={bookmarkedChapterMeta.title}
+                      />
+                    </span>
+                  )}
+                </p>
+                <p className="text-xs text-[var(--text-muted)]">
+                  Jump directly back to your bookmarked walkthrough step or update your bookmark on
+                  any step card.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-0.5 text-sm font-bold text-[var(--text-primary)]">
+                  Chapter 1 · Step 01 — Begin The Akademeia Liberation
+                </p>
+                <p className="text-xs text-[var(--text-muted)]">
+                  No route bookmark saved yet. Start at Chapter 1 Step 1 or bookmark any step inside
+                  the Campaign Walkthrough.
+                </p>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          {parsedBookmark && (
+            <button
+              type="button"
+              onClick={() => setRouteBookmark('')}
+              className="t0-btn-ghost t0-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Clear</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() =>
+              parsedBookmark
+                ? onNavigateView('walkthrough', parsedBookmark.chapter, parsedBookmark.stepId)
+                : onNavigateView('walkthrough', 1, 'step-01')
+            }
+            className="t0-btn-primary t0-touch inline-flex items-center gap-2 px-4 py-2 text-xs font-bold"
+          >
+            <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>
+              {parsedBookmark
+                ? `Resume Ch. ${parsedBookmark.chapter} · Step ${String(parsedBookmark.stepNumber).padStart(2, '0')}`
+                : 'Start Ch. 1 · Step 01'}
+            </span>
+          </button>
+        </div>
+      </section>
+
+      {/* 8 Critical Cutoffs & Watchpoints */}
+      <section className="t0-dossier p-4 sm:p-5">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
+              Missable Prevention Protocol
+            </p>
+            <h2 className="mt-0.5 font-codex text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+              8 Critical Cutoffs &amp; Watchpoints
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+              Check off each briefing once reviewed so permanent HD cutoffs and region-lockout traps
+              never catch your run off guard.
+            </p>
+          </div>
+          <div className="flex flex-col items-end gap-1.5">
+            <span className="font-mono text-xs font-bold tabular-nums text-[var(--text-secondary)]">
+              {reviewedCount}/{CRITICAL_WATCHPOINTS.length} Reviewed
+            </span>
+            <progress
+              value={reviewedCount}
+              max={CRITICAL_WATCHPOINTS.length}
+              aria-label={`Critical watchpoints reviewed: ${reviewedCount} of ${CRITICAL_WATCHPOINTS.length}`}
+              className="t0-progress t0-progress-crimson block h-1.5 w-36"
+            />
+          </div>
+        </div>
+
+        <div className="mt-4 space-y-3">
+          {CRITICAL_WATCHPOINTS.map((wp) => {
+            const reviewed = reviewedSet.has(wp.id);
+            const isCritical = wp.severity === 'critical';
+            const cleanWpTitle = cleanSpoilerText(wp.title, spoilerSafe);
+
+            return (
+              <article
+                key={wp.id}
+                className={`rounded-[2px] border p-3.5 transition-colors ${
+                  reviewed
+                    ? 'border-[var(--border-subtle)] border-l-[3px] border-l-[var(--accent-crystal)] bg-[var(--bg-inset)]'
+                    : isCritical
+                      ? 't0-callout-crimson'
+                      : 't0-callout-brass'
+                }`}
+              >
+                <div className="flex items-start gap-2.5">
+                  <T0Checkbox
+                    checked={reviewed}
+                    onChange={() => toggleReviewedWatchpoint(wp.id)}
+                    ariaLabel={`Mark watchpoint reviewed: ${cleanWpTitle}`}
+                  />
+
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold uppercase ${
+                            isCritical ? 't0-badge-crimson' : 't0-badge-brass'
+                          }`}
+                        >
+                          <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                          <span>{isCritical ? 'Critical Cutoff' : 'Watchpoint'}</span>
+                        </span>
+                        <span className="t0-badge-muted rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                          Ch. {wp.chapter}
+                        </span>
+                        {reviewed && (
+                          <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                            Reviewed
+                          </span>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        aria-label={`Open guide section for ${cleanWpTitle}`}
+                        onClick={() =>
+                          onNavigateView(wp.targetView, wp.targetChapter, wp.targetAnchorId)
+                        }
+                        className="t0-btn-ghost t0-touch inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold"
+                      >
+                        <span>Jump to Guide</span>
+                        <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+
+                    <h3 className="font-codex text-sm font-bold text-[var(--text-primary)] sm:text-base">
+                      <SpoilerText text={wp.title} />
+                    </h3>
+
+                    <p className="font-mono text-xs font-semibold text-[var(--accent-crimson-strong)]">
+                      Cutoff: <SpoilerText text={wp.cutoff} />
+                    </p>
+
+                    <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                      <SpoilerText text={wp.summary} />
+                    </p>
+
+                    <p className="border-t border-[var(--border-subtle)] pt-2 text-xs leading-relaxed text-[var(--text-primary)]">
+                      <span className="font-bold text-[var(--accent-brass-strong)]">
+                        Action Plan:{' '}
+                      </span>
+                      <SpoilerText text={wp.action} />
+                    </p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Complete Dual-Track Completion Ledger (12 Clickable Rows) */}
+      <section className="t0-dossier p-4 sm:p-5">
+        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-subtle)] pb-3.5">
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
+              Dual-Track Audit
+            </p>
+            <h2 className="mt-0.5 font-codex text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+              Complete Dual-Track Completion Ledger
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+              Select any category row to jump straight to its dedicated checklist tab.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tabular-nums text-[var(--text-secondary)]">
+            <Target className="h-3.5 w-3.5 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
+            <span>
+              {summary.overallDone}/{summary.overallTotal} Total Objectives
+            </span>
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-2.5 md:grid-cols-2">
+          {ledgerRows.map((row) => {
+            const pct = row.total > 0 ? Math.round((row.done / row.total) * 100) : 0;
+            const isComplete = row.total > 0 && row.done >= row.total;
+
+            return (
+              <button
+                key={row.id}
+                type="button"
+                onClick={() =>
+                  onNavigateView(row.targetView, row.targetChapter, row.targetAnchorId)
+                }
+                className="t0-inset t0-touch group flex w-full flex-col justify-between gap-2 p-3 text-left transition-colors hover:border-[var(--accent-crimson)]"
+              >
+                <div className="flex w-full items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-crimson-strong)]">
+                        {row.label}
+                      </span>
+                      <span
+                        className={`rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                          isComplete
+                            ? 't0-badge-crystal'
+                            : row.trackLabel === 'Critical Missable'
+                              ? 't0-badge-crimson'
+                              : row.trackLabel === 'Platform 100%'
+                                ? 't0-badge-brass'
+                                : 't0-badge-muted'
+                        }`}
+                      >
+                        {isComplete ? 'Complete' : row.trackLabel}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-[var(--text-muted)]">{row.sublabel}</p>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <span className="font-mono text-xs font-bold tabular-nums text-[var(--text-primary)]">
+                      {row.done}/{row.total}
+                    </span>
+                    <span className="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
+                      ({pct}%)
+                    </span>
+                    <ChevronRight
+                      className="h-4 w-4 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-crimson-strong)]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+
+                <progress
+                  value={row.done}
+                  max={row.total}
+                  aria-hidden="true"
+                  className={`t0-progress ${isComplete ? 't0-progress-crystal' : row.progressTone} block h-1.5 w-full`}
+                />
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 8-Chapter Campaign Briefing Grid */}
+      <section className="t0-dossier p-4 sm:p-5">
+        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-subtle)] pb-3.5">
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
+              Orience Operations Dossier
+            </p>
+            <h2 className="mt-0.5 font-codex text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+              8-Chapter Campaign Briefing Grid
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+              One Free Time day equals 12 usable hours. Select any chapter to open its step-by-step
+              walkthrough and inline dossiers.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--accent-brass-strong)]">
+            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>446h Total Free Time</span>
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {CHAPTER_META.map((ch) => {
+            const isActiveChapter = activeChapter === ch.chapter;
+            return (
+              <button
+                key={ch.chapter}
+                type="button"
+                onClick={() => onNavigateView('walkthrough', ch.chapter)}
+                className={`t0-touch group flex h-full flex-col justify-between gap-3 rounded-[2px] border p-3.5 text-left transition-colors ${
+                  isActiveChapter
+                    ? 'border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] hover:border-[var(--accent-crimson)]'
+                }`}
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
+                      {ch.shortLabel}
+                      {isActiveChapter ? ' · Active' : ''}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
+                        ch.freeTimeTotalHours > 0 ? 't0-badge-brass' : 't0-badge-muted'
+                      }`}
+                    >
+                      <Clock className="h-3 w-3" aria-hidden="true" />
+                      <span>{ch.freeTimeTotalHours}h</span>
+                    </span>
+                  </div>
+
+                  <h3 className="font-codex text-sm font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-crimson-strong)]">
+                    <SpoilerText safeText={ch.spoilerSafeTitle} realText={ch.title} />
+                  </h3>
+
+                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                    <SpoilerText text={ch.summary} />
+                  </p>
+                </div>
+
+                <div className="space-y-1.5 border-t border-[var(--border-subtle)] pt-2.5 text-[11px]">
+                  <p className="text-[var(--text-muted)]">
+                    <span className="font-semibold text-[var(--text-primary)]">Breaks: </span>
+                    {ch.freeTimeBreaks}
+                  </p>
+                  {ch.codeCrimsonMission && (
+                    <p className="text-[var(--accent-crimson-strong)]">
+                      <span className="font-bold">NG+ Code Crimson: </span>
+                      <SpoilerText text={ch.codeCrimsonMission} />
+                    </p>
+                  )}
+                  <span className="inline-flex items-center gap-1 pt-0.5 font-mono text-[11px] font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-crimson-strong)]">
+                    <span>Open {ch.shortLabel} Walkthrough</span>
+                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Full-Width Collapsible MultiPlaythroughBranchSvg */}
+      <section className="t0-dossier overflow-hidden">
+        <button
+          type="button"
+          aria-expanded={schematicOpen}
+          aria-controls={schematicPanelId}
+          onClick={() => setSchematicOpen((prev) => !prev)}
+          className="t0-touch flex w-full items-center justify-between gap-3 bg-[var(--bg-elevated)] px-4 py-3.5 text-left transition-colors hover:bg-[var(--bg-inset)] sm:px-5"
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <GitBranch
+              className="h-4 w-4 shrink-0 text-[var(--accent-brass-strong)]"
+              aria-hidden="true"
+            />
+            <div className="min-w-0">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
+                Playthrough Architecture
+              </p>
+              <h2 className="font-codex text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                Multi-Playthrough Route &amp; New Game+ Carryover Schematic
+              </h2>
+            </div>
+          </div>
+
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-bold text-[var(--text-secondary)]">
+            <span>{schematicOpen ? 'Hide Schematic' : 'Show Schematic'}</span>
+            {schematicOpen ? (
+              <ChevronDown className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            )}
+          </span>
+        </button>
+
+        <div
+          id={schematicPanelId}
+          hidden={!schematicOpen}
+          className="border-t border-[var(--border-subtle)] p-4 sm:p-5"
+        >
+          {schematicOpen && (
+            <div className="space-y-2.5">
+              <MultiPlaythroughBranchSvg />
+              <p className="text-xs text-[var(--text-muted)]">
+                Scroll horizontally on smaller screens to inspect all three playthrough milestones
+                and New Game+ carryover rules.
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Command Hub Notes */}
+      <ScratchpadBox
+        noteKey="hub-notes"
+        label="Command Hub Field Notes"
+        placeholder="Track playthrough goals, remaining Chapter 7 cutoff checks, Chocobo breeding pairs, or SPP farming milestones…"
+      />
+    </div>
+  );
+}

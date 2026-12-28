@@ -66,10 +66,10 @@
   --border-brass: #a87e30;
   --border-control: #6e758d; /* >= 3.6:1 non-text contrast on dark surfaces */
 
-  /* Vermilion Bird Crimson */
+  /* Vermilion Bird Crimson (opaque soft surface prevents nested alpha compounding; >= 6.4:1 AA) */
   --accent-crimson: #d93848;
-  --accent-crimson-strong: #f05a68;
-  --accent-crimson-soft: rgba(217, 56, 72, 0.16);
+  --accent-crimson-strong: #ff7582;
+  --accent-crimson-soft: #29151c;
   --accent-crimson-ink: #ffffff;
 
   /* Cadet Command Brass */
@@ -146,6 +146,11 @@
   border: 1px solid var(--border-control);
   border-radius: 2px;
   min-height: 44px;
+}
+
+.t0-control::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
 }
 
 .t0-control:focus {
@@ -271,4 +276,39 @@
   border-right: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
   border-radius: 2px;
+}
+
+/* CSP-Safe Native Progress Meters (Zero inline style attributes) */
+.t0-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background-color: var(--bg-inset);
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.t0-progress::-webkit-progress-bar {
+  background-color: var(--bg-inset);
+}
+
+.t0-progress-crimson::-webkit-progress-value {
+  background-color: var(--accent-crimson);
+}
+.t0-progress-crimson::-moz-progress-bar {
+  background-color: var(--accent-crimson);
+}
+
+.t0-progress-brass::-webkit-progress-value {
+  background-color: var(--accent-brass);
+}
+.t0-progress-brass::-moz-progress-bar {
+  background-color: var(--accent-brass);
+}
+
+.t0-progress-crystal::-webkit-progress-value {
+  background-color: var(--accent-crystal);
+}
+.t0-progress-crystal::-moz-progress-bar {
+  background-color: var(--accent-crystal);
 }
