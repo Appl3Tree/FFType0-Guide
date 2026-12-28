@@ -86,6 +86,7 @@ const validAnchorsByView = {
   bestiary: new Set(guide.RUBICUS_BESTIARY.map((b) => b.id)),
   arsenal: new Set([
     ...guide.CADET_WEAPON_PROFILES.map((c) => c.id),
+    ...guide.WEAPONS.map((w) => w.id),
     ...guide.ACCESSORIES.map((a) => a.id),
     ...guide.ALTOCRYSTARIUM_SPELLS.map((s) => s.id),
     ...guide.PHANTOMA_CATALOG.map((p) => p.id),
@@ -108,25 +109,26 @@ const expectedKindCounts = {
   Endgame: 8,
   'Rubicus Bestiary': 84,
   'Cadet & Weapon': 14,
-  Accessory: 48,
+  Weapon: 224,
+  Accessory: 253,
   'Altocrystarium Spell': 60,
   Phantoma: 6,
-  'Item & Spoil': 45,
+  'Item & Spoil': 123,
   Shop: 23,
   'Trophy / Achievement': 50,
 };
-const EXPECTED_TOTAL = Object.values(expectedKindCounts).reduce((a, b) => a + b, 0); // 609
+const EXPECTED_TOTAL = Object.values(expectedKindCounts).reduce((a, b) => a + b, 0); // 1116
 
 // =========================================================================
-// 1. Structure, Exact Totals (>= 600), All 6 Target Views & Valid Anchors
+// 1. Structure, Exact Totals (>= 1,000), All 6 Target Views & Valid Anchors
 // =========================================================================
 for (const [mode, index] of [
   ['safe', safe],
   ['full', full],
 ]) {
   check(
-    index.length >= 600 && index.length === EXPECTED_TOTAL,
-    `[${mode}] Expected exact ${EXPECTED_TOTAL} (>= 600) search items, got ${index.length}`,
+    index.length >= 1000 && index.length === EXPECTED_TOTAL,
+    `[${mode}] Expected exact ${EXPECTED_TOTAL} (>= 1000) search items, got ${index.length}`,
   );
 
   for (const [kind, expectedCount] of Object.entries(expectedKindCounts)) {
@@ -194,6 +196,9 @@ const spoilerLeakPatterns = [
   [/\bChapter\s+of\s+Darkness\b/i, 'Chapter of Darkness'],
   [/\bTempus\s+Finis\b/i, 'Tempus Finis'],
   [/\bVerdict:\s*Finis\b/i, 'Verdict: Finis'],
+  [/\bInvasion\s+of\s+the\s+Rursus\b/i, 'Invasion of the Rursus'],
+  [/\bPand(?:ae|æ)monium\b/i, 'Pandæmonium'],
+  [/\bBecome\s+l['’]Cie\b/i, "Become l'Cie"],
   [/\bCid's\s+Crucibles?\b/i, "Cid's Crucible"],
   [/\bIce\s+Reaper\s+Resurrected\b/i, 'Ice Reaper Resurrected'],
 ];
@@ -290,6 +295,20 @@ const relevanceQueries = [
   ['FGHT-100', 'freetime', 'FGHT-100'],
   ['Red Phantoma', 'arsenal', 'Red Phantoma'],
   ['Armory', 'arsenal', 'Armory'],
+  ['Playing Cards', 'arsenal', 'Playing Cards'],
+  ["Cardshark's Deck", 'arsenal', "Cardshark's Deck"],
+  ['Voltaic Spear', 'arsenal', 'Voltaic Spear'],
+  ['Twin Laevateinns', 'arsenal', 'Twin Lævateinns'],
+  ['Zircon Shield', 'arsenal', 'Zircon Shield'],
+  ['Ignis Divinum', 'arsenal', 'Ignis Divinum'],
+  ['Bulletproof Vest', 'arsenal', 'Bulletproof Vest'],
+  ['Golden Tiger', 'arsenal', 'Golden Tiger'],
+  ['Formal Attire', 'arsenal', 'Formal Attire'],
+  ['Sylkis Greens', 'arsenal', 'Sylkis Greens'],
+  ['HP Enhancer', 'arsenal', 'HP Enhancer'],
+  ['Wrecked Balmung', 'arsenal', 'Wrecked Balmung'],
+  ['MPV-B2 Trunk Key', 'arsenal', 'MPV-B2 Trunk Key'],
+  ['Cetme', 'arsenal', 'Cetme'],
 ];
 
 for (const [query, expectedView, expectedTitlePart] of relevanceQueries) {
@@ -305,6 +324,31 @@ for (const [query, expectedView, expectedTitlePart] of relevanceQueries) {
   );
 }
 
+// =========================================================================
+// 6. Top-1 Exact-Match, Alias & Tracked-vs-Encyclopedia Tie-Break Ranking
+// =========================================================================
+const topOneQueries = [
+  ['Black Trump', 'search-ult-01'],
+  ['Playing Cards', 'search-wpn-001'],
+  ['ATK Enhancer', 'search-item-enh-03'],
+  ['Assault Targe', 'search-acc-246'],
+];
+
+for (const [query, expectedTopId] of topOneQueries) {
+  const { items } = guide.runSearchWithTotal(safe, query, 10);
+  check(
+    items[0]?.id === expectedTopId,
+    `runSearchWithTotal(safe, "${query}") expected top-1 "${expectedTopId}", got "${items[0]?.id ?? '<none>'}" (${items[0]?.title ?? ''})`,
+  );
+}
+
+const doubleExpRes = guide.runSearchWithTotal(safe, '2x exp', 30);
+check(
+  doubleExpRes.total >= 14 &&
+    doubleExpRes.items.some((r) => r.targetView === 'arsenal' && r.title.includes('Hanafuda')),
+  `runSearchWithTotal(safe, "2x exp") must fold "×" to "x" and return 2× EXP results, got total=${doubleExpRes.total}`,
+);
+
 finish(
-  `safe=${safe.length} items (0 spoiler leaks, guarded terms intact), full=${full.length} items, 6 target views, 8-chapter empty jump & ${relevanceQueries.length} relevance queries verified`,
+  `safe=${safe.length} items (0 spoiler leaks, guarded terms intact), full=${full.length} items, 6 target views, 8-chapter empty jump, ${relevanceQueries.length} relevance queries, ${topOneQueries.length} top-1 tie-breaks & "2x exp" folding verified`,
 );

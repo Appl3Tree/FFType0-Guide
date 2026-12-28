@@ -744,8 +744,8 @@ describe('FF Type-0 HD storage, progressIds, sync conflict merge, backup validat
     expect(redacted).toContain('The Final Crisis');
     expect(redacted).toContain('Final-Dungeon Crucibles');
     expect(redacted).toContain('Final-Dungeon Reaver (1)');
-    expect(redacted).toContain("Pandæmonium l'Cie Crystal A");
-    expect(redacted).toContain("Pandæmonium l'Cie Crystal B");
+    expect(redacted).toContain("Final-Dungeon l'Cie Crystal A");
+    expect(redacted).toContain("Final-Dungeon l'Cie Crystal B");
     expect(redacted).toContain('The Final Boss');
     expect(redacted).toContain('Chapter 7 Code Crimson Mission');
     expect(redacted).toContain('Secret Overworld Superboss');
@@ -763,7 +763,10 @@ describe('FF Type-0 HD storage, progressIds, sync conflict merge, backup validat
     expect(redactSpoilers('The Nox Suzaku', true)).toBe('Secret Overworld Superboss');
     expect(redactSpoilers('Nox Suzaku', true)).toBe('Secret Overworld Superboss');
     expect(redactSpoilers("Rem’s Crystal and Machina’s Crystal", true)).toBe(
-      "Pandæmonium l'Cie Crystal A and Pandæmonium l'Cie Crystal B",
+      "Final-Dungeon l'Cie Crystal A and Final-Dungeon l'Cie Crystal B",
+    );
+    expect(redactSpoilers("Invasion of the Rursus in Pandæmonium — Become l'Cie", true)).toBe(
+      'Final Chapter Mission in Final Dungeon — Alternate Bad-End Choice',
     );
 
     // Early companions, mechanics, Free Time rules, and missable warnings preserved intact

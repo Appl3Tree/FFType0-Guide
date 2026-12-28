@@ -14,7 +14,7 @@ import { T0Checkbox } from '../ui/T0Checkbox';
 import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
 import { BestiaryDossierBody } from './entryBodies';
 
-const PAGE_SIZE = 40;
+const PAGE_SIZE = 60;
 const CATEGORIES = ['All', ...BESTIARY_CATEGORY_ORDER] as const;
 type Category = (typeof CATEGORIES)[number];
 
@@ -209,7 +209,7 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
       {visibleCount < results.length && (
         <div className="flex flex-wrap justify-center gap-2">
           <button type="button" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)} className="t0-btn-primary t0-touch px-4 text-sm">
-            Load More
+            Show More
           </button>
           <button type="button" onClick={() => setVisibleCount(results.length)} className="t0-btn-ghost t0-touch px-4 text-sm font-semibold">
             Show All

@@ -5,6 +5,7 @@ import {
   CONSUMABLES_AND_SPOILS,
   ORIENCE_SHOPS,
   PHANTOMA_CATALOG,
+  WEAPONS,
 } from '../data/arsenalAndShops';
 import { CAMPAIGN_WALKTHROUGH } from '../data/campaignWalkthrough';
 import { CHAPTER_META } from '../data/chapterMeta';
@@ -24,24 +25,84 @@ import { RUBICUS_BESTIARY } from '../data/rubicusBestiary';
 import { TYPE0_ACHIEVEMENTS } from '../data/trophiesAndEditions';
 import type { ActiveView, SearchResultItem } from '../types/guide';
 import { cleanSpoilerText, safeTitle } from './spoiler';
+import { foldSearch, tokenizeQuery } from './textSearch';
+
+export { foldSearch, tokenizeQuery };
 
 interface FoldedSearchEntry {
   item: SearchResultItem;
-  foldedTitle: string;
+  foldedTitles: string[];
   haystack: string;
+  tracked: boolean;
 }
 
 const foldedCache = new WeakMap<readonly SearchResultItem[], FoldedSearchEntry[]>();
 
-function foldSearch(text: string): string {
-  return text
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
-    .replace(/[æǽ]/gi, 'ae')
-    .replace(/œ/gi, 'oe')
-    .replace(/[‘’]/g, "'")
-    .replace(/[‐‑–—]/g, '-')
-    .toLowerCase();
+const TRACKED_KINDS: Record<SearchResultItem['kind'], boolean> = {
+  Chapter: true,
+  'Walkthrough Step': true,
+  'Expert Trial': true,
+  Task: true,
+  'Moglin Lecture': true,
+  Recruit: true,
+  'Ch. 8 Missable': true,
+  "l'Cie Crystal": true,
+  Eidolon: true,
+  Endgame: true,
+  'Rubicus Bestiary': false,
+  'Cadet & Weapon': true,
+  Weapon: false,
+  Accessory: false,
+  'Altocrystarium Spell': false,
+  Phantoma: false,
+  'Item & Spoil': false,
+  Shop: false,
+  'Trophy / Achievement': true,
+};
+
+const NON_ALIAS_PARENTHETICALS: Record<string, true> = {
+  default: true,
+  'visual toggle': true,
+};
+
+function isTrackedSearchItem(item: SearchResultItem): boolean {
+  if (item.kind === 'Rubicus Bestiary') {
+    return item.targetAnchorId?.startsWith('best-') ?? false;
+  }
+  return TRACKED_KINDS[item.kind];
+}
+
+function buildFoldedTitles(item: SearchResultItem): string[] {
+  const candidates: string[] = [];
+  const push = (value: string) => {
+    const folded = foldSearch(value.trim());
+    if (folded && !candidates.includes(folded)) {
+      candidates.push(folded);
+    }
+  };
+
+  push(item.title);
+
+  if (item.kind === 'Cadet & Weapon') {
+    const dashIndex = item.title.indexOf(' — ');
+    if (dashIndex > 0) {
+      push(item.title.slice(0, dashIndex));
+      push(item.title.slice(dashIndex + 3));
+    }
+  }
+
+  const parenMatch = item.title.match(/^(.*?)\s*\(([^()]+)\)$/);
+  if (parenMatch && parenMatch[1] !== undefined && parenMatch[2] !== undefined) {
+    push(parenMatch[1]);
+    if (item.kind === 'Accessory' || item.kind === 'Item & Spoil') {
+      const alias = foldSearch(parenMatch[2].trim());
+      if (alias && !NON_ALIAS_PARENTHETICALS[alias] && !candidates.includes(alias)) {
+        candidates.push(alias);
+      }
+    }
+  }
+
+  return candidates;
 }
 
 function getFoldedEntries(index: readonly SearchResultItem[]): FoldedSearchEntry[] {
@@ -49,8 +110,9 @@ function getFoldedEntries(index: readonly SearchResultItem[]): FoldedSearchEntry
   if (!cached) {
     cached = index.map((item) => ({
       item,
-      foldedTitle: foldSearch(item.title),
+      foldedTitles: buildFoldedTitles(item),
       haystack: foldSearch(`${item.title} ${item.subtitle} ${item.kind} ${item.keywords}`),
+      tracked: isTrackedSearchItem(item),
     }));
     foldedCache.set(index, cached);
   }
@@ -296,7 +358,22 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     );
   }
 
-  // 13. 48 Accessories
+  // 12B. 224 Weapons
+  for (const w of WEAPONS) {
+    const bonusPart = w.bonusEffect !== '—' ? ` · ${w.bonusEffect}` : '';
+    add(
+      `search-${w.id}`,
+      'Weapon',
+      `${w.name} (${w.cadet})`,
+      `Tier ${w.tier} ${w.weaponType} · ATK ${w.attack}${bonusPart}`,
+      `weapon ${w.cadet} ${w.weaponType} tier ${w.tier} atk ${w.attack} ${w.bonusEffect} ${w.acquisition}`,
+      'arsenal',
+      undefined,
+      w.id,
+    );
+  }
+
+  // 13. 253 Obtainable Accessories
   for (const a of ACCESSORIES) {
     add(
       `search-${a.id}`,
@@ -338,24 +415,24 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     );
   }
 
-  // 16. 45 Consumables & Monster Spoils
+  // 16. 123 Non-Equipment Items, Spoils, Enhancers, Greens, Presents, Key Items & Costumes
   for (const item of CONSUMABLES_AND_SPOILS) {
     add(
       `search-${item.id}`,
       'Item & Spoil',
       item.name,
       `${item.category} · ${item.effect}`,
-      `item consumable monster spoil ${item.category} ${item.effect} ${item.sources} ${item.droppedBy?.join(' ') ?? ''}`,
+      `item consumable monster spoil enhancer present green key item costume ${item.category} ${item.effect} ${item.sources} ${item.droppedBy?.join(' ') ?? ''}`,
       'arsenal',
       undefined,
       item.id,
     );
   }
 
-  // 17. 23 Orience Shops
+  // 17. 23 Concrete Orience Shops
   for (const shop of ORIENCE_SHOPS) {
     const stockSummary = shop.stock
-      .map((row) => `${row.item} ${row.notes ?? ''}`)
+      .map((row) => `${row.item} ${row.price} ${row.notes ?? ''}`)
       .join(' ');
     add(
       `search-${shop.id}`,
@@ -415,27 +492,36 @@ export function runSearchWithTotal(
 
   const tokens = folded.split(/\s+/);
   const entries = getFoldedEntries(index);
-  const ranked: { item: SearchResultItem; score: number }[] = [];
+  const ranked: { item: SearchResultItem; score: number; tracked: boolean }[] = [];
 
   for (const entry of entries) {
     if (!tokens.every((token) => entry.haystack.includes(token))) continue;
-    const title = entry.foldedTitle;
-    const score =
-      title === folded
-        ? 5
-        : title.startsWith(folded)
-          ? 4
-          : title.includes(folded)
-            ? 3
-            : tokens.every((token) => title.includes(token))
-              ? 2
-              : entry.haystack.includes(folded)
-                ? 1
+    let score = entry.haystack.includes(folded) ? 1 : 0;
+    for (const title of entry.foldedTitles) {
+      const candidateScore =
+        title === folded
+          ? 5
+          : title.startsWith(folded)
+            ? 4
+            : title.includes(folded)
+              ? 3
+              : tokens.every((token) => title.includes(token))
+                ? 2
                 : 0;
-    ranked.push({ item: entry.item, score });
+      if (candidateScore > score) {
+        score = candidateScore;
+        if (score === 5) break;
+      }
+    }
+    ranked.push({ item: entry.item, score, tracked: entry.tracked });
   }
 
-  ranked.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
+  ranked.sort(
+    (a, b) =>
+      b.score - a.score ||
+      Number(b.tracked) - Number(a.tracked) ||
+      a.item.title.localeCompare(b.item.title),
+  );
 
   return {
     items: ranked.slice(0, limit).map(({ item }) => item),

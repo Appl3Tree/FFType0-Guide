@@ -8,27 +8,94 @@ interface SpoilerTextProps {
   safeText?: string;
   realText?: string;
   revealed?: boolean;
+  spoilerSafe?: boolean;
+  allowReveal?: boolean;
   className?: string;
 }
 
-export const SpoilerText = memo(function SpoilerText({
+const SpoilerTextInner = memo(function SpoilerTextInner({
   text,
   safeText,
   realText,
   revealed = false,
+  spoilerSafe,
+  allowReveal = false,
   className,
-}: SpoilerTextProps) {
-  const { state } = useGuideProgress();
-  const effectiveSafe = state.preferences.spoilerSafe && !revealed;
+}: Omit<SpoilerTextProps, 'spoilerSafe'> & { spoilerSafe: boolean }) {
+  const [localRevealed, setLocalRevealed] = useState(false);
 
-  const resolved = useMemo(() => {
-    if (safeText !== undefined && realText !== undefined) {
-      return effectiveSafe ? cleanSpoilerText(safeText, true) : cleanSpoilerText(realText, false);
+  useEffect(() => {
+    if (spoilerSafe) {
+      setLocalRevealed(false);
     }
-    return cleanSpoilerText(text ?? safeText ?? realText ?? '', effectiveSafe);
-  }, [text, safeText, realText, effectiveSafe]);
+  }, [spoilerSafe]);
 
-  return <span className={className}>{resolved}</span>;
+  const { safeResolved, realResolved } = useMemo(() => {
+    if (safeText !== undefined && realText !== undefined) {
+      return {
+        safeResolved: cleanSpoilerText(safeText, true),
+        realResolved: cleanSpoilerText(realText, false),
+      };
+    }
+    const base = text ?? safeText ?? realText ?? '';
+    return {
+      safeResolved: cleanSpoilerText(base, true),
+      realResolved: cleanSpoilerText(base, false),
+    };
+  }, [text, safeText, realText]);
+
+  const effectiveSafe = spoilerSafe && !revealed && !localRevealed;
+  const differs = safeResolved !== realResolved;
+  const showToggle = allowReveal && spoilerSafe && !revealed && differs;
+
+  if (!showToggle) {
+    return <span className={className}>{effectiveSafe ? safeResolved : realResolved}</span>;
+  }
+
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1.5">
+      <span className={className}>{effectiveSafe ? safeResolved : realResolved}</span>
+      <button
+        type="button"
+        aria-pressed={localRevealed}
+        aria-label="Reveal spoiler"
+        onClick={(e) => {
+          e.stopPropagation();
+          setLocalRevealed((prev) => !prev);
+        }}
+        className="t0-btn-ghost t0-touch inline-flex items-center gap-1 px-2 py-1 font-sans text-[11px] font-semibold text-[var(--accent-crimson-strong)]"
+      >
+        {localRevealed ? (
+          <>
+            <EyeOff className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span aria-hidden="true">Hide spoiler</span>
+          </>
+        ) : (
+          <>
+            <Eye className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span aria-hidden="true">Reveal spoiler</span>
+          </>
+        )}
+      </button>
+    </span>
+  );
+});
+
+const ContextSpoilerText = memo(function ContextSpoilerText(
+  props: Omit<SpoilerTextProps, 'spoilerSafe'>,
+) {
+  const { state } = useGuideProgress();
+  return <SpoilerTextInner {...props} spoilerSafe={state.preferences.spoilerSafe} />;
+});
+
+export const SpoilerText = memo(function SpoilerText({
+  spoilerSafe,
+  ...rest
+}: SpoilerTextProps) {
+  if (spoilerSafe !== undefined) {
+    return <SpoilerTextInner {...rest} spoilerSafe={spoilerSafe} />;
+  }
+  return <ContextSpoilerText {...rest} />;
 });
 
 interface SpoilerRevealTitleProps {

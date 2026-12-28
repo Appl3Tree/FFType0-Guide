@@ -69,7 +69,10 @@ const guide = await loadGuide(
     'data/progressLabels',
     'lib/spoiler',
   ],
-  { storage: 'lib/storage' },
+  {
+    storage: 'lib/storage',
+    bestiaryLookup: 'components/views/bestiaryDropLookup',
+  },
 );
 
 function uniqueIds(label, list) {
@@ -136,6 +139,56 @@ async function collectFiles(dir, extensions) {
 
 function stripComments(text) {
   return text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+}
+
+async function resolveRelativeTsModule(fromRelPath, spec) {
+  const basePath = path.resolve(path.dirname(path.join(srcDir, fromRelPath)), spec);
+  const candidates = [
+    basePath,
+    `${basePath}.ts`,
+    `${basePath}.tsx`,
+    `${basePath}.js`,
+    `${basePath}.mjs`,
+    path.join(basePath, 'index.ts'),
+    path.join(basePath, 'index.tsx'),
+  ];
+  for (const candidate of candidates) {
+    try {
+      const stat = await fs.stat(candidate);
+      if (stat.isFile()) {
+        return path.relative(srcDir, candidate).replace(/\\/g, '/');
+      }
+    } catch {
+      // candidate does not exist
+    }
+  }
+  return null;
+}
+
+async function collectTransitiveRelativeRuntimeImports(entryRelPath) {
+  const visited = new Set();
+  const stack = [entryRelPath];
+  while (stack.length > 0) {
+    const current = stack.pop();
+    if (!current || visited.has(current)) continue;
+    visited.add(current);
+    let src = '';
+    try {
+      src = await fs.readFile(path.join(srcDir, current), 'utf8');
+    } catch {
+      continue;
+    }
+    const runtimeRefs = collectImports(current, src).filter((ref) => !ref.typeOnly);
+    for (const ref of runtimeRefs) {
+      if (!ref.spec.startsWith('.')) continue;
+      const resolved = await resolveRelativeTsModule(current, ref.spec);
+      if (resolved && !visited.has(resolved)) {
+        stack.push(resolved);
+      }
+    }
+  }
+  visited.delete(entryRelPath);
+  return visited;
 }
 
 // =========================================================================
@@ -217,7 +270,34 @@ for (const relPath of [
       ),
       `src/${relPath} may ONLY import arsenalAndShops and bestiaryDropLookup among catalog/lookup modules, found: ${JSON.stringify(dataRefs)}`,
     );
+
+    const transitive = await collectTransitiveRelativeRuntimeImports(relPath);
+    const forbiddenTransitive = [...transitive].filter((modPath) =>
+      /campaignWalkthrough|freeTimeAndTasks|collectiblesAndEndgame|rubicusBestiary|trophiesAndEditions|catalogMaps|progressLabels|lib\/search\.ts$/i.test(
+        modPath,
+      ),
+    );
+    check(
+      forbiddenTransitive.length === 0,
+      `src/${relPath} MUST NEVER transitively import rubicusBestiary or unrelated heavy catalogs, found: ${JSON.stringify(forbiddenTransitive)}`,
+    );
   }
+}
+
+for (const relPath of ['components/views/bestiaryDropLookup.ts', 'lib/textSearch.ts']) {
+  const fullPath = path.join(srcDir, relPath);
+  let src = '';
+  try {
+    src = await fs.readFile(fullPath, 'utf8');
+  } catch {
+    check(false, `Missing required file: src/${relPath}`);
+    continue;
+  }
+  const runtimeImports = collectImports(relPath, src).filter((ref) => !ref.typeOnly);
+  check(
+    runtimeImports.length === 0,
+    `src/${relPath} MUST have ZERO runtime imports, found: ${JSON.stringify(runtimeImports)}`,
+  );
 }
 
 // =========================================================================
@@ -431,8 +511,29 @@ for (let i = 0; i < trackedBestiary.length; i += 1) {
 }
 const bestiaryNames = new Set(bestiary.map((b) => b.name));
 
+const bestiaryTargetRecords = guide.bestiaryLookup.BESTIARY_TARGET_RECORDS;
+check(
+  Array.isArray(bestiaryTargetRecords) && bestiaryTargetRecords.length === bestiary.length,
+  `BESTIARY_TARGET_RECORDS length mismatch: expected ${bestiary.length}, got ${bestiaryTargetRecords?.length}`,
+);
+equal(
+  bestiaryTargetRecords.map((record) =>
+    record.spoilerSafeName === undefined
+      ? { id: record.id, name: record.name }
+      : { id: record.id, name: record.name, spoilerSafeName: record.spoilerSafeName },
+  ),
+  bestiary.map((entry) =>
+    entry.spoilerSafeName === undefined
+      ? { id: entry.id, name: entry.name }
+      : { id: entry.id, name: entry.name, spoilerSafeName: entry.spoilerSafeName },
+  ),
+  'BESTIARY_TARGET_RECORDS 1:1 parity (id, name, spoilerSafeName) with RUBICUS_BESTIARY',
+);
+
 // =========================================================================
-// 6. Arsenal & Shops: 14 Cadets, 48 Accessories, 60 Spells (44+16), 6 Phantoma, 45 Items (18 Spoils), 23 Shops
+// 6. Full Arsenal & Shops Encyclopedia:
+//    14 Cadets, 224 Weapons (16×14), 253 Obtainable Accessories (48 Tomes) + 2 Unobtainable,
+//    60 Spells (44+16), 6 Phantoma, 123 Items across 8 Categories, 23 Concrete Shops
 // =========================================================================
 const cadets = guide.CADET_WEAPON_PROFILES;
 check(cadets.length === 14, `Expected 14 Class Zero Cadets, got ${cadets.length}`);
@@ -443,9 +544,39 @@ equal(
   'CADET_WEAPON_PROFILES vs ALL_ULTIMATE_WEAPON_IDS parity',
 );
 
+const weapons = guide.WEAPONS;
+check(weapons.length === 224, `Expected 224 Weapons (16 tiers × 14 cadets), got ${weapons.length}`);
+const weaponIds = uniqueIds('Weapons', weapons);
+for (const profile of cadets) {
+  const cadetWeapons = weapons.filter((w) => w.cadet === profile.cadet);
+  check(
+    cadetWeapons.length === 16,
+    `Expected exact 16 weapons for ${profile.cadet}, got ${cadetWeapons.length}`,
+  );
+  equal(
+    cadetWeapons.map((w) => w.tier),
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+    `${profile.cadet} weapon tiers 1..16`,
+  );
+  const tier16Weapon = cadetWeapons.find((w) => w.tier === 16);
+  check(
+    tier16Weapon?.name === profile.ultimateWeapon,
+    `${profile.cadet} Tier 16 weapon "${tier16Weapon?.name}" must match CADET_WEAPON_PROFILES ultimateWeapon "${profile.ultimateWeapon}"`,
+  );
+}
+
 const accessories = guide.ACCESSORIES;
-check(accessories.length === 48, `Expected 48 Accessories, got ${accessories.length}`);
+check(
+  accessories.length === 253,
+  `Expected exact 253 Obtainable Accessories, got ${accessories.length}`,
+);
 const accessoryIds = uniqueIds('Accessories', accessories);
+const magicTomes = accessories.filter((a) => a.category === 'Magic Tomes');
+check(magicTomes.length === 48, `Expected exact 48 Magic Tomes, got ${magicTomes.length}`);
+check(
+  Array.isArray(guide.UNOBTAINABLE_ACCESSORIES) && guide.UNOBTAINABLE_ACCESSORIES.length === 2,
+  `Expected 2 documented unobtainable accessories, got ${guide.UNOBTAINABLE_ACCESSORIES?.length}`,
+);
 
 const spells = guide.ALTOCRYSTARIUM_SPELLS;
 check(spells.length === 60, `Expected 60 Altocrystarium Spells, got ${spells.length}`);
@@ -463,10 +594,61 @@ const phantomaIds = uniqueIds('Phantoma Catalog', phantoma);
 
 const consumablesAndSpoils = guide.CONSUMABLES_AND_SPOILS;
 check(
-  consumablesAndSpoils.length === 45,
-  `Expected 45 Consumables & Monster Spoils, got ${consumablesAndSpoils.length}`,
+  consumablesAndSpoils.length === 123,
+  `Expected 123 Non-Equipment Items, Spoils & Costumes, got ${consumablesAndSpoils.length}`,
 );
 const itemIds = uniqueIds('Consumables & Spoils', consumablesAndSpoils);
+
+const requiredItemCategories = [
+  'Recovery',
+  'Militesi & Concordian',
+  'Monster Spoil',
+  'Resale & Collector',
+  'Stat Enhancer',
+  'Present & Green',
+  'Key Item',
+  'Costume',
+];
+for (const cat of requiredItemCategories) {
+  const count = consumablesAndSpoils.filter((item) => item.category === cat).length;
+  check(count > 0, `CONSUMABLES_AND_SPOILS missing entries for category "${cat}"`);
+}
+
+const megalixir = consumablesAndSpoils.find((item) => item.id === 'item-12');
+check(
+  Boolean(megalixir && megalixir.name === 'Megalixir' && megalixir.droppedBy?.length >= 2),
+  'item-12 (Megalixir) must include verified droppedBy entries (Iron Giant, Red Giant)',
+);
+
+const militesiConcordian = consumablesAndSpoils.filter(
+  (item) => item.category === 'Militesi & Concordian',
+);
+check(
+  militesiConcordian.length === 10,
+  `Expected 10 Militesi & Concordian items, got ${militesiConcordian.length}`,
+);
+const nonDropMcNames = {
+  'item-mc-06': 'Ferrum Medica',
+  'item-mc-10': 'Draco Medica',
+};
+for (const mc of militesiConcordian) {
+  if (mc.id in nonDropMcNames) {
+    check(
+      mc.name === nonDropMcNames[mc.id],
+      `Expected ${mc.id} to be "${nonDropMcNames[mc.id]}", got "${mc.name}"`,
+    );
+    check(
+      mc.droppedBy === undefined,
+      `Militesi & Concordian item ${mc.id} (${mc.name}) must have droppedBy === undefined`,
+    );
+  } else {
+    check(
+      Array.isArray(mc.droppedBy) && mc.droppedBy.length > 0,
+      `Militesi & Concordian item ${mc.id} (${mc.name}) must have non-empty droppedBy`,
+    );
+  }
+}
+
 const monsterSpoils = consumablesAndSpoils.filter((item) => item.category === 'Monster Spoil');
 check(monsterSpoils.length === 18, `Expected 18 Monster Spoils, got ${monsterSpoils.length}`);
 const spoilsWithDrops = monsterSpoils.filter(
@@ -488,11 +670,74 @@ for (const item of consumablesAndSpoils) {
 const shops = guide.ORIENCE_SHOPS;
 check(shops.length === 23, `Expected 23 Orience Shops, got ${shops.length}`);
 const shopIds = uniqueIds('Orience Shops', shops);
+const forbiddenShopPlaceholder =
+  /\b(?:Varies|Standard town rate|Regular Shop)\b|Starter Upgrade Weapons \(14 cadets\)|200-Killsight Armory Weapons \(14 cadets\)|Finis Mission Armory Weapons \(14 cadets\)|30-Kill Cadet Weapons \(14 cadets\)|700-Kill Cadet Weapons \(14 cadets\)|300-Killsight Double-EXP Weapons \(14 cadets\)/i;
+const exactShopPricePattern = /^(?:[\d,]+\s+(?:Gil|SPP)|40×\s+[A-Za-z]+\s+Phantoma)$/;
+const normalizeCatalogName = (name) => name.trim().normalize('NFC').toLowerCase();
+const canonicalWeaponFullNames = new Set(
+  weapons.map((w) => normalizeCatalogName(`${w.name} (${w.cadet})`)),
+);
+const canonicalWeaponBareNames = new Set(weapons.map((w) => normalizeCatalogName(w.name)));
+const cadetNamesLower = new Set(cadets.map((c) => normalizeCatalogName(c.cadet)));
+const canonicalCatalogNames = new Set();
+const registerCanonicalName = (rawName, allowParentheticalAlias) => {
+  canonicalCatalogNames.add(normalizeCatalogName(rawName));
+  const parenMatch = rawName.match(/^(.*?)\s*\(([^()]+)\)$/);
+  if (parenMatch) {
+    canonicalCatalogNames.add(normalizeCatalogName(parenMatch[1]));
+    if (allowParentheticalAlias) {
+      const inner = normalizeCatalogName(parenMatch[2]);
+      if (inner !== 'default' && inner !== 'visual toggle') {
+        canonicalCatalogNames.add(inner);
+      }
+    }
+  }
+};
+for (const acc of accessories) registerCanonicalName(acc.name, true);
+for (const item of consumablesAndSpoils) registerCanonicalName(item.name, true);
+for (const phan of phantoma) {
+  canonicalCatalogNames.add(normalizeCatalogName(`${phan.color} Phantoma`));
+  for (const segment of phan.tiers.split(/[→·]/)) {
+    const tierName = segment
+      .replace(/^\s*T\d+\s+/i, '')
+      .replace(/\s*\([^)]*\)\s*$/, '')
+      .trim();
+    if (tierName) {
+      canonicalCatalogNames.add(normalizeCatalogName(`${tierName} Phantoma`));
+    }
+  }
+}
+const resolvesToCanonicalShopEntry = (rawItem) => {
+  const key = normalizeCatalogName(rawItem);
+  if (canonicalWeaponFullNames.has(key) || canonicalCatalogNames.has(key)) return true;
+  const cadetSuffix = rawItem.trim().match(/^(.*?)\s*\(([^()]+)\)$/);
+  if (cadetSuffix && cadetNamesLower.has(normalizeCatalogName(cadetSuffix[2]))) {
+    return canonicalWeaponFullNames.has(key);
+  }
+  return canonicalWeaponBareNames.has(key);
+};
+
+let totalShopStockRows = 0;
 for (const shop of shops) {
   check(
     Array.isArray(shop.stock) && shop.stock.length > 0,
     `Shop ${shop.id} (${shop.name}): stock must be non-empty`,
   );
+  totalShopStockRows += shop.stock.length;
+  for (const row of shop.stock) {
+    check(
+      !forbiddenShopPlaceholder.test(row.item) && !forbiddenShopPlaceholder.test(row.price),
+      `Shop ${shop.id} (${shop.name}): placeholder stock/price detected -> ${JSON.stringify(row)}`,
+    );
+    check(
+      exactShopPricePattern.test(row.price),
+      `Shop ${shop.id} (${shop.name}): non-exact price "${row.price}" on "${row.item}"`,
+    );
+    check(
+      resolvesToCanonicalShopEntry(row.item),
+      `Shop ${shop.id} (${shop.name}): stock item "${row.item}" does not resolve to a canonical entry in WEAPONS, ACCESSORIES, CONSUMABLES_AND_SPOILS, or PHANTOMA_CATALOG`,
+    );
+  }
 }
 
 // =========================================================================
@@ -608,6 +853,7 @@ for (const [label, set] of [
   ['Endgame', endgameIds],
   ['Bestiary', bestiaryIds],
   ['Cadets', cadetIds],
+  ['Weapons', weaponIds],
   ['Accessories', accessoryIds],
   ['Spells', spellIds],
   ['Phantoma', phantomaIds],
@@ -641,6 +887,9 @@ const labelLeakPatterns = [
   /\bMachina['’]s\s+Crystal\b/i,
   /\bTempus\s+Finis\b/i,
   /\bVerdict:\s*Finis\b/i,
+  /\bInvasion\s+of\s+the\s+Rursus\b/i,
+  /\bPand(?:ae|æ)monium\b/i,
+  /\bBecome\s+l['’]Cie\b/i,
 ];
 
 for (const id of guide.ALL_TRACKABLE_IDS) {
@@ -812,5 +1061,5 @@ for (const fullPath of componentFiles) {
 }
 
 finish(
-  `${chapters.length} chapters, ${watchpoints.length} watchpoints, ${steps.length} steps, ${breaks.length} breaks, ${trials.length} trials, ${tasks.length} tasks (58/2/17), ${lectures.length} lectures (30/30), ${recruits.length} recruits, ${ch8Scenes.length} Ch.8 scenes, ${crystals.length} crystals, ${eidolons.length} eidolons (6 classes), ${endgame.length} endgame, ${trackedBestiary.length}+${personaeBestiary.length} Rubicus, ${cadets.length} cadets, ${accessories.length} accessories, ${spells.length} spells (44+16), ${monsterSpoils.length} spoils (100% drop parity), ${shops.length} shops, ${achievements.length} achievements (${xboxSum}G; 12 Ch.7 cutoff), ${guide.ALL_TRACKABLE_IDS.length}/${guide.storage.MAX_CHECKED_KEYS} trackables (100% labeled & linked), strict CSP/chunk/Firestore lockstep verified`,
+  `${chapters.length} chapters, ${watchpoints.length} watchpoints, ${steps.length} steps, ${breaks.length} breaks, ${trials.length} trials, ${tasks.length} tasks (58/2/17), ${lectures.length} lectures (30/30), ${recruits.length} recruits, ${ch8Scenes.length} Ch.8 scenes, ${crystals.length} crystals, ${eidolons.length} eidolons (6 classes), ${endgame.length} endgame, ${trackedBestiary.length}+${personaeBestiary.length} Rubicus, ${cadets.length} cadets, ${weapons.length} weapons (16×14), ${accessories.length} accessories (${magicTomes.length} tomes) + ${guide.UNOBTAINABLE_ACCESSORIES.length} unobtainable, ${spells.length} spells (44+16), ${consumablesAndSpoils.length} items (8 categories; 100% drop parity), ${shops.length} concrete shops (${totalShopStockRows} rows, 0 placeholders), ${achievements.length} achievements (${xboxSum}G; 12 Ch.7 cutoff), ${guide.ALL_TRACKABLE_IDS.length}/${guide.storage.MAX_CHECKED_KEYS} trackables (100% labeled & linked), strict CSP/chunk/Firestore lockstep verified`,
 );

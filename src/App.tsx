@@ -588,7 +588,7 @@ export function App() {
                   className="t0-touch inline-flex max-w-full items-center gap-2 text-left"
                 >
                   <VermilionCrestSvg size={30} className="shrink-0 lg:hidden" />
-                  <span className="truncate sm:hidden">Type-0 HD</span>
+                  <span className="truncate sm:hidden">Type-0</span>
                   <span className="hidden truncate sm:inline lg:hidden">FF Type-0 HD</span>
                   <span className="hidden truncate lg:inline">
                     Final Fantasy Type-0 HD · Orience Tactical Dossier

@@ -86,12 +86,27 @@
 
 ---
 
+## Post-Review Full Reference Encyclopedia Upgrade & Independent Re-Audit
+
+Following the initial 6-persona review, `FFType0-Guide` was upgraded from sampled highlights to a complete zero-placeholder Reference Encyclopedia (`224` weapons, `253` obtainable accessories + `2` unobtainable, `123` non-equipment items/spoils/enhancers/greens/presents/key items/costumes, `23` concrete shops / `390` stock rows), then independently re-audited by two fresh specialist reviewers (`Type0CatalogFactsReview` & `Type0CatalogUXReview`). Every release-blocking and material finding was remediated:
+
+| ID | Area | Finding | Resolution |
+|---|---|---|---|
+| **ENC-F1** | **Weapon ATK Stats** (`arsenalAndShops.ts`) | 6 weapons copied GameFAQs/FFWiki transcription typos (`Voltaic Flute`, `Blessed Bow`, `MTek-II Prime`, `Mythril Saber`, `Dancing Daggers`, `Wildfire Daggers`). | Corrected all 6 ATK values (`46`, `56`, `46`, `36`, `8`, `36`) across `WEAPONS`, `CADET_WEAPON_PROFILES`, `ORIENCE_SHOPS`, and `CONTENT_VERIFICATION.md` against Prima eGuide, Ultimania, and TrueAchievements #12. |
+| **ENC-F2** | **Enemy Drops vs. Surrender / Pickup Sources** (`arsenalAndShops.ts`, `rubicusBestiary.ts`, `ArsenalAndShopsView.tsx`, `audit-data.mjs`) | `Ferrum Medica` and `Draco Medica` are pickup/SO-only (never enemy-dropped/surrendered); `Imperial Officer` does not surrender; `Aes`/`Argentum`/`Aurum Medica` surrender from `Dracoknight`/`Wingvern`/`Skyvern`; UI labeled surrender/SO links as kill drops. | Removed fabricated `droppedBy` from `item-mc-06`/`item-mc-10`, corrected surrender unit arrays and `rubicusBestiary.ts` text, renamed UI heading to `'Bestiary Sources — Drop / Surrender / SO Target'`, and updated `audit-data.mjs` assertions. |
+| **ENC-F3..F5** | **Accessory Stats, HD Bazz Price, Monster Spoils & Hourglasses** (`arsenalAndShops.ts`, `rubicusBestiary.ts`) | `Aria's Amulet` omitted `All Damage -10%`; `Iceblade Hilt` omitted `Piercing`; `Protector Ring` HD Bazz price is `6,500 Gil`; `Turtle Shell`/`Light Feather`/`Beast Flesh`/`Beast Horn` missed canonical Bestiary droppers; Hourglass NG+ S-Rank difficulty sources vague; 4 shop enhancer rows had trailing stat text. | Restored omitted resistance stats, updated HD Bazz price (`6,500 Gil`), completed all Monster Spoil drop links & `Ice Flan` `Ice Shard` text, specified exact Officer / Agito-Finis Code Crimson S-Rank sources, and canonicalized all 390 shop stock row names. |
+| **ENC-U1** | **Concrete Shop Visibility & Jump Links** (`ArsenalAndShopsView.tsx`) | `SHOP_PREVIEW_ROWS = 14` hid non-weapon stock behind 14 cadet weapons; `#shop-*` `Ctrl+K` jumps left shops collapsed; stock items lacked encyclopedia links; expand toggled `lg:col-span-2` causing grid reflow. | Raised `SHOP_PREVIEW_ROWS` to `32`, auto-expanded `#shop-*` on `pendingNav`, rendered shops in a stable full-width stack, precomputed per-row folded haystacks, and linked concrete stock items directly to `#wpn-*`/`#acc-*`/`#item-*`/`#phan-*` cards. |
+| **ENC-U2..U3** | **Global Search Ranking, Local Multi-Word & `2x exp` Filtering** (`textSearch.ts`, `search.ts`, `ArsenalAndShopsView.tsx`, `tabListNav.ts`) | Weapon titles with `(<Cadet>)` & parenthetical aliases couldn't hit exact `score = 5`; missing tracked-target tie-breaking; local filters used contiguous substring without `×`→`x`; `cadets` anchor didn't clear active weapon filters; 2-frame rAF retry too tight. | Created zero-import `src/lib/textSearch.ts` (`foldSearch` with `×`→`x`, `tokenizeQuery`); added alias `foldedTitles` + `tracked: boolean` tie-breaking in `search.ts`; enabled multi-word token search & unconditional `cadets` filter reset in `ArsenalAndShopsView`; raised `scheduleAnchorFocus` to 8 rAF frames. |
+| **ENC-U4..U7** | **True Chunk Isolation, Valid ARIA `aria-controls`, Ch. 8 Spoiler Redaction, Per-Item Reveal, `Reset Filters`, 60-Item Pagination & Mobile 390px Grid** (`bestiaryDropLookup.ts`, `spoiler.ts`, `SpoilerText.tsx`, `ArsenalAndShopsView.tsx`, `RubicusBestiaryView.tsx`, `App.tsx`, `audit-*.mjs`) | `bestiaryDropLookup.ts` statically imported `rubicusBestiary.ts`; inactive tabpanels unmounted breaking `aria-controls`; `Invasion of the Rursus`/`Pandæmonium`/`Become l'Cie` unredacted; no per-card spoiler reveal; no `Reset Filters`; 40-item pagination `"Load More"`; 390px 4-column tab squeeze. | Replaced `bestiaryDropLookup.ts` with zero-import 84-entry `BESTIARY_TARGET_RECORDS` verified 1:1 by recursive `audit-data.mjs`; kept all 4 `role="tabpanel"` wrappers mounted with `hidden`; added Ch. 8 redaction rules + `SpoilerText` `spoilerSafe`/`allowReveal` props; added one-click `Reset Filters`; updated pagination to `60` + `"Show More"`; switched Arsenal tablist to `grid-cols-2 sm:grid-cols-4` and `<sm` brand to `Type-0`. |
+
+---
+
 ## Final Automated Verification Telemetry (Post-Final-Edit, Exit Code 0)
 - `npm run typecheck` (`tsc -b`): **0 errors**
 - `npm run lint` (`eslint .`): **0 errors, 0 warnings**
 - `npm test` (`vitest run` v5.1.2): **2 test files, 26/26 passed**
-- `npm run audit:data`: **PASSED** (`416/800` trackables 100% labeled & linked, strict CSP/DOM-sink/chunk/Firestore lockstep)
+- `npm run audit:data`: **PASSED** (`224` weapons `16×14`, `253` accessories [`48` tomes] + `2` unobtainable, `60` spells [`44+16`], `123` items across 8 categories [100% drop parity], `23` concrete shops [`390` rows, `0` placeholders], `416/800` trackables 100% labeled & linked, recursive chunk isolation, strict CSP/DOM-sink & Firestore lockstep)
 - `npm run audit:missables`: **PASSED**
-- `npm run audit:search`: **PASSED** (`safe=609`, `full=609`, `0` spoiler leaks, `28` queries)
+- `npm run audit:search`: **PASSED** (`safe=1116`, `full=1116`, `0` spoiler leaks, `42` relevance queries, `4` top-1 tie-breaks & `"2x exp"` folding verified)
 - `npm audit --omit=dev --audit-level=moderate` & `npm audit --audit-level=high`: **0 vulnerabilities**
-- `npm run build` (Vite 6.4.6): **`dist/assets/index-Bx0qYMDz.js` = `130.70 kB` (`34.79 kB` gzip)**, `dist/404.html` copied.
+- `npm run build` (Vite 6.4.6): **`dist/assets/index-*.js` = `132.05 kB` (`35.08 kB` gzip)**, `dist/404.html` copied.

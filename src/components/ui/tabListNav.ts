@@ -9,9 +9,11 @@ export interface NavigationRequest {
   nonce: number;
 }
 
+const MAX_ANCHOR_RAF_PASSES = 8;
+
 /**
  * Waits for React commit + paint before scrolling & focusing a search target anchor,
- * retrying one additional animation frame when local filters/tabs or pagination just expanded.
+ * retrying up to 8 animation frames when local filters/tabs or large paginated directories expand.
  */
 export function scheduleAnchorFocus(
   anchorId: string,
@@ -19,18 +21,17 @@ export function scheduleAnchorFocus(
   options?: { fallbackId?: string; onFallback?: () => void },
 ): () => void {
   let cancelled = false;
-  let frame1 = 0;
-  let frame2 = 0;
+  let currentFrame = 0;
 
-  const attempt = (isSecondPass: boolean) => {
+  const attempt = (pass: number) => {
     if (cancelled) return;
     if (document.getElementById(anchorId)) {
       scrollAndFocusElement(anchorId);
       onComplete();
       return;
     }
-    if (!isSecondPass) {
-      frame2 = window.requestAnimationFrame(() => attempt(true));
+    if (pass < MAX_ANCHOR_RAF_PASSES) {
+      currentFrame = window.requestAnimationFrame(() => attempt(pass + 1));
       return;
     }
     if (options?.fallbackId && document.getElementById(options.fallbackId)) {
@@ -40,11 +41,10 @@ export function scheduleAnchorFocus(
     onComplete();
   };
 
-  frame1 = window.requestAnimationFrame(() => attempt(false));
+  currentFrame = window.requestAnimationFrame(() => attempt(1));
   return () => {
     cancelled = true;
-    window.cancelAnimationFrame(frame1);
-    window.cancelAnimationFrame(frame2);
+    window.cancelAnimationFrame(currentFrame);
   };
 }
 

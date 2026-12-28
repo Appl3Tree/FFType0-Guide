@@ -262,13 +262,44 @@ export interface CadetWeaponProfile {
   uniqueAccessory800Phantoma: string;
 }
 
-export interface AccessoryEntry {
-  id: string;
+export interface WeaponEntry {
+  id: string; // wpn-001..wpn-224
+  cadet: string;
+  tier: number; // 1..16
+  weaponType: string;
   name: string;
-  category: 'Endgame & Unique' | 'SP Rank Ladder' | 'Character-Unique' | 'Atra Breakable';
+  attack: number;
+  bonusEffect: string;
+  acquisition: string;
+}
+
+export type AccessoryCategory =
+  | 'Bangles & Bracelets'
+  | 'Rings'
+  | 'Gloves & Gauntlets'
+  | 'Shields & Targes'
+  | 'Magic Tomes'
+  | 'Elemental & Wyrm Armlets'
+  | 'Headgear, Armor & Footwear'
+  | 'Status & Weather Gear'
+  | 'Breakable & After-Dark'
+  | 'SP Rank Ladder'
+  | 'Character-Unique'
+  | 'Endgame & Unique';
+
+export interface AccessoryEntry {
+  id: string; // acc-001..acc-253
+  name: string;
+  category: AccessoryCategory;
   statsAndEffects: string;
   acquisition: string;
   notes?: string;
+}
+
+export interface UnobtainableAccessoryEntry {
+  name: string;
+  statsAndEffects: string;
+  notes: string;
 }
 
 export interface SpellEntry {
@@ -289,10 +320,20 @@ export interface PhantomaEntry {
   bestFarm: string;
 }
 
+export type ItemCatalogCategory =
+  | 'Recovery'
+  | 'Militesi & Concordian'
+  | 'Monster Spoil'
+  | 'Resale & Collector'
+  | 'Stat Enhancer'
+  | 'Present & Green'
+  | 'Key Item'
+  | 'Costume';
+
 export interface ConsumableOrSpoilEntry {
   id: string;
   name: string;
-  category: 'Recovery' | 'Militesi & Concordian' | 'Monster Spoil';
+  category: ItemCatalogCategory;
   effect: string;
   sources: string;
   droppedBy?: string[];
@@ -336,6 +377,7 @@ export interface SearchResultItem {
     | 'Endgame'
     | 'Rubicus Bestiary'
     | 'Cadet & Weapon'
+    | 'Weapon'
     | 'Accessory'
     | 'Altocrystarium Spell'
     | 'Phantoma'

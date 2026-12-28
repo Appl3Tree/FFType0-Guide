@@ -392,7 +392,7 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     id: 'crys-42',
     number: 42,
     name: "Rem's",
-    spoilerSafeName: "Pandæmonium l'Cie Crystal A",
+    spoilerSafeName: "Final-Dungeon l'Cie Crystal A",
     area: 'Pandæmonium (Ch. 8)',
     chapterGate: 'Ch. 8 Final Dungeon',
     acquisition:
@@ -405,7 +405,7 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     id: 'crys-43',
     number: 43,
     name: "Machina's",
-    spoilerSafeName: "Pandæmonium l'Cie Crystal B",
+    spoilerSafeName: "Final-Dungeon l'Cie Crystal B",
     area: 'Pandæmonium (Ch. 8)',
     chapterGate: 'Ch. 8 Final Dungeon',
     acquisition:

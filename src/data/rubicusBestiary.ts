@@ -468,7 +468,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     statusImmunities: 'Agile elite infantry; vulnerable to Breaksight and Killsight.',
     sightWindow: 'Flashes Breaksight/Killsight at the end of spear thrusts and leaping plunges.',
     dropsAndPhantoma:
-      'Concordian Medica items (Ferrum/Aes/Argentum/Aurum/Draco Medica); Tonogiri in Chapter 7-1 is the sole source of Argent Phantoma.',
+      'Surrender rewards: Aes, Argentum, and Aurum Medica (plus Ice/Defense Magic Enhancers); Tonogiri in Chapter 7-1 is the sole source of Argent Phantoma.',
     tactics:
       'Accept Toguagh’s Buzzkill on the Beach Task before slaying the Innsmouth Coast Coastal Warden—it spawns only once per playthrough. Dodge spear dives cleanly and counter immediately.',
   },
@@ -482,7 +482,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     affinities: 'Airborne draconic unit; ranged weapons and lock-on spells counter its flight.',
     statusImmunities: 'Airborne mobility avoids ground-only swings.',
     sightWindow: 'Opens Killsight/Breaksight during swooping dives and breath windups.',
-    dropsAndPhantoma: 'Concordian Medica drops; Generic Phantoma.',
+    dropsAndPhantoma: 'Surrender rewards: Aes, Argentum, and Aurum Medica; Generic Phantoma.',
     tactics:
       'Track swoops with Ace, King, Trey, or RF/MIS spells to snap its Killsight mid-dive.',
   },
@@ -498,7 +498,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     statusImmunities: 'Airborne draconic unit.',
     sightWindow: 'Flashes Breaksight/Killsight right before breath attacks and dive strikes.',
     dropsAndPhantoma:
-      'Concordian Medica; Lesser Lopros drops Dragon Fang (Quick + Freecast); Generic/High-Level Phantoma.',
+      'Surrender rewards: Aes, Argentum, and Aurum Medica; Lesser Lopros kill drops: Dragon Fang (Quick + Freecast), Beast Flesh, Beast Horn; Generic/High-Level Phantoma.',
     tactics:
       'When grinding 99 Lesser Lopros in Dragon Sanctuary for Amiter’s Task and l’Cie Albus’s Crystal, equip BOM-II spells or fast ranged cadets to clear respawning packs swiftly.',
   },
@@ -513,7 +513,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     affinities: 'Heavy Concordian dragon; sustained Breaksights and charged spells break its guard.',
     statusImmunities: 'Elite draconic chassis; resistant to casual flinching.',
     sightWindow: 'Opens Breaksight after breath volleys and sweeping tail/wing dives.',
-    dropsAndPhantoma: 'Concordian Medica; High-Level Phantoma; multiple mission SO rewards.',
+    dropsAndPhantoma: 'High-Level Phantoma; multiple mission SO rewards (Vulcan, Balberith, Death).',
     tactics:
       'Three major unlocks (Vulcan, Balberith, Death) depend on Diepvern Special Orders—bring a high-burst ranged or magic cadet and prioritize SO conditions when it appears.',
   },
@@ -528,7 +528,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     affinities: 'Heavy armored dragon; punish Breaksights and keep moving during breath attacks.',
     statusImmunities: 'Heavy draconic poise resists light stagger.',
     sightWindow: 'Clear Breaksight flash during breath windups and diving slams.',
-    dropsAndPhantoma: 'Concordian Medica; High-Level Phantoma.',
+    dropsAndPhantoma: 'High-Level Phantoma.',
     tactics:
       'Watch its aerial ascent and roll away from shockwave landings before countering with ranged shots or charged magic.',
   },
@@ -543,7 +543,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     affinities: 'Fast aerial scout dragon; falls quickly to homing cards, bows, and RF magic.',
     statusImmunities: 'High aerial evasion against slow melee.',
     sightWindow: 'Brief Killsight flash during swooping passes.',
-    dropsAndPhantoma: 'Concordian Medica; Generic Phantoma.',
+    dropsAndPhantoma: 'Generic Phantoma.',
     tactics:
       'Use Trey’s charged arrows, King’s rapid fire, or Ace’s homing cards to pick off fast-moving Flyverns cleanly.',
   },
@@ -698,7 +698,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     affinities: 'Ice-aligned Flan; avoid Ice spells and counter with Fire magic.',
     statusImmunities: 'Elemental Flan profile; resists matching Ice attacks.',
     sightWindow: 'Flashes Killsight/Breaksight during lunge hops and spell windups.',
-    dropsAndPhantoma: 'Drops Flan Ooze (Trance + Quick); Elemental-type Phantoma.',
+    dropsAndPhantoma: 'Drops Ice Shard (Protect) and Flan Ooze (Trance + Quick); Elemental-type Phantoma.',
     tactics:
       'Use Fire BOM-II or RF spells to melt groups rapidly while dodging Frost projectiles.',
   },
