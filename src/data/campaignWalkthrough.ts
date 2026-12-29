@@ -224,6 +224,28 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       firstClear: [{ officer: 'Fire SHG + Megalixir', agito: 'Power Sash', finis: 'Crystal Gloves' }],
       note: 'Not replayable from the Title Screen. Harvest nearly everything (about 45 Phantoma available): aim for 16 at the first Relic Terminal, 25 after Airship Landing, and 40 before placing the magicite. Try for the final terminal by 5:30. In NG+, equip SP Crystal in Ace’s first slot at the end of the previous run; the prologue overwrites the second slot with Life Armlet.',
     },
+    recoveryStatus: 'next-playthrough',
+    bossQuickCards: [
+      {
+        bestiaryId: 'best-22',
+        bossName: 'Dáinsleif',
+        hp: '4,500 HP',
+        weakness: 'Lightning ×1.5',
+        immuneResist: 'All Statuses & Killsight Immune',
+        keyDropOrReward: 'Officer: Fire SHG + Megalixir · Agito: Power Sash · Finis: Crystal Gloves',
+        sightTrigger: 'Breaksight (9–13% HP) right after charge lunges & sweeping beam recovery',
+        killMoveWarning: 'Sweeping linear laser & full-courtyard charge — strafe sideways; Odin phase finishes early with Zantetsuken',
+      },
+    ],
+    fieldNotes: [
+      {
+        title: 'Prologue Knowing Tag & Non-Replayable S-Rank Note',
+        category: 'Field Pickup',
+        recoveryStatus: 'next-playthrough',
+        summary:
+          'Mission 0 cannot be replayed from the Title Screen — harvest nearly every enemy (~45 Phantoma total; target 16 at Terminal 1, 25 after Airship Landing, 40 before magicite) and grab the glowing Knowing Tag beside the fallen cadet just past the first gate.',
+      },
+    ],
     route: [
       { title: 'Dáinsleif · Odin phase', instructions: 'Dodge the charges and use Zantetsuken. Releasing the charge early gives roughly a 20% chance of an instant finish if you need to save time; hold it longer for better odds.' },
       { title: 'Dáinsleif · Class Zero phase', instructions: 'The armor has 4,500 HP, takes ×1.5 Lightning damage and is immune to Killsight and statuses. Dodge sideways through the sweeping laser and charge, then hit the yellow Breaksight as the attack recovers. Ace’s cards or Lightning magic let you punish it from range.' },
@@ -251,6 +273,52 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Clear the two remaining events (Dr. Al-Rashia in Sorcery and Rem/Machina on the Terrace). While in Sorcery, enable Special Orders with the INFO NPC, so the next mission’s orders can appear.',
       'Begin greeting class Moogles in every wing you visit toward Moogle Mingler (all 13 classes before the Chapter 7 cutoff).',
     ],
+    recoveryStatus: 'next-playthrough',
+    shopUnlocks: [
+      {
+        shopId: 'shop-orderly',
+        shopName: 'Orderly Shop (Classroom Zero)',
+        region: 'Akademeia',
+        unlockCondition: 'Initial Chapter 2 stock (only regular Gil Potion & Ether vendor)',
+        recommendedBuys: [
+          { item: 'Potion', cost: '100 Gil', reason: 'Keep a light reserve for Mission 1; conserve Gil for town gear & Emina gifts' },
+          { item: 'Ether', cost: '2,000 Gil', reason: 'Emergency MP only — Phantoma harvesting restores MP for free' },
+        ],
+      },
+      {
+        shopId: 'shop-armory',
+        shopName: 'Akademeia Armory',
+        region: 'Akademeia',
+        unlockCondition: 'Initial Chapter 2 stock (14 starter weapons + 3 basic accessories)',
+        recommendedBuys: [
+          { item: 'Starter Upgrade Weapon (Active Leads)', cost: '1,200 Gil each', reason: 'Buy only for 1–2 primary leads (e.g., Ace Argentic Deck, King Twin Magnums); skip bench cadets' },
+          { item: 'Iron Bangle / Ferric Ring / Buckler', cost: '1,000 Gil each', reason: 'Optional early survivability; McTighe & missions soon provide cheaper upgrades' },
+        ],
+      },
+      {
+        shopId: 'shop-spp',
+        shopName: 'SPP Post (Central Command)',
+        region: 'Akademeia',
+        unlockCondition: 'Initial Chapter 2 stock (200-SPP cadet weapons unlock after 30 kills each)',
+        recommendedBuys: [
+          { item: 'Feathered Cap / Black Belt', cost: '200 / 400 SPP', reason: 'Affordable early stat accessories if SPP is enabled' },
+          { item: '30-Kill Cadet Weapons (ATK 8)', cost: '200 SPP each', reason: 'Beats 1,200-Gil Armory starters once a lead hits 30 kills; bank remaining SPP for lifetime milestones' },
+        ],
+        notableStock: [
+          { item: 'Hi-Potion', price: '160 SPP', notes: 'Initial SPP stock' },
+          { item: 'Ether', price: '400 SPP', notes: 'Initial SPP stock' },
+        ],
+      },
+    ],
+    fieldNotes: [
+      {
+        title: 'Aki & Fuyu 12-Chat Chain — Chats #1 & #2 (40,000 Gil Finale)',
+        category: 'NPC Chain',
+        recoveryStatus: 'next-playthrough',
+        summary:
+          'Mandatory opening chats with Aki in the Fountain Courtyard (#1) and Entrance (#2). All 12 non-event chats through Chapter 8 award 40,000 Gil (1 missed = Tiara; 2+ missed = nothing).',
+      },
+    ],
     tactics:
       'In New Game+, previously viewed scenes display a green checkmark and cost 0 hours to replay for repeat consumables.',
   },
@@ -274,6 +342,42 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       firstClear: [{ officer: 'Tactical Vest + Remedy (Orderly Shop)', agito: 'Mythril Ring (Armory)', finis: 'Diamond Ring (Orderly Shop)' }],
       note: 'Take the early east detour and the west side room by the barricaded stairs. In the final area, leave the boss alive and harvest respawning soldiers to reach 47 before finishing and harvesting him. Do not force surrenders on a Phantoma run.',
     },
+    recoveryStatus: 'mission-replay',
+    shopUnlocks: [
+      {
+        shopId: 'shop-orderly',
+        shopName: 'Orderly Shop (Classroom Zero)',
+        region: 'Akademeia',
+        unlockCondition: "After Officer clear of The Cadets' First Deployment",
+        recommendedBuys: [
+          { item: 'Remedy', cost: '50 Gil', reason: 'Dirt-cheap status cure; stock 10–20 immediately', condition: 'Officer Clear' },
+          { item: 'Tactical Vest (Free First-Clear Reward)', cost: '0 Gil (Mission Reward)', reason: 'Ballistic Damage -10%; equip on your active ranged lead', condition: 'Officer Clear' },
+        ],
+        notableStock: [
+          { item: 'Mythril Ring (Armory)', price: '6,000 Gil', notes: 'Agito clear unlock' },
+          { item: 'Diamond Ring (Armory)', price: '8,000 Gil', notes: 'Finis clear unlock' },
+        ],
+      },
+      {
+        shopId: 'shop-mctighe',
+        shopName: 'McTighe Town Shop',
+        region: 'Rubrum Region',
+        unlockCondition: 'Liberated on mission clear (visitable once World Map opens in Ch. 2 FT3)',
+        recommendedBuys: [
+          { item: 'Teleport Stone', cost: '2,000 Gil', reason: 'Instant escape from overworld/dungeon traps once overworld opens' },
+          { item: 'Bronze Bangle / Cupric Ring / Gauntlets', cost: '500 Gil each', reason: 'Half the price of Akademeia Armory starter accessories' },
+        ],
+      },
+    ],
+    fieldNotes: [
+      {
+        title: 'Surrendered Trooper Intel, Fuel Tank Trophy & Remedy Unlock',
+        category: 'Field Pickup',
+        recoveryStatus: 'mission-replay',
+        summary:
+          'Snipe orange-marked commanders first to make troopers surrender for Forced Charity / Imperial Investigation documents (skip surrenders on Phantoma S-Rank attempts). Shoot the final-street fuel tank beside soldiers for Collateral Damage. Officer clear unlocks 50-Gil Remedy at Orderly.',
+      },
+    ],
     route: [
       { title: 'Area 4 · Ambush', orders: [{ objective: 'Fight through the ambush.', time: '5:00', effect: 'Protect 0:30', reward: 'Elixir' }] },
       { title: 'Defense Line', orders: [{ objective: 'Crush the defense point.', time: '5:00', effect: 'Haste 0:15', reward: 'Ferric Ring' }] },
@@ -304,6 +408,40 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Save Azuma (Fountain Courtyard, Elixir + Reconquista support) and the other optional events for NG+ or an extended clock. Tokito needs more than 6h remaining; he is gone at exactly 6h.',
       'NG+ exclusive: Queen in the Back Garden (Lucid Lenses) and Rem in the Fountain Courtyard (after Rem\'s Terrace scene, with another active leader). Use Auric Hourglasses if needed.',
     ],
+    recoveryStatus: 'next-playthrough',
+    fieldNotes: [
+      {
+        title: 'Class First Moogle — Gameplay-Time Rewards (Fountain Courtyard)',
+        category: 'Moogle Reward',
+        recoveryStatus: 'postgame',
+        summary:
+          'Opens in Fountain Courtyard from Ch. 2 FT2 onward. Rewards scale strictly by total playtime; do NOT leave your system idling since faster/better sources exist for every accessory.',
+        items: [
+          { label: '10 Hours', detail: 'Avoid (Altocrystarium Spell — high MP cost; useful later with Freecast or Tower of Agito)' },
+          { label: '30 Hours', detail: 'Ribbon (status immunity)' },
+          { label: '50 Hours', detail: 'Growth Egg (2× EXP — also guaranteed from Ch. 7 story/tasks)' },
+          { label: '70 Hours', detail: 'Regal Crown (MP +100%, All Magic +40)' },
+          { label: '100 Hours', detail: "Warlock's Headdress (All Magic +60)" },
+          { label: '200 Hours', detail: 'Soul of Thamasa (All Magic +100 — faster via Slayer\'s Spoils VII / Nox Suzaku)' },
+          { label: '500 Hours', detail: 'Super Ribbon (prevents Killsight status, NOT Instant Death)' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch2-ft2',
+      chapter: 2,
+      title: 'Before Advancing to Operation Reconquista',
+      cutoffLabel: 'Ch. 2 Free Time 2 (12h) Break Expiration',
+      recoveryStatus: 'next-playthrough',
+      summary: 'Confirm both PT1 Moglin lectures and the strict 6h/4h/2h Kazusa & Emina openings before leaving Free Time 2.',
+      trackableIds: ['lec-pt1-01', 'lec-pt1-02'],
+      platinumTrackableIds: ['lec-pt1-01', 'lec-pt1-02'],
+      manualReminders: [
+        'Talk to Carla in Ready Room (save Pretty Pelt for Slayer\'s Spoils in FT3).',
+        'Speak to Kazusa in Armory at 6h and 4h ("Of course!") to unlock his Crystarium lab.',
+        'Meet Emina on the Terrace at 2h remaining to start her gift chain.',
+      ],
+    },
     tactics:
       'Exactly 6h counts for Kazusa and Emina. Spending 2h on Azuma or a fourth early event first leaves only 4h, not enough to do both Kazusa introductions and Emina in this break.',
     linkedLectureIds: ['lec-pt1-01', 'lec-pt1-02', 'lec-ng-01', 'lec-ng-02'],
@@ -326,6 +464,33 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     ],
     tactics:
       'In HD, story RTS sorties can be skipped and replayed from the Title Screen; clearing now liberates Aqvi and Corsi immediately. Early SPP farming spot: replay on Cadet in Aqvi Invasion Area 2 and leave 5 dropped Phantoma unharvested so Support Personnel farm endlessly.',
+    recoveryStatus: 'mission-replay',
+    shopUnlocks: [
+      {
+        shopId: 'shop-aqvi',
+        shopName: 'Aqvi Town Shop',
+        region: 'Rubrum Region',
+        unlockCondition: 'Liberated by clearing Operation Reconquista (RTS)',
+        recommendedBuys: [
+          { item: 'Ignis / Glacies / Fulgur / Aegis Primus Vol. I', cost: '800 Gil each', reason: 'First-tier +2 Magic tomes; skip unless actively pushing a spellcaster' },
+          { item: 'Teleport Stone', cost: '2,000 Gil', reason: 'Handy overworld escape reserve' },
+        ],
+      },
+      {
+        shopId: 'shop-corsi',
+        shopName: 'Corsi Town Shop & Unmarked Phantomist',
+        region: 'Rubrum Region',
+        unlockCondition: 'Liberated by clearing Operation Reconquista (Phantomist stands at the far end of the path)',
+        recommendedBuys: [
+          { item: '"\'Til Finis Comes, With You"', cost: '1,000 Gil', reason: 'Cheapest Emina Gift #5 (42,000-Gil route)' },
+          { item: 'Hydrangea Bouquet', cost: '1,000 Gil', reason: 'Cheapest Emina Gift #4 (42,000-Gil route)' },
+          { item: 'Sexy Swimsuit', cost: '1,500 Gil', reason: 'Required for Ch. 2 FT3 Task An Education in Love (Tokito)' },
+        ],
+        notableStock: [
+          { item: 'Red / Blue / Yellow Phantoma', price: '1,000 Gil each', notes: 'Unmarked Phantomist at path end — save Gil unless short' },
+        ],
+      },
+    ],
     sRank: {
       clearTime: '20:00', target: 9, casualties: 0,
       firstClear: [{ officer: 'Auric Ring', agito: 'Hypno Crown', finis: 'Regal Crown' }],
@@ -352,6 +517,84 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Enable Special Orders in Sorcery, unlock Thunder RF in the Altocrystarium, run Arena Combat Simulation (Practice Makes Perfect) and Secret Training (Hard Work\'s Reward), and greet Class Eight Moogle at Entrance.',
       'Bundle a single 6-hour overworld trip: visit McTighe (l\'Cie Mizu\'a\'s Crystal + A Vogue Dilemma), Corsi (l\'Cie Kayahara\'s Crystal + Sexy Swimsuit for Tokito + Bragging Rights + cheap Emina gifts), Aqvi (l\'Cie Yu\'u\'s Crystal + Spelunk and Search), Corsi Cave, and capture your first wild Chocobos.',
     ],
+    recoveryStatus: 'next-playthrough',
+    shopUnlocks: [
+      {
+        shopId: 'shop-mctighe',
+        shopName: 'First Overworld Town Circuit (McTighe · Corsi · Aqvi)',
+        region: 'Rubrum Region',
+        unlockCondition: 'World Map opens for the first time — bundle all 3 towns into one 6-hour exit',
+        recommendedBuys: [
+          { item: '"\'Til Finis Comes, With You" + Hydrangea Bouquet (Corsi)', cost: '1,000 Gil each', reason: 'Cheapest Emina Gifts #4 & #5 while collecting Kayahara\'s Crystal' },
+          { item: 'Sexy Swimsuit (Corsi)', cost: '1,500 Gil', reason: 'Immediate turn-in for Tokito\'s An Education in Love' },
+          { item: 'Teleport Stone (McTighe / Aqvi)', cost: '2,000 Gil', reason: 'Carry 1–2 before entering Corsi Cave' },
+        ],
+      },
+    ],
+    fieldNotes: [
+      {
+        title: 'Class Eight Moogle — Knowing Tag Turn-In Table (Entrance)',
+        category: 'Moogle Reward',
+        recoveryStatus: 'postgame',
+        summary:
+          'Rewards are based strictly on a SINGLE transaction (NOT cumulative lifetime turn-ins!). Knowing Tags are repeatable mission/dungeon pickups — farm only what you need for Collector of Memories (5) and Mortal Validation (25).',
+        items: [
+          { label: '1–9 Tags', detail: 'Potion' },
+          { label: '10–19 Tags', detail: 'X-Potion' },
+          { label: '20–39 Tags', detail: 'X-Ether' },
+          { label: '40–59 Tags', detail: 'Dominion Helmet' },
+          { label: '60–79 Tags', detail: 'Megalixir' },
+          { label: '80–98 Tags', detail: 'Phoenix Down' },
+          { label: 'Exact 99 Tags', detail: 'Phoenix Pinion' },
+        ],
+      },
+      {
+        title: 'Akademeia Cactuar (Ch. 2 Drop) & Aki Chat #3',
+        category: 'Cactuar',
+        recoveryStatus: 'next-playthrough',
+        summary:
+          'The random Rubrum Cactuar spawns at Terrace (upper-right balcony), Chocobo Ranch (middle path by egg basket), Back Garden (upper-left), or Airship Landing (right before stairs — fastest enter/exit reset!). Also speak to Aki at the Entrance for Chat #3 of 12.',
+        items: [
+          { label: 'Ch. 2 Cactuar Drop', detail: 'Tactical Vest (once per chapter; repeatable in NG+)' },
+          { label: 'Aki & Fuyu Chat #3', detail: 'Entrance (0h non-event conversation)' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch2-ft3',
+      chapter: 2,
+      title: 'Before Starting Mission 3 (The Capture of Togoreth Stronghold)',
+      cutoffLabel: 'Ch. 2 Free Time 3 (24h) Break Expiration',
+      recoveryStatus: 'next-playthrough',
+      summary: 'Verify Chocobo breeding has started, all 3 Rubrum town crystals and Ch. 2 Tasks are cleared, and all 4 PT1 Moglin lectures are logged.',
+      trackableIds: [
+        'end-06',
+        'lec-pt1-03',
+        'lec-pt1-04',
+        'lec-pt1-05',
+        'lec-pt1-06',
+        'crys-01',
+        'crys-02',
+        'crys-03',
+        'task-01',
+        'task-02',
+        'task-03',
+        'task-04',
+        'task-05',
+        'task-06',
+        'task-07',
+        'task-08',
+        'task-09',
+        'task-10',
+        'task-11',
+      ],
+      platinumTrackableIds: ['end-06', 'ach-37', 'ach-39', 'ach-41', 'lec-pt1-03', 'lec-pt1-04', 'lec-pt1-05', 'lec-pt1-06'],
+      manualReminders: [
+        'Start Chocobo breeding at the Ranch (6h of Free Time per cycle — missions & Mission Day skips count as 0h!).',
+        'Speak with Naghi in Lounge (Recruit Step 1) and Aki at Entrance (Chat #3 of 12).',
+        'Catch the Ch. 2 Akademeia Cactuar for Tactical Vest if desired.',
+      ],
+    },
     tactics:
       'Akademeia Tasks cost 0 hours directly and Arena fights fulfill Phantoma/kill/Killsight Tasks for 0 hours. Remember that only one Task can be active at a time — finish quick Akademeia turn-ins (Slayer\'s Spoils using Carla\'s Pretty Pelt, Sanative Supplier, Enra with Rem) before stepping onto the world map.',
     linkedTaskIds: [
@@ -397,6 +640,35 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Complete the No-Casualties SO if comfortable to unlock Fire ROK-II early, and search surrendered troopers after sniping commanders.',
       'Defeat Gabriel (General Qator Bashtar) to clear Chapter 2 and automatically forge a covenant with Shiva.',
     ],
+    recoveryStatus: 'mission-replay',
+    bossQuickCards: [
+      {
+        bestiaryId: 'best-19',
+        bossName: 'Gabriel (General Qator Bashtar)',
+        hp: '3,500 HP (Togoreth)',
+        weakness: 'Wind ×1.8 · Lightning ×1.5',
+        immuneResist: 'Earth Immune · Status & Killsight Immune · Magic Barrier',
+        keyDropOrReward: 'Officer: Shiva Eidolon + Silver Bangle · Agito: Deflector · Finis: Master\'s Mail',
+        sightTrigger: 'Breaksight (3–6% HP) after aerial dashes & gunfire barrages; switch to physical/Breaksight during magic barrier',
+        killMoveWarning: 'High-speed boost dives & sweeping cannon bursts — track from range with King/Ace/Trey',
+      },
+    ],
+    shopUnlocks: [
+      {
+        shopId: 'shop-keziah',
+        shopName: 'Keziah Town Shop',
+        region: 'Togoreth Region',
+        unlockCondition: 'Accessible in Ch. 3 via Togoreth liberation (or early via The Keziah Diversion)',
+        recommendedBuys: [
+          { item: 'Gysahl Greens', cost: '100 Gil', reason: 'Essential fuel for Chocobo breeding clutches toward 100 hatches' },
+          { item: 'Fire / Ice / Spark Armlets', cost: '1,000 Gil each', reason: '10% elemental damage reduction; optional early defense' },
+        ],
+        notableStock: [
+          { item: 'Tier-1 Vol. II Magic Tomes (4×)', price: '1,500 Gil each', notes: 'Defer unless building a dedicated caster' },
+          { item: 'Silver Bracelet / Earrings', price: '1,000 Gil each', notes: 'HP/MP +10%' },
+        ],
+      },
+    ],
     tactics:
       'Gabriel (3,500 HP) takes ×1.8 Wind and ×1.5 Lightning damage, resists Earth, and periodically raises a magic barrier requiring physical attacks or Breaksights. Keep ranged cadets mobile to dodge sweeping gunfire and punish Breaksights right after boost dives. Also a premier Phantoma farming replay (Officer = Tier 1, Agito = Tier 2, Finis = Tier 3).',
     sRank: {
@@ -427,6 +699,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Trigger in NG+ at Togoreth: choose "Circle around back" instead of storming the stronghold.',
       'Watch for the Area 14 Demonicorn Special Order to permanently unlock the unique Quake spell.',
     ],
+    recoveryStatus: 'new-game-plus',
     tactics:
       'Code Crimson missions count toward the six-mission prerequisite for Playthrough 3 True Gilgamesh but aren’t required for Platinum, 1,000G, or all Steam achievements.',
     sRank: {
@@ -469,6 +742,75 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Chase the random Akademeia Cactuar (Terrace, Airship Landing, Chocobo Ranch, or Back Garden) for its Chapter 3 drop: l\'Cie Yugino\'s Crystal.',
       'Visit Keziah (10 sequential Quaestor missives without leaving town → Lazuline\'s Crystal + Tonic with a Bang) and Mi-Go (four-men dialogue → Yuka\'s Crystal + Dam-sir in Distress), and take all 4 Moglin lectures (8h).',
     ],
+    recoveryStatus: 'next-playthrough',
+    shopUnlocks: [
+      {
+        shopId: 'shop-migo',
+        shopName: 'Mi-Go Equipment & Gift Shops',
+        region: 'North Togoreth Region',
+        unlockCondition: 'Accepting or clearing Ch. 3 FT1 Expert Trial United Front opens early Mi-Go access',
+        recommendedBuys: [
+          { item: 'Tea Set & Perfume Set (Gift Shop)', cost: '2,000 / 3,000 Gil', reason: 'Cheapest Emina Gifts #2 & #6 for the 42,000-Gil route' },
+          { item: 'Tantal & Pahsana Greens', cost: '100 Gil each', reason: 'Lock father/mother breed inheritance for Chocobo breeding' },
+          { item: 'Gold Bracelet / Amulet', cost: '3,000 / 2,200 Gil', reason: 'Strong early HP/MP +20% upgrade for your lead cadet' },
+          { item: 'Glass Pendant (Orderly Event — Fountain Courtyard)', cost: '0 Gil (2h Event)', reason: 'MANDATORY for trading Aria\'s Amulet in Ch. 4 Hotel Armada!' },
+        ],
+        notableStock: [
+          { item: 'Tier-2 Vol. I Magic Tomes (4×)', price: '2,500 Gil each', notes: '+6 Magic, -14% MP' },
+          { item: 'Flame / Frost / Blitz Armlets', price: '2,000 Gil each', notes: '15% elemental resist' },
+        ],
+      },
+    ],
+    fieldNotes: [
+      {
+        title: 'Ch. 3 Akademeia Cactuar (2 Drops!) & Aki/Fuyu Chat #4',
+        category: 'Cactuar',
+        recoveryStatus: 'next-playthrough',
+        summary:
+          'Chapter 3 is the ONLY chapter where the Rubrum Cactuar can be caught TWICE (loop Airship Landing ↔ Fountain Courtyard for fastest spawns). Also catch Aki & Fuyu on the Terrace while 8+ hours remain on the day!',
+        items: [
+          { label: 'Ch. 3 Cactuar Spawn #1', detail: "l'Cie Yugino's Crystal (crys-22 — required for 43/43 Crystals)" },
+          { label: 'Ch. 3 Cactuar Spawn #2', detail: "Wizard's Hat (after claiming Yugino's Crystal)" },
+          { label: 'Aki & Fuyu Chat #4', detail: 'Terrace — MUST have 8+ hours remaining in the current day!' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch3-ft1',
+      chapter: 3,
+      title: 'Before Clearing United Front / Leaving Ch. 3 Free Time 1',
+      cutoffLabel: 'Ch. 3 FT1 Pre-Liberation & Glass Pendant Gate',
+      recoveryStatus: 'next-playthrough',
+      summary: 'Capture an Imperial Soldier for Secret Agent Agito II BEFORE clearing United Front, grab Orderly\'s Glass Pendant, and catch the Ch. 3 Cactuar.',
+      trackableIds: [
+        'task-17',
+        'trial-01',
+        'trial-02',
+        'crys-22',
+        'crys-04',
+        'crys-05',
+        'lec-pt1-07',
+        'lec-pt1-08',
+        'lec-pt1-09',
+        'lec-pt1-10',
+        'task-12',
+        'task-13',
+        'task-14',
+        'task-15',
+        'task-16',
+        'task-18',
+        'task-19',
+        'task-20',
+        'task-21',
+        'task-22',
+      ],
+      platinumTrackableIds: ['trial-01', 'trial-02', 'lec-pt1-07', 'lec-pt1-08', 'lec-pt1-09', 'lec-pt1-10'],
+      manualReminders: [
+        'Speak with Orderly in Fountain Courtyard for Glass Pendant (needed for Aria\'s Amulet in Ch. 4).',
+        'Speak with Aki & Fuyu on the Terrace while 8+ hours remain (Chat #4 of 12).',
+        'Advance Quon (Crystarium), Mutsuki (Armory) & Carla (Lounge — 1,000 Gil).',
+      ],
+    },
     tactics:
       'Never drop difficulty to Cadet on Expert Trials — clear rewards are forfeited on Cadet. Keep Chocobo breeding rolling every 6h and squeeze in Kazusa Part 1 Mutterings whenever 2h–6h remain on a day. In Mi-Go, answer the four men: "Just be casual", "friendly \'Heya!\'", "suave navy", and "wild and sexy tan".',
     linkedTrialIds: ['trial-01', 'trial-02'],
@@ -514,6 +856,22 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Neutralize Magitek jammers and detonate/avoid Panjandrum explosive spheres across the ruined streets.',
       'Complete the mission to liberate Iscah. Visit Mayor Aoba during the next break to start rebuilding.',
     ],
+    recoveryStatus: 'mission-replay',
+    shopUnlocks: [
+      {
+        shopId: 'shop-iscah',
+        shopName: 'Iscah Town Shop (Pre-Rebuild Gate)',
+        region: 'Iscah Region',
+        unlockCondition: 'Liberated after The Infiltration of Iscah; complete Mayor Aoba\'s Task The People\'s Hero in FT2 to unlock the 3-phase rebuild!',
+        recommendedBuys: [
+          { item: 'Silver Bangle / Argentic Ring / Metal Gloves', cost: '2,000 Gil each', reason: 'Clean mid-game HP +30% / MP +30% / DEF +20 upgrades' },
+          { item: 'Shield Talisman / Guardian Armor', cost: '1,500 Gil each', reason: 'Piercing / Cleaving -30% mitigation for melee-heavy dungeons' },
+        ],
+        notableStock: [
+          { item: 'Tier-2 Vol. II Magic Tomes (4×)', price: '3,500 Gil each', notes: '+8 Magic' },
+        ],
+      },
+    ],
     tactics:
       'Panjandrums rush straight at your active cadet — dash laterally or snipe them at range before they detonate. Clearing this mission opens Iscah for Mayor Aoba\'s critical rebuild Task in Free Time 2.',
     sRank: {
@@ -549,6 +907,69 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Clear Expelling the Empire (RTS → Gigas Eidolon + early Rokol; Agito gives Growth Egg; Finis gives Mog\'s Lucky Charm) and The Clash in the Caverns (Blizzard MIS) = 24h.',
       'Collect l\'Cie Rino\'i\'s Crystal (southwest structure in Iscah Region) and l\'Cie Maona\'s Crystal (Rokol gossip sequence), and advance Ryid Step 1 (Armory), Carla Step 3 (Ready Room), and Quon Step 2 (Sorcery).',
     ],
+    recoveryStatus: 'next-playthrough',
+    shopUnlocks: [
+      {
+        shopId: 'shop-rokol',
+        shopName: 'Rokol Weapons, Status Cloaks & Gift Shop',
+        region: 'Iscah Region',
+        unlockCondition: 'Early access via Ch. 3 FT2 Expert Trial Expelling the Empire (or Ch. 5 story)',
+        recommendedBuys: [
+          { item: 'Potted Plant & Music Box (Gift Shop)', cost: '5,000 Gil each', reason: 'Cheapest Emina Gifts #1 & #8 — grab both on your first visit!' },
+          { item: '1,600-Gil Tier Weapons (Active Leads)', cost: '1,600 Gil each', reason: 'Solid mid-campaign weapon tier for your main 3–4 deployed cadets' },
+          { item: 'Status Cloaks / Hermes\' Sandals / Star Pendant', cost: '4,000 Gil each', reason: 'Optional ailment prevention; buy only if targeting specific bosses' },
+        ],
+      },
+      {
+        shopId: 'shop-iscah',
+        shopName: 'Iscah Phantoma Trader (Post-Rebuild Phase 1)',
+        region: 'Iscah Region',
+        unlockCondition: 'Unlocked after clearing Mayor Aoba\'s missable Task The People\'s Hero (task-27)',
+        recommendedBuys: [
+          { item: 'Fire Magic Enhancer (FIR Enhancer)', cost: '40× Magenta Phantoma', reason: 'Buy only if actively stat-boosting a Fire specialist; save Magenta for Altocrystarium upgrades first' },
+        ],
+      },
+    ],
+    fieldNotes: [
+      {
+        title: 'Aki & Fuyu Chat #5 (Crystarium)',
+        category: 'NPC Chain',
+        recoveryStatus: 'next-playthrough',
+        summary: 'Speak with Aki and Fuyu inside the Crystarium during Ch. 3 Free Time 2 (0h non-event chat toward the 40,000-Gil Chapter 8 payout).',
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch3-ft2',
+      chapter: 3,
+      title: 'Before Clearing Expelling the Empire / Leaving Ch. 3 Free Time 2',
+      cutoffLabel: 'Ch. 3 FT2 Pre-Liberation & Iscah Rebuild Gate',
+      recoveryStatus: 'next-playthrough',
+      summary: 'Finish Secret Agent Agito III BEFORE Expelling the Empire, clear Mayor Aoba\'s The People\'s Hero so Iscah rebuilds, and take all 4 Moglin spell lectures.',
+      trackableIds: [
+        'task-26',
+        'task-27',
+        'lec-pt1-11',
+        'lec-pt1-12',
+        'lec-pt1-13',
+        'lec-pt1-14',
+        'trial-03',
+        'trial-04',
+        'crys-07',
+        'crys-33',
+        'task-23',
+        'task-24',
+        'task-25',
+        'task-28',
+        'task-29',
+        'task-30',
+      ],
+      platinumTrackableIds: ['task-27', 'lec-pt1-11', 'lec-pt1-12', 'lec-pt1-13', 'lec-pt1-14', 'trial-03'],
+      manualReminders: [
+        'Speak with Aki & Fuyu in the Crystarium (Chat #5 of 12).',
+        'Buy Potted Plant & Music Box (5,000 Gil each) in Rokol for Emina.',
+        'Advance Ryid Step 1 (Armory), Carla Step 3 (Ready Room) & Quon Step 2 (Sorcery).',
+      ],
+    },
     tactics:
       'Buy Potted Plant (5,000 Gil) and Music Box (5,000 Gil) in Rokol for Emina\'s cheapest 42,000 Gil gift route while you are already in town.',
     linkedTrialIds: ['trial-03', 'trial-04'],
@@ -589,6 +1010,50 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Take the stealth route for Blizzard ROK and the lab orders for Seven’s, Trey’s, and King’s weapons.',
       'Before stepping onto the Transport Route MA-2 bridge on Finis, activate Reraise to survive the scripted KO.',
       'Defeat Brionac for Rubicante, then survive three minutes against Nimbus. Land 30 hits for Tiz’s Prayer if you accept his order.',
+    ],
+    recoveryStatus: 'mission-replay',
+    bossQuickCards: [
+      {
+        bestiaryId: 'best-24',
+        bossName: 'Brionac',
+        hp: '2,750 HP',
+        weakness: 'Fire ×2.0 · Ice ×2.0 · Lightning ×2.0',
+        immuneResist: 'All Statuses & Killsight Immune',
+        keyDropOrReward: 'Under-5:00 SO: Rubicante Eidolon · Officer: Fire ROK + Bulletproof Vest',
+        sightTrigger: 'Hit red Killsight on thrown Magitek Armor to reflect it & expose Brionac\'s Breaksight (3% HP); also after overhead slam',
+        killMoveWarning: 'Wide room-sweeping arm swings (shelter in entry alcove) · Pre-boss MA-2 bridge triggers a mandatory scripted KO (cast Reraise/Anima Lantern first!)',
+      },
+      {
+        bestiaryId: 'persona-02',
+        bossName: 'Nimbus (Scripted Survival)',
+        hp: 'Unwinnable PT1 (3:00 Timer)',
+        weakness: 'Survive 3:00 until withdrawal',
+        immuneResist: 'Invulnerable in Playthrough 1',
+        keyDropOrReward: '30-Hit SO: Tiz\'s Prayer',
+        sightTrigger: 'Tap lock-on after teleports and weave fast ranged hits for 30-hit SO',
+        killMoveWarning: 'Room-sweeping lasers (hug far left/right wall) & glowing floor light-pillar sigils',
+      },
+    ],
+    shopUnlocks: [
+      {
+        shopId: 'shop-orderly',
+        shopName: 'Orderly & Armory (Difficulty-Gated Unlocks Only)',
+        region: 'Akademeia',
+        unlockCondition: 'NOT normal Officer story unlocks — strictly Agito & Finis difficulty clears',
+        recommendedBuys: [
+          { item: 'Mega-Potion (Orderly Shop)', cost: '1,500 Gil', reason: 'Unlocks ONLY after clearing Operation MA Demolition on Agito', condition: 'Agito Clear Only' },
+          { item: 'Seraphim Mace (Cinque — Armory)', cost: '60,000 Gil', reason: 'Unlocks ONLY after clearing Operation MA Demolition on Finis', condition: 'Finis Clear Only' },
+        ],
+      },
+    ],
+    fieldNotes: [
+      {
+        title: 'Transport Route MA-2 Bridge Scripted KO & Brionac Reflection',
+        category: 'Missable Warning',
+        recoveryStatus: 'mission-replay',
+        summary:
+          'Activate Anima Lantern, Phoenix Pinion, or Rem\'s Undying Wish right before stepping onto the MA-2 bridge so your solo/Finis lead survives the scripted ambush KO. Against Brionac, lock onto thrown Magitek Armor units and strike red Killsight to hurl them back.',
+      },
     ],
     sRank: {
       clearTime: '30:00', target: 50, casualties: 1,
@@ -636,6 +1101,20 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Defeat an Imperial Sniper to register Rubicus Enemy Compendium #7 (NG+ Code Crimson exclusive).',
       'Complete the stealth SO to unlock the Invisible defensive spell.',
     ],
+    recoveryStatus: 'new-game-plus',
+    bossQuickCards: [
+      {
+        bestiaryId: 'best-23',
+        bossName: 'Balmung (Fog Outpost)',
+        hp: '2,750 HP',
+        weakness: 'Lightning ×1.5',
+        immuneResist: 'All Statuses & Killsight Immune',
+        keyDropOrReward: 'Officer: Ogre Eidolon + Auric Hourglass · Agito: Tornado · Finis: Marvelous Shout',
+        sightTrigger: 'Breaksight (6% HP) opens reliably after heavy ground slams',
+        killMoveWarning: 'Fog obscures Imperial Sniper laser reticles — stay mobile and punish slams from range',
+        playstyleMin: '100%',
+      },
+    ],
     tactics:
       'Watch out for Balmung heavy armor (weak to Lightning ×1.5) and long-range Sniper reticles cutting through the fog; equip ranged Breaksight specialists or high-mobility casters.',
     sRank: {
@@ -681,6 +1160,23 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Playthrough 2 (NG+): Immediately turn in Lady Celestia\'s Task The Power of Friendship (having recruited all 5 NPCs in PT1) for the one-of-a-kind Akatoki Amethyst (All Magic +100, Auto-Quick).',
       'Playthrough 2 (NG+): Turn in Clemente\'s Flex for Her Majesty (255 Attack on one cadet, e.g., Lv. 99 Jack with Hagakure/SP Crystal) for Draconic Gemstone.',
     ],
+    recoveryStatus: 'next-playthrough',
+    preCutoffGate: {
+      id: 'gate-ch4-vip',
+      chapter: 4,
+      title: 'Before Leaving the VIP Suite & Hotel Armada (Ingram)',
+      cutoffLabel: 'Ch. 4 VIP Suite Lockout & Aria Glass Pendant Exchange',
+      recoveryStatus: 'next-playthrough',
+      summary: 'Speaking to the exit NPC permanently seals the VIP Suite for this playthrough! Watch all three suite scenes first, then trade Glass Pendant with Aria outside.',
+      trackableIds: ['task-31', 'task-32'],
+      platinumTrackableIds: [],
+      storyTrackableIds: [],
+      manualReminders: [
+        'VIP SUITE LOCKOUT (6h first viewing): Watch Trey (X-Potion), Sice (Hi-Potion), and Rem (Elixir) BEFORE talking to the exit NPC!',
+        'HOTEL ARMADA: Watch Aria, open her shop, then speak to her again carrying Ch. 3 FT1 Glass Pendant → Aria\'s Amulet.',
+        'NG+ (PT2+): Turn in Lady Celestia\'s The Power of Friendship (Akatoki Amethyst) & Clemente\'s Flex for Her Majesty in District 0714.',
+      ],
+    },
     tactics:
       'Do not stress over the two District 0714 Tasks on Playthrough 1 — The Power of Friendship is mechanically NG+-only and Flex for Her Majesty requires endgame Attack scaling.',
     linkedTaskIds: ['task-31', 'task-32'],
@@ -699,6 +1195,31 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Push out of Hotel Armada and across Ingram\'s rail and district bottlenecks while conserving physical DPS cadets.',
       'Optional SO unlocks: Mid-sized Carrier SO unlocks Blizzard ROK-II; 2 Snow Giants SO unlocks Thunder ROK-II.',
       'Defeat Vajra to escape Ingram and earn Thunder ROK (Officer) and Mega-Ether at Orderly Shop (Agito).',
+    ],
+    recoveryStatus: 'mission-replay',
+    bossQuickCards: [
+      {
+        bestiaryId: 'best-21',
+        bossName: 'Vajra',
+        hp: '6,000 HP',
+        weakness: 'Lightning ×1.25 · Impact ×1.25',
+        immuneResist: 'Other damage ×0.75 · Killsight Immune',
+        keyDropOrReward: 'Officer: Thunder ROK + Sentinel Emblem · Repel 2 Missiles SO: Silver Gloves · 30-Hit SO: Silver Bangle',
+        sightTrigger: 'Red Killsight on large slow missiles during ground barrage (use Fire RF); Breaksight (5% HP) after plasma sweeps/charges → red Killsight finisher',
+        killMoveWarning: 'All-direction missile barrage & sweeping plasma arcs — dodge perpendicular; use Deuce/weak Fire RF so Vajra survives 30-hit SO',
+      },
+    ],
+    shopUnlocks: [
+      {
+        shopId: 'shop-orderly',
+        shopName: 'Orderly & Armory (Agito / Finis Unlocks)',
+        region: 'Akademeia',
+        unlockCondition: 'Difficulty-gated clears of Escaping the Imperial Capital',
+        recommendedBuys: [
+          { item: 'Mega-Ether (Orderly Shop)', cost: '8,000 Gil', reason: 'Unlocks after Agito clear', condition: 'Agito Clear' },
+          { item: 'Blade Barrier (Armory)', cost: '12,000 Gil', reason: 'Unlocks after Finis clear', condition: 'Finis Clear' },
+        ],
+      },
     ],
     tactics:
       'Bring both a long-range cadet (Trey or King) and a fast melee lead (Jack, Nine, or Eight). Supersoldier Akkad and Freaks take no elemental damage and resist ballistic fire (×0.3). Vajra is weak to Lightning and Impact (×1.25 each); save a low-damage attack like Deuce’s flute or Fire RF for its final 30-hit order.',
@@ -724,6 +1245,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Trigger in NG+ in Ingram: choose "Explore the outskirts" instead of resting at Hotel Armada.',
       'Harvest Anima Lanterns (permanent Reraise) from Tonberry encounters along the route.',
     ],
+    recoveryStatus: 'new-game-plus',
     tactics:
       'Tonberries have zero flinch resistance — magic-cancel Firaga BOM-II point-blank to stunlock them safely. Replaying on Finis is also a Violet Phantoma farming route.',
     sRank: {
@@ -749,6 +1271,16 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Pick up l\'Cie Anshar\'s Crystal on the Deserted House porch right beside the Relic Terminal.',
       'View all 4 exclamation events (exact 8-hour fit) before departing Old Lorica to complete Chapter 4 (A Frantic Flight).',
       'Playthrough 3 (NG++) Endgame Note: Once all 6 Code Crimson missions were cleared in PT2, True Eight-Armed Gilgamesh\'s Portal 1 spawns just east of Black Tortoise Crevasse in Old Lorica!',
+    ],
+    recoveryStatus: 'next-playthrough',
+    fieldNotes: [
+      {
+        title: 'Deserted House Infinite Gyzahl Greens Bush Pickup',
+        category: 'Field Pickup',
+        recoveryStatus: 'postgame',
+        summary:
+          'When you return to the Deserted House (after the story night) while holding 0 Gyzahl Greens, a sparkling pickup spawns in the bushes on the right side as you enter — repeatable infinite supply for 99× Master Chocobo clutches!',
+      },
     ],
     tactics:
       'Before entering any Playthrough 3 Rift Portal, save at the Relic Terminal: Gilgamesh picks one random cadet for a solo Lv. 65 duel (no Eidolons) and steals their equipped weapon if they lose.',
@@ -777,6 +1309,78 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Take all 4 Moglin lectures (8h) and collect overworld/dungeon crystals: Suzusu (Meroë alley), Caetuna (cliff west of Meroë), Urshanabi (deep Bethnel Caverns), Ziusudra (Jubanla past Northern Corridor), and Kaimanu (Mount Jubanla Area 10).',
       'Visit Rokol (Challenged by a Child → MP Enhancer) and Meroë (The Dungeon Master\'s Dare → Ignis Magnum; buy Krakka Greens & Emina gifts).',
     ],
+    recoveryStatus: 'next-playthrough',
+    shopUnlocks: [
+      {
+        shopId: 'shop-meroe',
+        shopName: 'Meroë Magic, Greens & Gift Shop',
+        region: 'Meroë Region',
+        unlockCondition: 'Opened by Ch. 5 FT1 Expert Trial Covering the Cadets (or Ch. 7)',
+        recommendedBuys: [
+          { item: 'Krakka Greens', cost: '1,000 Gil', reason: 'Buy only if deliberately pushing new Chocobo breed odds' },
+          { item: 'Brimstone / Glacial / Thunder Armlets', cost: '3,000 Gil each', reason: '20% elemental resist upgrades if needed' },
+        ],
+        notableStock: [
+          { item: 'Tier-3 Vol. I Magic Tomes (4×)', price: '5,000 Gil each', notes: '+10 Magic, -24% MP' },
+          { item: 'Emina Alternate Gifts', price: '6,000–15,000 Gil', notes: 'Cheaper equivalents exist in Corsi, Mi-Go, Rokol & Toguagh' },
+        ],
+      },
+      {
+        shopId: 'shop-akane-bethnel',
+        shopName: 'Akane — Bethnel Caverns (First Safe Room)',
+        region: 'Meroë Region (Lv. 55+ Dungeon)',
+        unlockCondition: 'Accessible in Ch. 5 / Ch. 7 (defer unsafe early farming until Ch. 7 Valley of Monsters Smalt stock)',
+        recommendedBuys: [
+          { item: 'Defense Enhancer (DEF Enhancer)', cost: '40× Smalt Phantoma', reason: '+1 permanent DEF — best farmed once Akane sells Smalt Phantoma in Ch. 7 Valley of Monsters' },
+        ],
+      },
+    ],
+    fieldNotes: [
+      {
+        title: 'Ch. 5 Akademeia Cactuar (Cactuar Blossom) & Aki Chat #6',
+        category: 'Cactuar',
+        recoveryStatus: 'next-playthrough',
+        summary:
+          'Catch the Rubrum Cactuar (fastest reset: Airship Landing ↔ Fountain Courtyard) for the Cactuar Blossom required by Naghi\'s task-36 Secret Agent Agito IV! Also visit the Chocobo Ranch to speak with Aki for Chat #6 of 12.',
+        items: [
+          { label: 'Ch. 5 Cactuar Drop', detail: 'Cactuar Blossom (required for Naghi Recruit Step 2)' },
+          { label: 'Aki & Fuyu Chat #6', detail: 'Chocobo Ranch (0h non-event conversation)' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch5-ft1',
+      chapter: 5,
+      title: 'Before Starting Mission 7 (The Reclamation of Eibon)',
+      cutoffLabel: 'Ch. 5 Free Time 1 (60h) Break Expiration',
+      recoveryStatus: 'next-playthrough',
+      summary: 'Bank Jeweled Rings from Mother Says II (for Quon in Ch. 7), turn in Naghi\'s Cactuar Blossom, and clear all 4 PT1 Moglin lectures.',
+      trackableIds: [
+        'task-34',
+        'task-36',
+        'trial-05',
+        'lec-pt1-15',
+        'lec-pt1-16',
+        'lec-pt1-17',
+        'lec-pt1-18',
+        'task-33',
+        'task-35',
+        'task-37',
+        'task-38',
+        'task-39',
+        'task-40',
+        'task-41',
+        'task-42',
+        'crys-09',
+        'crys-19',
+      ],
+      platinumTrackableIds: ['trial-05', 'lec-pt1-15', 'lec-pt1-16', 'lec-pt1-17', 'lec-pt1-18'],
+      manualReminders: [
+        'Accept Enra\'s Mad about Ms. Tokimiya III BEFORE launching Covering the Cadets (bring Rem!).',
+        'Keep at least 1 Jeweled Ring from Mother Says II for Quon\'s Ch. 7 Task.',
+        'Speak with Aki at Chocobo Ranch (Chat #6 of 12) and advance Quon, Carla & Ryid.',
+      ],
+    },
     tactics:
       'Bethnel Caverns (Lv. 55+) features OHKO Behemoths plus 5 repeatable Area 7 chests containing Tier-12 weapons for all 14 cadets and Akane\'s DEF Enhancer trade (40 Smalt Phantoma). If underleveled in PT1, return for deep Bethnel/Mount Jubanla crystals in Ch. 7 or NG+.',
     linkedTrialIds: ['trial-05'],
@@ -821,6 +1425,32 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Clear on Officer to unlock Blizzard SHG and open Toguagh, Eibon Region, and Innsmouth Coast for Free Time 2.',
       'HD Solo SPP Farm (Replay on Cadet): Enter Toguagh Main Street invasion with Backup from Akademeia enabled — three soldiers respawn endlessly; once you hit 40,000 SPP, equip SP Cape (Auto-Protect/Regen) and let AI Support Personnel bank up to 120,000 SPP (SP Crystal) and 150,000 SPP (Ultima).',
     ],
+    recoveryStatus: 'mission-replay',
+    shopUnlocks: [
+      {
+        shopId: 'shop-toguagh',
+        shopName: 'Toguagh Gift Shop & North Phantomist',
+        region: 'Eibon Region',
+        unlockCondition: 'Liberated on Officer clear of The Reclamation of Eibon (+ Blizzard SHG spell unlock)',
+        recommendedBuys: [
+          { item: 'Wooden Coeurl & Crystal Chandelier', cost: '10,000 / 15,000 Gil', reason: 'Cheapest Emina Gifts #3 & #7 — completes your 42,000-Gil gift set!' },
+        ],
+        notableStock: [
+          { item: 'Red / Blue / Yellow / Green Phantoma', price: '1,000 Gil each', notes: 'North-side unmarked Phantomist' },
+          { item: 'Purple Phantoma', price: '5,000 Gil', notes: 'North-side unmarked Phantomist' },
+        ],
+      },
+      {
+        shopId: 'shop-spp',
+        shopName: 'SPP Post — Toguagh Farm & Agito Unlock',
+        region: 'Akademeia',
+        unlockCondition: 'Agito clear unlocks Mythril Armor (10,000 SPP); replay Toguagh Main Street on Cadet to bank SPP',
+        recommendedBuys: [
+          { item: 'Bank SPP Toward 20k / 40k / 120k Milestones', cost: 'Save SPP', reason: 'Reach 20k SPP (Commander) before Ch. 7 FT2 for Formal Attire; 40k gives SP Cape for safe AFK farming' },
+          { item: 'Mythril Armor', cost: '10,000 SPP', reason: 'Agito clear unlock only — defer until after 150k lifetime SPP', condition: 'Agito Clear' },
+        ],
+      },
+    ],
     tactics:
       'Remember the HD Support Personnel rule: SPP is only banked when an SP ally departs naturally or at a safe point — if an SP ally dies, their unbanked SPP is forfeited. Always farm SPP on Cadet since yield does not scale with difficulty.',
     sRank: {
@@ -851,6 +1481,56 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Advance Mutsuki Step 2 (Airship Landing), Carla Step 5 (Lounge — pay 10,000 Gil), both Orderly scenes (Airship Landing & Ready Room), and take all 4 Moglin lectures (8h).',
       'Collect 4 crystals: Kanna (Toguagh artist: hexagonal / about thirty feet / granite gray), Clareus (Innsmouth Coast east), Kiyosaki (northernmost Eibon), and Aarmad (northeast Innsmouth), plus Diamond Ore in Bethnel Caverns Area 7 for Tokito.',
     ],
+    recoveryStatus: 'next-playthrough',
+    fieldNotes: [
+      {
+        title: 'Aki & Fuyu Chats #7 & #8 (Ready Room + Mission Day Main Gate!)',
+        category: 'NPC Chain',
+        recoveryStatus: 'next-playthrough',
+        summary:
+          'Don\'t miss Chat #8 on Mission Day before deploying to The Battle of Judecca!',
+        items: [
+          { label: 'Chat #7 (During FT2)', detail: 'Ready Room — speak with Aki & Fuyu' },
+          { label: 'Chat #8 (Mission Day!)', detail: 'Main Gate — speak with Aki & Fuyu BEFORE starting Mission 8!' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch5-ft2',
+      chapter: 5,
+      title: 'Before Starting Mission 8 (The Battle of Judecca) — Final Kazusa Part 1 Window!',
+      cutoffLabel: 'Ch. 5 FT2 Pre-Liberation & Kazusa Part 1 Cutoff',
+      recoveryStatus: 'next-playthrough',
+      summary: 'Protect BOTH missable Tasks (Secret Agent Agito V & Buzzkill on the Beach) and finish all Kazusa Part 1 Mutterings (1–7) before leaving Chapter 5!',
+      trackableIds: [
+        'task-46',
+        'task-51',
+        'trial-06',
+        'trial-07',
+        'trial-08',
+        'lec-pt1-19',
+        'lec-pt1-20',
+        'lec-pt1-21',
+        'lec-pt1-22',
+        'crys-08',
+        'crys-25',
+        'crys-37',
+        'crys-39',
+        'task-43',
+        'task-44',
+        'task-45',
+        'task-47',
+        'task-48',
+        'task-49',
+        'task-50',
+      ],
+      platinumTrackableIds: ['trial-06', 'lec-pt1-19', 'lec-pt1-20', 'lec-pt1-21', 'lec-pt1-22'],
+      manualReminders: [
+        'Finish Kazusa Part 1 (Mutterings 1–7 at 2h–6h windows) — Part 1 CANNOT be finished in Chapter 7!',
+        'Accept Secret Agent Agito V BEFORE A Charge on the Border, and Buzzkill on the Beach BEFORE fighting Innsmouth Dracoknight!',
+        'Catch Aki & Fuyu in Ready Room (#7) AND at Main Gate on Mission Day (#8) before deploying!',
+      ],
+    },
     tactics:
       'While in Toguagh, buy Wooden Coeurl (10,000 Gil) and Crystal Chandelier (15,000 Gil) toward Emina\'s cheapest 42,000 Gil route. Innsmouth Coast Adamantoise (Lv. 51+, weak to Ice ×1.5) is also a great early Turtle Shell and EXP spot.',
     linkedTrialIds: ['trial-06', 'trial-07', 'trial-08'],
@@ -893,6 +1573,33 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Use the opening turret to shoot down Wingverns. Complete the Area 5 order against Mikazuchi to unlock Vulcan.',
       'Clear both boss routes across your runs: finish Shinryu Celestia yourself for the no-Eidolon rewards and Venom Bow SO, or let the full party wipe trigger the scripted emergency summon for the Eidolon clear rewards.',
     ],
+    recoveryStatus: 'mission-replay',
+    bossQuickCards: [
+      {
+        bestiaryId: 'best-35',
+        bossName: 'Shinryu Celestia',
+        hp: 'Aerial / Touchdown Boss Dragon',
+        weakness: 'Neutral to all elements',
+        immuneResist: 'Ballistic ×0.5 · Melee ×0.7 · Killsight Immune',
+        keyDropOrReward: 'No-Eidolon: Lunar Armlet (Officer) + Venom Bow SO · Scripted Bahamut ZERO: Fire MIS (Officer) / Shock Armor (Agito) / Turbo Ether (Finis)',
+        sightTrigger: 'Pre-lock BEFORE touchdown and strike Breaksight immediately upon landing, then chain follow-up Breaksights with Thunder SHG',
+        killMoveWarning: 'Instant lethal burst moments after landing if touchdown Breaksight is missed; full-party wipe triggers scripted Bahamut ZERO (not permanent)',
+      },
+    ],
+    shopUnlocks: [
+      {
+        shopId: 'shop-armory',
+        shopName: 'Armory & Orderly (Route-Dependent Judecca Unlocks)',
+        region: 'Akademeia',
+        unlockCondition: 'Unlocks depend strictly on whether you defeat Shinryu Celestia yourself vs. triggering scripted Bahamut ZERO',
+        recommendedBuys: [
+          { item: 'Lunar Armlet (Armory)', cost: '20,000 Gil', reason: 'Unlocks after Officer clear WITHOUT Eidolon', condition: 'Officer · No Eidolon' },
+          { item: 'Platinum Bangle / Mythril Bangle (Armory)', cost: '6,000 / 8,000 Gil', reason: 'Agito / Finis clears WITHOUT Eidolon', condition: 'Agito / Finis · No Eidolon' },
+          { item: 'Shock Armor (Armory)', cost: '8,000 Gil', reason: 'Agito clear WITH scripted Bahamut ZERO', condition: 'Agito · With Bahamut ZERO' },
+          { item: 'Turbo Ether (Orderly Shop)', cost: '5,000 Gil', reason: 'Finis clear WITH scripted Bahamut ZERO', condition: 'Finis · With Bahamut ZERO' },
+        ],
+      },
+    ],
     sRank: {
       clearTime: '22:00', target: 64, casualties: 0,
       firstClear: [
@@ -930,6 +1637,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Trigger in NG+ at Airship Landing: choose "Travel to the border".',
       'Area 11 SO: Deal 3,500 damage to Diepvern to permanently unlock the Baalberith (Diabolos-class) Eidolon.',
     ],
+    recoveryStatus: 'new-game-plus',
     tactics:
       "Bring a heavy burst damage dealer (Trey’s Concentrate, Jack’s Tranquility, or a charged BOM-II caster) for the 3,500-damage Diepvern order.",
     sRank: {
@@ -968,6 +1676,31 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Clear Balmung with Lightning (×1.5), then win the bridge duel for Story Gilgamesh encounter #1 toward Playthrough 3. Losing the duel still clears the mission on Playthrough 1 but does not count as defeating him.',
       'Forge Odin’s covenant on Officer. Combined with Ifrit, Shiva, Golem, Rubicante, and Vulcan, that brings you to six for The Beastmaster.',
     ],
+    recoveryStatus: 'mission-replay',
+    bossQuickCards: [
+      {
+        bestiaryId: 'persona-01',
+        bossName: 'Gilgamesh (Big Bridge Duel #1)',
+        hp: 'Story Encounter #1 (Toward PT3)',
+        weakness: 'Neutral to all elements',
+        immuneResist: 'Killsight & Instant-Death Immune',
+        keyDropOrReward: 'Officer: Odin Eidolon + Hi-Potion (Orderly) · Agito: Ignis · Finis: Elixir (Orderly) · Counts as Story Win #1',
+        sightTrigger: 'Dodge spinning slash + slam → hit yellow Breaksight on recovery → wait a beat as he kneels → chain second Breaksight',
+        killMoveWarning: 'Repeated spinning slash into overhead slam — losing still clears PT1 mission, but does NOT count as defeating him toward PT3!',
+      },
+    ],
+    shopUnlocks: [
+      {
+        shopId: 'shop-orderly',
+        shopName: 'Orderly Shop (Classroom Zero)',
+        region: 'Akademeia',
+        unlockCondition: 'After The Clash on Big Bridge (first normal-story HP recovery upgrade!)',
+        recommendedBuys: [
+          { item: 'Hi-Potion', cost: '800 Gil', reason: 'First normal-story HP healing upgrade — stock 20–30 for Chapter 7 Expert Trials', condition: 'Officer Clear' },
+          { item: 'Elixir', cost: '10,000 Gil', reason: 'Full HP/MP recovery; unlocks only after Finis clear', condition: 'Finis Clear Only' },
+        ],
+      },
+    ],
     sRank: {
       clearTime: '25:00', target: 108, casualties: 0,
       firstClear: [{ officer: 'Odin + Hi-Potion (Orderly Shop)', agito: 'Ignis', finis: 'Elixir (Orderly Shop)' }],
@@ -1002,6 +1735,21 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Harvest before each timed phase ends; the mission moves on when the countdown expires.',
       'Post-clear World Map Superboss: Clearing this mission + harvesting 500 Phantoma spawns The Nox Suzaku (Lv. 200) on the overworld.',
     ],
+    recoveryStatus: 'new-game-plus',
+    bossQuickCards: [
+      {
+        bestiaryId: 'best-77',
+        bossName: 'The Nox Suzaku',
+        spoilerSafeName: 'Crimson Sky Superboss',
+        hp: '1,300 HP (Lv. 200)',
+        weakness: 'Neutral (Ultima nuke recommended)',
+        immuneResist: 'All Statuses, Knockback, Killsight & Instant Death Immune',
+        keyDropOrReward: 'S-Rank: Soul of Thamasa (50%), Crystal Shard, or Juggernaut Badge (Finis) · A-Rank: Gold Hairpin',
+        sightTrigger: 'Breaksight (5% HP) opens when it descends after being lured out',
+        killMoveWarning: 'DO NOT kill shadow adds — let active cadet die with Reraise (Anima Lantern / Phoenix Pinion / Undying Wish) to lure it into the open!',
+        playstyleMin: '100%',
+      },
+    ],
     tactics:
       'Against The Nox Suzaku (1,300 HP, Lv. 200): do NOT kill its shadow adds — instead let your active cadet die with Reraise (Anima Lantern / Phoenix Pinion / Undying Wish) to lure The Nox Suzaku out, then nuke it with Ultima! S-Rank drops Soul of Thamasa, Crystal Shard, or Juggernaut Badge (Finis).',
     sRank: {
@@ -1035,6 +1783,90 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Collect 7 crystals: Ehm (Cetme stairs), Theo (Cetme crevasse), Augusta (Roshana after Do unto Others), Caelan (Rama after Prevailing over Prejudice + 5× changing countersign), Tenebra (Roshana jutting land), Qun\'mi (Old Lorica outer ring), and Erragal (Ultima Ground Zero Area 9).',
       'Playthrough 2 Priority: Skip already-cleared FT1 trials to free 72+ hours for Kazusa Part 2 (Lab → Naghi Eyeball → Secret Agent Agito VI → 8 cadet scenes → Megalixir) and Emina Sheera/Sheerga (ID code 9716 + optional Tokito\'s Letter)!',
     ],
+    recoveryStatus: 'next-playthrough',
+    shopUnlocks: [
+      {
+        shopId: 'shop-roshana',
+        shopName: 'Roshana Weapons & Ring Shop',
+        region: 'Roshana Province (Concordia)',
+        unlockCondition: 'Opened by Operation Dragon Slayer (FT1) or The Kingdom\'s Final Hours',
+        recommendedBuys: [
+          { item: 'Draconic Ring', cost: '5,000 Gil', reason: 'Max MP +50% — standout caster accessory before endgame' },
+          { item: '2,400-Gil Weapon Tier (Active Leads)', cost: '2,400 Gil each', reason: 'Affordable mid-late ATK upgrade before Bazz/Amiter' },
+        ],
+      },
+      {
+        shopId: 'shop-rama',
+        shopName: 'Rama Phantoma Trader (Password Gate)',
+        region: 'Roshana Province (Concordia)',
+        unlockCondition: 'Opened after Operation Dragon Slayer (requires passing Rama\'s changing countersign gate)',
+        recommendedBuys: [
+          { item: 'Magenta / Cyan / Sepia Phantoma', cost: '2,000 Gil each', reason: 'Tier-2 Phantoma for Iscah Enhancer trades (Rilochy offers all 4 with no password gate after Mission 10!)' },
+        ],
+      },
+      {
+        shopId: 'shop-iscah',
+        shopName: "Rebuilt Iscah — After-Dark Market, Enhancers & Atra's Shop",
+        region: 'Iscah Region',
+        unlockCondition: "Requires Ch. 3 Mayor Aoba's Task The People's Hero (task-27)",
+        recommendedBuys: [
+          { item: 'Iceblade Hilt (After-Dark Market)', cost: '100,000 Gil', reason: 'Strictly 1 per save file — collector completionists only (skip on tight budgets)' },
+          { item: 'ICE / LTG / DMG Enhancers', cost: '40× Cyan / Sepia / Verdant', reason: 'Permanent magic stat boosts; save Gil for Atra\'s breakable accessories only in postgame' },
+        ],
+        notableStock: [
+          { item: 'Ring of Pulse / Glove of Lindzei / Armlet of Etro / Amulet of Mwynn', price: '300k–1M Gil', notes: "Atra's Shop (unlocks via l'Cie Crystal turn-ins; EXP = 0 & breakable!)" },
+        ],
+      },
+    ],
+    fieldNotes: [
+      {
+        title: 'Ch. 7 Akademeia Cactuar (Crystal Shard) & Aki/Fuyu Chat #9',
+        category: 'Cactuar',
+        recoveryStatus: 'next-playthrough',
+        summary:
+          'Catch the final chapter Rubrum Cactuar (Terrace, Chocobo Ranch, Back Garden, or Airship Landing) for a Crystal Shard. Also catch Aki & Fuyu on the Terrace while 8+ hours remain!',
+        items: [
+          { label: 'Ch. 7 Cactuar Drop', detail: 'Crystal Shard (once in Ch. 7; repeatable in NG+)' },
+          { label: 'Aki & Fuyu Chat #9', detail: 'Terrace with 8+ hours remaining (Aki outside; Fuyu hidden in a dark corner inside!)' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch7-ft1',
+      chapter: 7,
+      title: 'Before Starting Mission 10 — Six FT1-Only Expert Trials Expire!',
+      cutoffLabel: 'Ch. 7 Free Time 1 (96h) Expiration — 6 Expiring Trials',
+      recoveryStatus: 'next-playthrough',
+      summary: 'All six Main Gate FT1 Expert Trials (72h total) disappear permanently on Mission Day for this playthrough! Clear them, recruit Naghi/Mutsuki/Ryid, and loot Tokito\'s Letter.',
+      trackableIds: [
+        'trial-09',
+        'trial-10',
+        'trial-11',
+        'trial-12',
+        'trial-13',
+        'trial-14',
+        'rec-01',
+        'rec-04',
+        'rec-05',
+        'lec-pt1-23',
+        'lec-pt1-24',
+        'lec-pt1-25',
+        'lec-pt1-26',
+        'crys-10',
+        'crys-11',
+        'crys-12',
+        'crys-18',
+        'crys-32',
+        'crys-38',
+        'crys-41',
+      ],
+      platinumTrackableIds: ['ach-31', 'lec-pt1-23', 'lec-pt1-24', 'lec-pt1-25', 'lec-pt1-26'],
+      manualReminders: [
+        'Loot Tokito\'s Letter in the 2nd-to-last area of The Retreat from Roshana (optional Emina finale dialogue).',
+        'Speak with Aki & Fuyu on Terrace with 8+ hours remaining (Chat #9 of 12 — Fuyu is in a dark interior corner).',
+        'Advance Quon (An Innocent Favor using Jeweled Ring) & Carla Step 6 (Lounge — 100,000 Gil).',
+      ],
+    },
     tactics:
       'In Ultima Ground Zero (Lv. 72–73, reachable by land in Old Lorica), bring melee Breaksighters for the 3× magic-immune "The Lost" Freaks. Clearing 15 total missions across Story + Trials naturally unlocks Mission Master here.',
     linkedTrialIds: ['trial-09', 'trial-10', 'trial-11', 'trial-12', 'trial-13', 'trial-14'],
@@ -1085,6 +1917,44 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Defeat Tonogiri (Dracoknight) if encountered — the sole source of Argent Phantoma in the game.',
       'Clear on Officer for a guaranteed Growth Egg (2× EXP) and access to Shakara, Rilochy, Mahamayuri, and the Chapter 7 Free Time 2 trials.',
     ],
+    recoveryStatus: 'mission-replay',
+    shopUnlocks: [
+      {
+        shopId: 'shop-shakara',
+        shopName: 'Shakara Magic Tomes & Codices',
+        region: 'Rilochy Province (Concordia)',
+        unlockCondition: "Liberated by clearing The Kingdom's Final Hours",
+        recommendedBuys: [
+          { item: 'Ignis / Glacies / Fulgur / Aegis Codices', cost: '12,000 Gil each', reason: 'Magic +20, MP -10%, plus Burn/Freeze/Shock/Silence immunity — best shop caster accessories!' },
+          { item: 'Firewyrm / Icewyrm / Stormwyrm Armlets', cost: '4,000 Gil each', reason: '25% elemental damage mitigation' },
+        ],
+        notableStock: [
+          { item: 'Tier-3 Vol. II Magic Tomes (4×)', price: '7,000 Gil each', notes: '+13 Magic, -28% MP (Codices are strictly better value)' },
+        ],
+      },
+      {
+        shopId: 'shop-rilochy',
+        shopName: 'Rilochy Unmarked Phantomist',
+        region: 'Rilochy Province (Concordia)',
+        unlockCondition: "Opened after The Kingdom's Final Hours (left side near entrance — NO password gate!)",
+        recommendedBuys: [
+          { item: 'Magenta / Cyan / Sepia / Verdant Phantoma', cost: '2,000 Gil each', reason: 'Easiest Gil-for-Tier-2 Phantoma shop to fuel Rebuilt Iscah Magic Enhancer trades' },
+        ],
+      },
+      {
+        shopId: 'shop-cetme',
+        shopName: 'Cetme Weapons & Defense Gear',
+        region: 'Cetme District (Milites)',
+        unlockCondition: "Opened via Operation Sticky Fingers or The Kingdom's Final Hours",
+        recommendedBuys: [
+          { item: 'Zircon Shield', cost: '20,000 Gil', reason: 'Ballistic & Impact Damage -25% — strong defensive accessory' },
+          { item: 'Vitality Apparatus / Soldier\'s Gloves', cost: '4,000 / 5,000 Gil', reason: 'HP +40% / DEF +30' },
+        ],
+        notableStock: [
+          { item: '2,000-Gil Weapon Tier (14 cadets)', price: '2,000 Gil each', notes: 'Skip if buying Bazz (6,500) or Amiter Mythril (9,000) in FT2' },
+        ],
+      },
+    ],
     tactics:
       'As with prior RTS operations, HD lets you replay this mission from the Title Screen anytime, but clearing it in-story opens Rilochy Province and Mahamayuri immediately for your pre-cutoff sweep.',
     sRank: {
@@ -1116,6 +1986,143 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Sweep all 16 Ch. 7 FT2 crystals: Shamhat (Rebuilt Iscah), Jogge (Bazz), Anatidus (Shakara Boom or Bust + 20 Hi-Potions), Daphnia (Rilochy 10×100 Gil), Albus (Amiter 99 Lesser Lopros + fog Tonberry — best in PT2), Aloe (Azurr Watchdog\'s Wish), Satori (Silent Key), Vesta (Mahamayuri), Wehrer (Azurr), Argenia (Rilochy), Rhiane (West Nesher), Jorug (East Nesher), plus 4 Setzer-only crystals: Siduri (Berith Desert), Enlil (Northern Valley), Nimrud (Valley of Monsters Area 6), and Tagisu (Tower of Agito Stair 3).',
       'Verify all 12 Ch. 7-cutoff trophies before leaving: 50 overworld wins + 5-battle chain, 30 captured & 100 hatched Chocobos, all 9 liberated Rubrum cities entered (McTighe, Aqvi, Corsi, Keziah, Mi-Go, Iscah, Rokol, Meroë, Toguagh), all 13 class Moogles, Secret Training, Setzer + 50 sky kills, plus optional Tower of Agito (Lv. 128 → Agito Insignia + Darksoul Swarm for Slayer\'s Spoils VII → Soul of Thamasa) and Atra\'s crystal turn-ins in Rebuilt Iscah.',
     ],
+    recoveryStatus: 'next-playthrough',
+    shopUnlocks: [
+      {
+        shopId: 'shop-bazz',
+        shopName: 'Bazz Weapons, Armor & HP Enhancer Trader',
+        region: 'West Nesher District (Milites)',
+        unlockCondition: 'Clear Operation Homecoming, then complete the local Dominion Citizen mini-quest near the Colossus before the shop opens!',
+        recommendedBuys: [
+          { item: 'Combat Apparatus / Protector Ring', cost: '6,000 / 6,500 Gil', reason: 'HP/MP +30% and DEF +30 / Ballistic -10% for your main squad' },
+          { item: 'HP Enhancer (Lower-Level Alcove Trader)', cost: '40× Lavender Phantoma', reason: '+100 permanent Max HP' },
+        ],
+        notableStock: [
+          { item: '6,500-Gil Weapon Tier (14 cadets)', price: '6,500 Gil each', notes: 'Outclassed immediately once Setzer reaches Amiter (9,000-Gil Mythril tier)' },
+        ],
+      },
+      {
+        shopId: 'shop-amiter',
+        shopName: 'Amiter Mythril Weapons & Fog MP Enhancer Trader',
+        region: 'Dragon Sanctuary (Airship Setzer Required)',
+        unlockCondition: 'Fly Setzer to Amiter after clearing The Amiter Resistance',
+        recommendedBuys: [
+          { item: 'Mythril Weapon Tier (Active Roster)', cost: '9,000 Gil each', reason: 'Best regular town weapons in the game (ATK 31–38, All Magic +10–15) — equip your Chapter 8 team here!' },
+          { item: 'MP Enhancer (Middle-Path Trader — Fog Weather Only)', cost: '40× Ivy Phantoma', reason: '+100 permanent Max MP (requires Fog weather + local Task; buy Ivy in Valley of Monsters)' },
+        ],
+      },
+      {
+        shopId: 'shop-azurr',
+        shopName: 'Azurr H2 Armor & Status Gear',
+        region: 'Azurr District (Milites)',
+        unlockCondition: 'Clear RTS Expert Trial The Climactic Clash at Azurr',
+        recommendedBuys: [
+          { item: 'Gold Anklet / Medical Kit / Mobility Gear', cost: '12,000 Gil each', reason: 'Multi-status immunity accessories ideal for Chapter 8 & Tower prep' },
+          { item: 'H2-Ballistic / H2-Shock / H2-Circumventor Armor', cost: '6,000 Gil each', reason: 'HP +20% plus 15–30% physical damage mitigation' },
+        ],
+      },
+      {
+        shopId: 'shop-akane-valley',
+        shopName: 'Akane — Valley of Monsters & Black Tortoise Crevasse',
+        region: 'Northern Valley (Setzer) & Old Lorica',
+        unlockCondition: 'Fly Setzer to Valley of Monsters (Lv. 93–94) or enter Black Tortoise Crevasse (Lv. 72)',
+        recommendedBuys: [
+          { item: 'Cerise / Smalt / Jasmine / Ivy Phantoma (Valley of Monsters)', cost: '3,000 Gil each', reason: 'Tier-3 Phantoma — buy Smalt in bulk for Bethnel DEF Enhancers & Ivy for Amiter MP Enhancers!' },
+          { item: 'Attack Enhancer (Black Tortoise Crevasse)', cost: '40× Rouge Phantoma', reason: '+1 permanent ATK (farm Rouge Phantoma from Crevasse Lv. 72 flying eyes on Officer)' },
+        ],
+      },
+    ],
+    fieldNotes: [
+      {
+        title: 'Aki & Fuyu Chats #10 & #11 (Lounge + Mission Day Fountain Courtyard!)',
+        category: 'NPC Chain',
+        recoveryStatus: 'next-playthrough',
+        summary:
+          'Speak with Aki & Fuyu twice before starting Capturing the Imperial Capital to stay eligible for the 40,000-Gil Chapter 8 payout.',
+        items: [
+          { label: 'Chat #10 (During FT2)', detail: 'Lounge — speak with Aki & Fuyu' },
+          { label: 'Chat #11 (Mission Day!)', detail: 'Fountain Courtyard — speak with Aki BEFORE starting Mission 11!' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch7-ponr',
+      chapter: 7,
+      title: 'POINT OF NO RETURN — Before Capturing the Imperial Capital',
+      cutoffLabel: 'Ch. 7 Hard World-Map, Town, Setzer & Trophy Cutoff',
+      recoveryStatus: 'next-playthrough',
+      summary: 'Launching Capturing the Imperial Capital permanently closes the overworld, towns, shops, Airship Setzer, Chocobo Ranch, Arena, Moogles & Moglin lectures for this playthrough! Clear every remaining item below before departing.',
+      trackableIds: [
+        'ach-27',
+        'ach-28',
+        'ach-35',
+        'ach-36',
+        'ach-37',
+        'ach-38',
+        'ach-39',
+        'ach-40',
+        'ach-41',
+        'ach-44',
+        'ach-45',
+        'ach-46',
+        'trial-16',
+        'end-01',
+        'end-06',
+        'task-65',
+        'task-71',
+        'rec-02',
+        'rec-03',
+        'trial-15',
+        'trial-17',
+        'trial-18',
+        'trial-19',
+        'trial-20',
+        'lec-pt1-27',
+        'lec-pt1-28',
+        'lec-pt1-29',
+        'lec-pt1-30',
+        'crys-06',
+        'crys-13',
+        'crys-14',
+        'crys-15',
+        'crys-16',
+        'crys-17',
+        'crys-21',
+        'crys-23',
+        'crys-24',
+        'crys-27',
+        'crys-28',
+        'crys-30',
+        'crys-31',
+        'crys-34',
+        'crys-35',
+        'crys-36',
+      ],
+      platinumTrackableIds: [
+        'ach-27',
+        'ach-28',
+        'ach-35',
+        'ach-36',
+        'ach-37',
+        'ach-38',
+        'ach-39',
+        'ach-40',
+        'ach-41',
+        'ach-44',
+        'ach-45',
+        'ach-46',
+        'trial-16',
+        'end-01',
+        'end-06',
+      ],
+      storyTrackableIds: [],
+      manualReminders: [
+        'Turn in Sakuya\'s Rumble in the Ruins in Bazz BEFORE activating Setzer\'s flight deck console in Silent Key!',
+        'Accept Secret Agent Agito VII BEFORE clearing Colonel Faith\'s Last Stand.',
+        'Catch Aki & Fuyu in Lounge (#10) AND Fountain Courtyard on Mission Day (#11).',
+        'Buy Amiter Mythril weapons (9,000 Gil) & stock Orderly healing before the overworld closes!',
+      ],
+    },
     tactics:
       'Tower of Agito (Eibon, Setzer required, fixed Lv. 128 Agito difficulty) has five 100-kill floors and a solo Cosmic Malboro boss. The inline Endgame Milestones dossier below includes its builds, all six chambers and the Darksoul Swarm chest. Save it and A Tonberry in Need for Playthrough 2 if underleveled in PT1.',
     linkedTrialIds: ['trial-15', 'trial-16', 'trial-17', 'trial-18', 'trial-19', 'trial-20'],
@@ -1196,6 +2203,32 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Bring a fast ranged cadet such as King to track Gabriel and land repeated Breaksights.',
       'Clear on Officer to unlock Fire BOM-II and complete Chapter 7 (Conclusion to Combat).',
     ],
+    recoveryStatus: 'mission-replay',
+    bossQuickCards: [
+      {
+        bestiaryId: 'best-19',
+        bossName: 'Gabriel (Imperial Capital 1v1 Duel)',
+        hp: '6,000 HP (Solo Duel)',
+        weakness: 'Wind ×1.8 · Lightning ×1.5',
+        immuneResist: 'Earth Immune · Status & Killsight Immune · Magic Barrier',
+        keyDropOrReward: 'Officer: Fire BOM-II + Luminous Robe · 30-Hit SO: Ribbon · No-Magic SO: Wildfire Spear (Nine)',
+        sightTrigger: 'Dodge left/right on attack pause → tag brief yellow Breaksight after swoop → chain ground follow-ups before recovery',
+        killMoveWarning: 'Solo 1v1 duel with 01:00 S-Rank timer; Cater\'s Magicite Pistol counts as magic for the No-Magic SO',
+      },
+    ],
+    shopUnlocks: [
+      {
+        shopId: 'shop-armory',
+        shopName: 'Hard Town Shop Closure & Armory Unlocks',
+        region: 'Akademeia',
+        unlockCondition: 'Completing Mission 11 permanently closes ALL town, Setzer & dungeon shops for this playthrough!',
+        recoveryStatus: 'next-playthrough',
+        recommendedBuys: [
+          { item: 'Finish All Town & Setzer Shopping BEFORE Mission 11', cost: 'Cutoff Warning', reason: 'Only Akademeia Orderly & SPP Post remain accessible in Ch. 8 before final departure' },
+          { item: 'Stabproof Shield / U2-Shock Damper (Armory)', cost: '8,000 / 12,000 Gil', reason: 'Difficulty-gated Armory unlocks only', condition: 'Agito / Finis Clear' },
+        ],
+      },
+    ],
     sRank: {
       clearTime: '01:00', target: 0, casualties: 0,
       firstClear: [{ officer: 'Fire BOM-II + Luminous Robe', agito: 'Stabproof Shield (Armory)', finis: 'U2-Shock Damper (Armory)' }],
@@ -1232,6 +2265,20 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Select the Code Crimson choice at the Chapter 7 final sortie (Playthrough 2+).',
       'Area 3 SO: Defeat the Golem to permanently unlock the Titan Eidolon.',
       'Defeat Gilgamesh here (Story encounter #3): clearing him 10 times via Title Screen replays awards one-time Genji Armor (Officer) and Genji Helm (Finis) — never sell them!',
+    ],
+    recoveryStatus: 'new-game-plus',
+    bossQuickCards: [
+      {
+        bestiaryId: 'persona-01',
+        bossName: 'Gilgamesh (NG+ Code Crimson Duel #3)',
+        hp: 'Forced Solo Lead (Story Encounter #3)',
+        weakness: 'Neutral (no spells available on forced solo lead)',
+        immuneResist: 'Killsight & Instant-Death Immune',
+        keyDropOrReward: '10× Officer wins: Genji Armor · 10× Finis wins: Genji Helm (1× per save — NEVER sell!) · Area 3 Golem SO: Titan Eidolon',
+        sightTrigger: 'Bait combo → yellow Breaksight → kneel follow-up Breaksight',
+        killMoveWarning: 'Forced solo lead cannot cast spells; unequip prized accessories beforehand if needed for the Chapter 8 roster',
+        playstyleMin: '100%',
+      },
     ],
     tactics:
       'Because Machina\'s Struggle takes place after the Chapter 7 overworld lockout, True Gilgamesh\'s world-map black Rift portals cannot be entered until Playthrough 3 (starting at Chapter 4 Free Time 2 in Old Lorica).',
@@ -1278,6 +2325,53 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Watch Orderly in Central Command for an Elixir and the Rubicus Annals of Orience entry "Aria\'s Final Moment".',
       'Equip Cure/defensive spells, offensive elemental magic, Ribbons/status gear, and max out Potions, X-Potions, Remedies, Phoenix Downs, and Phoenix Pinions/Anima Lanterns across your roster.',
     ],
+    recoveryStatus: 'permanent',
+    shopUnlocks: [
+      {
+        shopId: 'shop-orderly',
+        shopName: 'Final Pre-Dungeon Restock (Orderly & SPP Post Only)',
+        region: 'Akademeia (NO Stores Inside Final Dungeon!)',
+        unlockCondition: 'Last shopping window before departing Akademeia — passive HP regen & Eidolons are disabled inside',
+        recommendedBuys: [
+          { item: 'Potion & Hi-Potion (Orderly)', cost: '100 / 800 Gil', reason: 'Max out HP recovery — Concordia Chapel permanently Poisons your squad!' },
+          { item: 'Remedy (Orderly)', cost: '50 Gil', reason: 'Cheap status cleanup across all 12 deployed cadets' },
+          { item: 'X-Potion / X-Ether / Mega-Remedy (SPP Post)', cost: '1,000 / 2,000 / 400 SPP', reason: 'Top off high-tier recovery if unlocked by cumulative SPP' },
+        ],
+      },
+    ],
+    fieldNotes: [
+      {
+        title: '11 Pre-Departure Knowing Tags (9 Lock Behind Academy Doors!) & Aki/Fuyu #12',
+        category: 'Field Pickup',
+        recoveryStatus: 'next-playthrough',
+        summary:
+          'Collect the first 9 Knowing Tags OUTSIDE BEFORE entering the Entrance doors (which lock behind you!), then grab 2 inside Entrance and finish Aki & Fuyu #12 after Classroom Zero scenes.',
+        items: [
+          { label: 'Main Gate (3 Tags)', detail: 'Collect BEFORE stepping inside Akademeia' },
+          { label: 'Fountain Courtyard (4 Tags)', detail: '2 south, 1 west, 1 north — collect BEFORE entering!' },
+          { label: 'Airship Landing (2 Tags)', detail: 'Collect BEFORE entering the locked Entrance doors!' },
+          { label: 'Entrance (2 Tags)', detail: 'Inside Akademeia Entrance hall' },
+          { label: 'Aki & Fuyu Chat #12 (Finale)', detail: 'Entrance fountain after Classroom Zero scenes → 40,000 Gil (all 12), Tiara (11), or nothing (≤10)' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch8-departure',
+      chapter: 8,
+      title: 'PERMANENT SAVE-FILE MISSABLES — Before Departing Akademeia (PT1)',
+      cutoffLabel: 'TRUE HD PERMANENT CUTOFF — Gone Forever on Save File After Playthrough 1',
+      recoveryStatus: 'permanent',
+      summary: 'Watch all FOUR 0-hour Playthrough 1 Rubicus farewell scenes after speaking to Celestia at Entrance! Once recruitment carries into New Game+, these four scenes vanish permanently from this save file.',
+      trackableIds: ['ch8-01', 'ch8-02', 'ch8-03', 'ch8-04'],
+      platinumTrackableIds: ['ch8-01', 'ch8-02', 'ch8-03', 'ch8-04'],
+      storyTrackableIds: ['ch8-01', 'ch8-02', 'ch8-03', 'ch8-04'],
+      manualReminders: [
+        'Grab 9 outdoor Knowing Tags (Main Gate 3, Fountain Courtyard 4, Airship Landing 2) BEFORE entering the locking academy doors, then 2 in Entrance!',
+        'Speak with Fuyu at Entrance fountain after Classroom Zero scenes for the 40,000-Gil Aki & Fuyu finale (#12).',
+        'Speak with Orderly in Central Command for Elixir + Rubicus Annals "Aria\'s Final Moment".',
+        'Stock Potions, Hi-Potions, Remedies, Cure & Phoenix Downs — zero shops, zero Eidolons, zero passive HP recovery inside!',
+      ],
+    },
     tactics:
       'Unlike normal chapters, HP does not regenerate automatically inside Pandaemonium and Eidolons/Vermilion Bird are unavailable. Distribute strong accessories and healing spells across multiple cadets rather than stacking only one lead.',
     linkedCh8SceneIds: ['ch8-01', 'ch8-02', 'ch8-03', 'ch8-04'],
@@ -1300,6 +2394,29 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Battle through the shifting chambers and Crucibles (also counts as Story Gilgamesh encounter #2 along the path).',
       'ALWAYS harvest Phantoma immediately after defeating a Rursan Reaver (1 or 2), or it revives within roughly a minute.',
       'In the Sanctuary of Descension (Area 34), inspect the crystals on the left three times to reveal the final two l\'Cie Crystal pickups (#42 and #43). Collect both before leaving.',
+    ],
+    recoveryStatus: 'next-playthrough',
+    bossQuickCards: [
+      {
+        bestiaryId: 'best-79',
+        bossName: 'Rursan Reaver (1) & (2)',
+        spoilerSafeName: 'Final Dungeon Armored Reavers (Type I & II)',
+        hp: '2,750 HP (Type I) · 3,750 HP (Type II)',
+        weakness: 'Neutral to all elements',
+        immuneResist: 'Killsight, Instant Death & Stun Immune',
+        keyDropOrReward: 'Generic Tier 3–5 Phantoma (need ≥68 Phantoma for S-Rank; NOT replayable from Title Screen!)',
+        sightTrigger: 'Generous Breaksight (13% / 16% HP) after wide cleaves and heavy combo finishers',
+        killMoveWarning: 'Every hit/sword wave inflicts Killsight on your cadet AND fallen Reavers REVIVE in ~1 minute unless Phantoma is harvested immediately!',
+      },
+    ],
+    fieldNotes: [
+      {
+        title: 'Non-Replayable Final Mission · 68 Phantoma S-Rank · Final Two l\'Cie Crystals',
+        category: 'Field Pickup',
+        recoveryStatus: 'next-playthrough',
+        summary:
+          'Mission 12 cannot be replayed from the Title Screen. Collect 68 Phantoma before Consecrated Ground (crystal-room Phantoma chests count; the final boss relay does NOT), deploy strictly 1 solo cadet for Spiral of Rebirth (24-casualty floor), and inspect the left crystals 3× in Area 34 Sanctuary of Descension for Crystals #42 & #43.',
+      },
     ],
     tactics:
       'Rursan Reavers (2,750 / 3,750 HP) inflict Killsight status on hit and are immune to Stun, Death, and Killsight. Dodge deliberately, punish their generous 13–16% Breaksight windows, and harvest Phantoma immediately on defeat. Note: This final mission is NOT replayable from the Title Screen.',
@@ -1328,6 +2445,46 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Set up a fast physical ranged opener before the second phase. Use the fight guide below for the twelve-cadet Breaksight and Phantoma relay.',
       'Save your Clear Data to unlock What Lies Beyond (and Agito Achieved Platinum on PS4 once all 49 core objectives are done), open Finis difficulty (+50 levels, solo deployment, permanent enemy Rage), and view the newly unlocked "Chapter of Truth" entry in Rubicus → History.',
       'True 100% Postgame Path: Playthrough 2 clears all 6 Code Crimson missions, NG+ Moglin lectures, Akatoki Amethyst, Kazusa/Emina finales, Tower of Agito, Nox Suzaku, and 150,000 SPP Ultima; Playthrough 3 hunts True Eight-Armed Gilgamesh across Old Lorica/Azurr/Rilochy/Innsmouth for all 14 Ultimate Weapons; clearing every mission type on Finis unlocks l\'Cie Mode (2× damage, half damage taken, MP/AG regen).',
+    ],
+    recoveryStatus: 'new-game-plus',
+    bossQuickCards: [
+      {
+        bestiaryId: 'best-81',
+        bossName: 'The Rursan Arbiter',
+        spoilerSafeName: 'Final Mission Antagonist',
+        hp: '15,000 HP',
+        weakness: 'Neutral — Phase 2 cadets 1–6 MUST use physical (magic reflected until 6 Phantoma harvested)',
+        immuneResist: 'All Statuses, Killsight & Instant Death Immune · Magic Reflect (first 6 harvests)',
+        keyDropOrReward: 'Unlocks New Game+, Finis Difficulty & Chapter of Truth Rubicus Entry',
+        sightTrigger: 'Phase 2: 12 solo cadet rotations — dodge linear shockwave or thunderstorm arms → Breaksight (5% HP) → harvest red Phantoma (12th chains Breaksights into Killsight)',
+        killMoveWarning: 'Phase 1 is a scripted wipe — make your LAST falling cadet a fast ranged attacker (King/Cater/Ace/Trey) so they open Phase 2!',
+      },
+      {
+        bestiaryId: 'persona-01',
+        bossName: 'True Eight-Armed Gilgamesh (PT3+ Rift Portals)',
+        hp: 'Lv. 65 Solo Duel (PT3+ Only)',
+        weakness: 'Neutral · Eidolons forbidden',
+        immuneResist: 'Killsight & Instant-Death Immune',
+        keyDropOrReward: '14 Class Zero Ultimate Weapons (1 per cadet across Old Lorica → Azurr → Rilochy → Innsmouth)',
+        sightTrigger: 'Dodge sword combos → Breaksight → wait for kneel → second Breaksight',
+        killMoveWarning: 'SAVE BEFORE EVERY PORTAL! Losing forfeits that randomly selected cadet\'s equipped weapon; keep Anima Lantern Reraise active vs. Raining Blades',
+        playstyleMin: '100%',
+      },
+    ],
+    shopUnlocks: [
+      {
+        shopId: 'shop-armory',
+        shopName: 'NG+ / Finis Specialist Armory & SPP Post (True 100% Only)',
+        region: 'Akademeia',
+        unlockCondition: 'Explicit Killsight, Finis-clear & lifetime-SPP conditions — NOT Story purchases',
+        recoveryStatus: 'new-game-plus',
+        recommendedBuys: [
+          { item: '200-Killsight Cadet Weapons (Armory)', cost: '35,000 Gil each', reason: 'ATK 50–60 tier unlocked per cadet at 200 Killsights', condition: '200 Killsights' },
+          { item: '300-Killsight Double-EXP Weapons (SPP Post)', cost: '5,000 SPP each', reason: 'ATK 54–64 with built-in 2× EXP for fast Lv. 99 Tower & Finis prep', condition: '300 Killsights' },
+          { item: 'Finis Mission Weapons (Armory)', cost: '60,000 Gil each', reason: 'Unlocked individually by clearing specific missions & Trials on Finis', condition: 'Finis Clears' },
+          { item: 'SP Crystal (120k SPP) & Ultima (150k SPP)', cost: 'Lifetime SPP Milestones', reason: 'Auto-awarded at cumulative SPP ranks — breaks the 9,999 damage cap', condition: 'True 100% SPP' },
+        ],
+      },
     ],
     tactics:
       'First Finis completion of the final mission awards Elementalist Ring. Remember that l\'Cie Mode requires clearing every mission on Finis (story, RTS, Expert Trials, prologue, and finale — rank does not matter) and cannot be toggled during RTS sorties.',

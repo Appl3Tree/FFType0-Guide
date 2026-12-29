@@ -99,6 +99,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapter: 7,
     title: 'Chapter 7 Point of No Return: Before Capturing the Imperial Capital',
     severity: 'critical',
+    recoveryStatus: 'next-playthrough',
     cutoff: 'Before starting Chapter 7 Mission 2 (Capturing the Imperial Capital)',
     summary:
       'Launching Capturing the Imperial Capital permanently closes the overworld, towns, Akademeia lectures, Moogles, Arena Secret Training, Chocobo Ranch, and Airship Setzer for the remainder of the playthrough. All 12 cutoff-sensitive achievements/trophies must be completed beforehand.',
@@ -113,6 +114,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapter: 8,
     title: 'True HD Permanent Missables: Four Chapter 8 Playthrough 1 Rubicus Scenes',
     severity: 'critical',
+    recoveryStatus: 'permanent',
     cutoff: 'Before departing Akademeia for the final dungeon in Playthrough 1',
     summary:
       'While the HD Remaster fixes the old PSP lockout so recruited cadets still show their Chapter 8 farewell scenes during Playthrough 1, those four scenes disappear on New Game+ once recruitment flags carry over — making them permanently missable on that save file.',
@@ -127,6 +129,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapter: 7,
     title: 'Airship Setzer & Sakuya Missable Task Order (Bazz → Silent Key)',
     severity: 'critical',
+    recoveryStatus: 'next-playthrough',
     cutoff: 'Before activating the Setzer flight deck console in Silent Key',
     summary:
       'Setzer is unlocked in Chapter 7 Free Time 2 via Operation Homecoming → Bazz → Silent Key (not The Clash on Big Bridge). Once you activate Setzer\'s control console, Sakuya vanishes from Bazz permanently for that playthrough.',
@@ -141,6 +144,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapter: 2,
     title: 'Chocobo Breeding Clock: 6 Free Time Hours (Not Real Time or Missions)',
     severity: 'warning',
+    recoveryStatus: 'next-playthrough',
     cutoff: 'Start in Chapter 2 Free Time 3; finish 100 hatches before Chapter 7 Mission 2',
     summary:
       'Every breeding cycle requires 6 hours of Akademeia Free Time to elapse (4 hours to inspect hatchlings, plus 2 hours to collect adults). Advancing story missions and skipping to Mission Day count as 0 hours toward hatching.',
@@ -155,6 +159,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapter: 7,
     title: 'Chapter 7 Time Math: 168 Usable Hours vs. 144 Hours of Expert Trials',
     severity: 'critical',
+    recoveryStatus: 'next-playthrough',
     cutoff: 'Chapter 7 Free Time 1 (96h) and Free Time 2 (72h)',
     summary:
       'One in-game Free Time day equals 12 usable hours (never 24). Chapter 7 provides 168 hours total across both breaks, but its 12 Expert Trials consume 144 hours — leaving only 24 surplus hours. Worse, six trials from the two Main Gate NPCs expire permanently after Free Time 1.',
@@ -169,6 +174,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapter: 7,
     title: 'True Eight-Armed Gilgamesh & 14 Ultimate Weapons: Playthrough 3 Minimum',
     severity: 'warning',
+    recoveryStatus: 'new-game-plus',
     cutoff: 'Playthrough 2 Code Crimson completion → Playthrough 3 Chapter 4 Free Time 2',
     summary:
       'True Gilgamesh requires defeating him in all three story encounters and clearing all six New Game+ Code Crimson missions. Because Chapter 7\'s Machina\'s Struggle occurs past the point of no return, the world-map black Rift portal cannot spawn until Playthrough 3.',
@@ -183,6 +189,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapter: 3,
     title: 'Seven Missable Tasks Tied to Region Liberation & One-Time Spawns',
     severity: 'warning',
+    recoveryStatus: 'next-playthrough',
     cutoff: 'Before liberating each target region or defeating unique overworld targets',
     summary:
       'Liberating a region removes enemy patrols needed for Imperial capture Tasks, skipping Mayor Aoba\'s Task prevents Iscah from rebuilding in Chapter 7, and the Innsmouth Coast Dracoknight spawns only once per playthrough.',
@@ -197,6 +204,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapter: 5,
     title: 'HD Remaster Solo SPP Rules: 20k Formal Attire · 120k SP Crystal · 150k Ultima',
     severity: 'warning',
+    recoveryStatus: 'next-playthrough',
     cutoff: '20,000 lifetime SPP before Ch. 7 FT2 for Formal Attire; 120k/150k cumulative across runs',
     summary:
       'Unlike the original PSP release (1,000,000 SPP), HD uses local AI Support Personnel and caps God Rank (SP Crystal) at 120,000 lifetime SPP and Ultima at 150,000 SPP. Support Personnel bank their SPP only when exiting alive — if an SP ally dies, their unbanked SPP is lost.',

@@ -11,6 +11,7 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import type { ActiveView, GuidePlatform } from '../../types/guide';
 import { AgitoMedalIcon, OrienceCogWatermark } from '../ui/GameIcons';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
 import { TacticalSortieMeter } from '../ui/TacticalSortieMeter';
@@ -146,6 +147,7 @@ export function TrophiesView({ pendingNav, onConsumeNav, onNavigateView }: Troph
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="t0-stamp-crimson px-2 py-0.5 text-xs">Missable · Ch. 7 Cutoff</span>
+            <RecoveryBadge status="next-playthrough" />
             <h2 className="font-codex text-lg font-bold text-[var(--accent-crimson-strong)]">Chapter 7 Point of No Return</h2>
           </div>
           <p className="text-sm text-[var(--text-primary)]">

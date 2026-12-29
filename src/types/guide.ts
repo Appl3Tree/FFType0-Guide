@@ -17,6 +17,15 @@ export type GuideScopeTag =
   | 'endgame'
   | 'platform-specific';
 
+export type PlaystyleMode = 'story' | 'platinum' | '100%';
+
+export type RecoveryStatus =
+  | 'permanent'
+  | 'next-playthrough'
+  | 'mission-replay'
+  | 'new-game-plus'
+  | 'postgame';
+
 export interface GuidePreferences {
   spoilerSafe: boolean;
   theme: 'dark' | 'light';
@@ -58,6 +67,7 @@ export interface CriticalWatchpoint {
   chapter: number;
   title: string;
   severity: 'critical' | 'warning';
+  recoveryStatus: RecoveryStatus;
   cutoff: string;
   summary: string;
   action: string;
@@ -104,6 +114,57 @@ export interface WalkthroughRouteEntry {
   }[];
 }
 
+export interface ShopRecommendedBuy {
+  item: string;
+  cost: string;
+  reason: string;
+  condition?: string;
+}
+
+export interface WalkthroughShopUnlock {
+  shopId: string;
+  shopName: string;
+  region: string;
+  unlockCondition: string;
+  recoveryStatus?: RecoveryStatus;
+  recommendedBuys: readonly ShopRecommendedBuy[];
+  notableStock?: readonly { item: string; price: string; notes?: string }[];
+}
+
+export interface BossQuickCard {
+  bestiaryId: string;
+  bossName: string;
+  spoilerSafeName?: string;
+  hp: string;
+  weakness: string;
+  immuneResist: string;
+  keyDropOrReward: string;
+  sightTrigger: string;
+  killMoveWarning: string;
+  playstyleMin?: PlaystyleMode;
+}
+
+export interface WalkthroughFieldNote {
+  title: string;
+  category: 'Field Pickup' | 'NPC Chain' | 'Cactuar' | 'Moogle Reward' | 'Missable Warning';
+  recoveryStatus: RecoveryStatus;
+  summary: string;
+  items?: readonly { label: string; detail: string }[];
+}
+
+export interface PreCutoffGateConfig {
+  id: string;
+  chapter: number;
+  title: string;
+  cutoffLabel: string;
+  recoveryStatus: RecoveryStatus;
+  summary: string;
+  trackableIds: readonly string[];
+  platinumTrackableIds?: readonly string[];
+  storyTrackableIds?: readonly string[];
+  manualReminders?: readonly string[];
+}
+
 export interface WalkthroughStep {
   id: string; // step-01..step-32
   chapter: number;
@@ -115,12 +176,17 @@ export interface WalkthroughStep {
   freeTimeHours?: number;
   freeTimeLabel?: string;
   scopes: GuideScopeTag[];
+  recoveryStatus?: RecoveryStatus;
   summary: string;
   objectives: string[];
   tactics?: string;
   warningBanner?: string;
   sRank?: MissionRankProfile;
   route?: readonly WalkthroughRouteEntry[];
+  bossQuickCards?: readonly BossQuickCard[];
+  shopUnlocks?: readonly WalkthroughShopUnlock[];
+  fieldNotes?: readonly WalkthroughFieldNote[];
+  preCutoffGate?: PreCutoffGateConfig;
   linkedTrialIds?: string[];
   linkedTaskIds?: string[];
   linkedLectureIds?: string[];

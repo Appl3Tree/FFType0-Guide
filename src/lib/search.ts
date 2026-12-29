@@ -209,12 +209,45 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
           )
           .join(' ')
       : '';
+    const bossCardKeywords = step.bossQuickCards
+      ? step.bossQuickCards
+          .map(
+            (card) =>
+              `${safeTitle(card.bossName, card.spoilerSafeName, spoilerSafe)} ${card.hp} ${card.weakness} ${card.immuneResist} ${card.keyDropOrReward} ${card.sightTrigger} ${card.killMoveWarning}`,
+          )
+          .join(' ')
+      : '';
+    const shopUnlockKeywords = step.shopUnlocks
+      ? step.shopUnlocks
+          .map(
+            (shop) =>
+              `${shop.shopName} ${shop.region} ${shop.unlockCondition} ${shop.recommendedBuys
+                .map((b) => `${b.item} ${b.cost} ${b.reason} ${b.condition ?? ''}`)
+                .join(' ')} ${(shop.notableStock ?? [])
+                .map((n) => `${n.item} ${n.price} ${n.notes ?? ''}`)
+                .join(' ')}`,
+          )
+          .join(' ')
+      : '';
+    const fieldNoteKeywords = step.fieldNotes
+      ? step.fieldNotes
+          .map(
+            (note) =>
+              `${note.title} ${note.category} ${note.summary} ${(note.items ?? [])
+                .map((it) => `${it.label} ${it.detail}`)
+                .join(' ')}`,
+          )
+          .join(' ')
+      : '';
+    const gateKeywords = step.preCutoffGate
+      ? `${step.preCutoffGate.title} ${step.preCutoffGate.cutoffLabel} ${step.preCutoffGate.summary} ${(step.preCutoffGate.manualReminders ?? []).join(' ')}`
+      : '';
     add(
       `search-${step.id}`,
       'Walkthrough Step',
       step.title,
       `Ch. ${step.chapter} · ${kindLabel}${levelLabel}`,
-      `${step.summary} ${step.objectives.join(' ')} ${step.tactics ?? ''} ${step.warningBanner ?? ''} ${rankKeywords} ${routeKeywords} ${step.scopes.join(' ')}`,
+      `${step.summary} ${step.objectives.join(' ')} ${step.tactics ?? ''} ${step.warningBanner ?? ''} ${rankKeywords} ${routeKeywords} ${bossCardKeywords} ${shopUnlockKeywords} ${fieldNoteKeywords} ${gateKeywords} ${step.scopes.join(' ')}`,
       'walkthrough',
       step.chapter,
       step.id,

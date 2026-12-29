@@ -39,6 +39,7 @@ import type {
 } from '../../types/guide';
 import { FreeTimeClockBudgetSvg } from '../svg/FreeTimeClockBudgetSvg';
 import { AkademeiaClockIcon, OrienceCogWatermark, Type0TargetCursor } from '../ui/GameIcons';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
@@ -1091,9 +1092,12 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                         className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
                         aria-hidden="true"
                       />
-                      <p className="font-medium">
-                        <SpoilerText text={plan.warningBanner} />
-                      </p>
+                      <div className="space-y-1">
+                        <RecoveryBadge status="next-playthrough" compact />
+                        <p className="font-medium">
+                          <SpoilerText text={plan.warningBanner} />
+                        </p>
+                      </div>
                     </div>
                   )}
 
@@ -1614,9 +1618,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                             <span className="t0-badge-steel px-2 py-0.5 font-semibold">
                               {scene.location}
                             </span>
-                            <span className="t0-badge-muted px-2 py-0.5 font-mono">
-                              0h · PT1 Only
-                            </span>
+                            <RecoveryBadge status="permanent" compact />
                           </div>
                           <h4
                             className={`font-codex text-sm font-bold text-[var(--text-primary)] ${

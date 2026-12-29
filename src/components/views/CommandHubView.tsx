@@ -10,10 +10,10 @@ import {
   Target,
 } from 'lucide-react';
 import { CHAPTER_META, CRITICAL_WATCHPOINTS } from '../../data/chapterMeta';
-import { ALL_STEP_IDS, getProgressSummary } from '../../data/progressIds';
+import { ALL_STEP_IDS, getPlaystyleSummary, getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText } from '../../lib/spoiler';
-import type { ActiveView, GuidePlatform } from '../../types/guide';
+import type { ActiveView, GuidePlatform, PlaystyleMode } from '../../types/guide';
 import { GameEmblem } from '../ui/GameEmblem';
 import {
   AgitoMedalIcon,
@@ -21,6 +21,8 @@ import {
   ClassZeroBladeCardIcon,
   VermilionBirdIcon,
 } from '../ui/GameIcons';
+import { PlaystyleSelector } from '../ui/PlaystyleSelector';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
@@ -50,6 +52,7 @@ interface LedgerRow {
   total: number;
   trackLabel: string;
   progressTone: SortieMeterTone;
+  modes: readonly PlaystyleMode[];
   targetView: ActiveView;
   targetChapter?: number;
   targetAnchorId?: string;
@@ -97,7 +100,8 @@ function parseRouteBookmark(raw: string): ParsedBookmark | null {
 }
 
 export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
-  const { state, toggleReviewedWatchpoint, setRouteBookmark } = useGuideProgress();
+  const { state, playstyle, setPlaystyle, toggleReviewedWatchpoint, setRouteBookmark } =
+    useGuideProgress();
   const { platform, spoilerSafe, activeChapter, routeBookmark, reviewedWatchpoints } =
     state.preferences;
 
@@ -112,6 +116,11 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
   const summary = useMemo(
     () => getProgressSummary(state.checked, platform),
     [state.checked, platform],
+  );
+
+  const playstyleSummary = useMemo(
+    () => getPlaystyleSummary(state.checked, playstyle, platform),
+    [state.checked, playstyle, platform],
   );
 
   const reviewedSet = useMemo(() => new Set(reviewedWatchpoints), [reviewedWatchpoints]);
@@ -132,28 +141,70 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
 
   const ledgerRows = useMemo<readonly LedgerRow[]>(() => {
     const totalLecturesDone = summary.lecturesPt1Done + summary.lecturesNgDone;
-    return [
+    const allRows: LedgerRow[] = [
       {
         id: 'ledger-steps',
         label: 'Campaign Steps',
-        sublabel: 'Story missions, Free Time breaks, RTS sorties, NG+ Code Crimson & finale',
-        done: summary.stepsDone,
-        total: summary.stepsTotal,
-        trackLabel: 'True 100%',
+        sublabel:
+          playstyle === 'story'
+            ? 'Primary story missions & Points of No Return'
+            : playstyle === 'platinum'
+              ? 'All 26 Playthrough 1 story & Free Time steps (single-run Platinum)'
+              : 'Story missions, Free Time breaks, RTS sorties, NG+ Code Crimson & finale',
+        done: playstyleSummary.stepsDone,
+        total: playstyleSummary.stepsTotal,
+        trackLabel: playstyleSummary.shortLabel,
         progressTone: 'crimson',
+        modes: ['story', 'platinum', '100%'],
         targetView: 'walkthrough',
         targetChapter: activeChapter,
       },
       {
+        id: 'ledger-ch8-scenes',
+        label: 'Ch. 8 PT1 Scenes',
+        sublabel: 'Four HD Playthrough 1 permanent missable Rubicus farewell scenes (NEVER hidden)',
+        done: summary.ch8ScenesDone,
+        total: summary.ch8ScenesTotal,
+        trackLabel: 'Missable',
+        progressTone: 'crimson',
+        modes: ['story', 'platinum', '100%'],
+        targetView: 'freetime',
+        targetAnchorId: 'freetime-tab-lectures',
+      },
+      {
+        id: 'ledger-trophies',
+        label: 'Trophies',
+        sublabel: platformInfo.trophyRowSublabel,
+        done: summary.achievementsDone,
+        total: summary.achievementsTotal,
+        trackLabel: 'Platform 100%',
+        progressTone: 'brass',
+        modes: ['platinum', '100%'],
+        targetView: 'trophies',
+      },
+      {
         id: 'ledger-trials',
         label: 'Expert Trials',
-        sublabel: '20 Main Gate operations across Ch. 3, Ch. 5 & Ch. 7 (6 expire after Ch. 7 FT1)',
+        sublabel: '20 Main Gate operations across Ch. 3, Ch. 5 & Ch. 7 (Operation Homecoming unlocks Setzer)',
         done: summary.trialsDone,
         total: summary.trialsTotal,
         trackLabel: 'True 100%',
         progressTone: 'crimson',
+        modes: ['platinum', '100%'],
         targetView: 'freetime',
         targetAnchorId: 'freetime-tab-trials',
+      },
+      {
+        id: 'ledger-endgame',
+        label: 'Endgame Milestones',
+        sublabel: 'Airship Setzer, Chocobo Ranch, Tower of Agito, secret superboss, Kazusa, Emina & SPP',
+        done: summary.endgameDone,
+        total: summary.endgameTotal,
+        trackLabel: 'Finis',
+        progressTone: 'brass',
+        modes: ['platinum', '100%'],
+        targetView: 'collectibles',
+        targetAnchorId: 'collectibles-tab-endgame',
       },
       {
         id: 'ledger-tasks',
@@ -163,6 +214,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         total: summary.tasksTotal,
         trackLabel: 'True 100%',
         progressTone: 'brass',
+        modes: ['100%'],
         targetView: 'freetime',
         targetAnchorId: 'freetime-tab-tasks',
       },
@@ -174,6 +226,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         total: summary.lecturesTotal,
         trackLabel: 'NG+ Codex',
         progressTone: 'brass',
+        modes: ['100%'],
         targetView: 'freetime',
         targetAnchorId: 'freetime-tab-lectures',
       },
@@ -185,17 +238,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         total: summary.recruitsTotal,
         trackLabel: 'True 100%',
         progressTone: 'crystal',
-        targetView: 'freetime',
-        targetAnchorId: 'freetime-tab-lectures',
-      },
-      {
-        id: 'ledger-ch8-scenes',
-        label: 'Ch. 8 PT1 Scenes',
-        sublabel: 'Four HD Playthrough 1 permanent missable Rubicus farewell scenes',
-        done: summary.ch8ScenesDone,
-        total: summary.ch8ScenesTotal,
-        trackLabel: 'Missable',
-        progressTone: 'crimson',
+        modes: ['100%'],
         targetView: 'freetime',
         targetAnchorId: 'freetime-tab-lectures',
       },
@@ -207,6 +250,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         total: summary.crystalsTotal,
         trackLabel: 'True 100%',
         progressTone: 'crystal',
+        modes: ['100%'],
         targetView: 'collectibles',
         targetAnchorId: 'collectibles-tab-crystals',
       },
@@ -218,6 +262,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         total: summary.eidolonsTotal,
         trackLabel: 'NG+ Codex',
         progressTone: 'crimson',
+        modes: ['platinum', '100%'],
         targetView: 'collectibles',
         targetAnchorId: 'collectibles-tab-eidolons',
       },
@@ -229,19 +274,9 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         total: summary.ultWeaponsTotal,
         trackLabel: 'NG+ Codex',
         progressTone: 'brass',
+        modes: ['100%'],
         targetView: 'arsenal',
         targetAnchorId: 'arsenal-tab-cadets',
-      },
-      {
-        id: 'ledger-endgame',
-        label: 'Endgame Milestones',
-        sublabel: 'Airship Setzer, Tower of Agito, secret superboss, Kazusa, Emina, Chocobos & SPP',
-        done: summary.endgameDone,
-        total: summary.endgameTotal,
-        trackLabel: 'Finis',
-        progressTone: 'brass',
-        targetView: 'collectibles',
-        targetAnchorId: 'collectibles-tab-endgame',
       },
       {
         id: 'ledger-bestiary',
@@ -251,20 +286,12 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         total: summary.bestiaryTotal,
         trackLabel: 'True 100%',
         progressTone: 'crystal',
+        modes: ['100%'],
         targetView: 'bestiary',
       },
-      {
-        id: 'ledger-trophies',
-        label: 'Trophies',
-        sublabel: platformInfo.trophyRowSublabel,
-        done: summary.achievementsDone,
-        total: summary.achievementsTotal,
-        trackLabel: 'Platform 100%',
-        progressTone: 'brass',
-        targetView: 'trophies',
-      },
     ];
-  }, [summary, activeChapter, platformInfo.trophyRowSublabel]);
+    return allRows.filter((row) => row.modes.includes(playstyle));
+  }, [summary, playstyle, playstyleSummary, activeChapter, platformInfo.trophyRowSublabel]);
 
   return (
     <div className="space-y-6">
@@ -278,7 +305,21 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
           overallPercent={summary.overallPercent}
           overallDone={summary.overallDone}
           overallTotal={summary.overallTotal}
+          activeModeLabel={`${playstyleSummary.shortLabel} Readiness`}
+          activeModeTagline={playstyleSummary.tagline.toUpperCase()}
+          activeModePercent={playstyleSummary.percent}
+          activeModeDone={playstyleSummary.done}
+          activeModeTotal={playstyleSummary.total}
         />
+
+        {/* Playstyle Mode Selector Strip */}
+        <div className="border-x border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
+          <PlaystyleSelector
+            value={playstyle}
+            onChange={setPlaystyle}
+            showDescription
+          />
+        </div>
 
         {/* Integrated Dual-Track Orience Briefing Telemetry Strip */}
         <div className="grid border-x border-b border-[var(--border-subtle)] bg-[var(--bg-dossier)] md:grid-cols-2 md:divide-x md:divide-[var(--border-subtle)]">
@@ -347,7 +388,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
             </div>
           </div>
 
-          {/* Track 2: True 100% Perfect */}
+          {/* Track 2: Active Playstyle Progress */}
           <div className="flex flex-col justify-between gap-3 border-l-[4px] border-l-[var(--vermilion)] p-4 md:border-l-0">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -357,42 +398,53 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                     aria-hidden="true"
                   />
                   <h2 className="font-codex text-lg font-bold text-[var(--text-primary)]">
-                    True 100% Perfect
+                    {playstyleSummary.label}
                   </h2>
                 </div>
                 <span className="font-mono text-sm font-bold tabular-nums text-[var(--accent-crimson-strong)]">
-                  {summary.overallDone}/{summary.overallTotal} ({summary.overallPercent}%)
+                  {playstyleSummary.done}/{playstyleSummary.total} ({playstyleSummary.percent}%)
                 </span>
               </div>
 
               <p className="text-xs text-[var(--text-muted)]">
-                Every campaign step, Trial, Task, Lecture, Recruit, Ch. 8 scene, Crystal, Eidolon,
-                Ultimate Weapon, Endgame milestone, Rubicus entry &amp; Trophy.
+                {playstyle === 'story'
+                  ? 'Story missions, Points of No Return & all 4 permanent Ch. 8 Playthrough 1 Rubicus scenes.'
+                  : playstyle === 'platinum'
+                    ? 'Single-run Platinum route: all 26 PT1 steps, 49 core awards, Setzer, Chocobos & 4 permanent Ch. 8 scenes.'
+                    : 'Every campaign step, Trial, Task, Lecture, Recruit, Ch. 8 scene, Crystal, Eidolon, Ultimate Weapon, Endgame milestone, Rubicus entry & Trophy.'}
               </p>
 
               <TacticalSortieMeter
-                value={summary.overallDone}
-                max={summary.overallTotal}
+                value={playstyleSummary.done}
+                max={playstyleSummary.total}
                 tone="crimson"
                 size="md"
                 segments={20}
-                ariaLabel={`True 100% Perfect progress: ${summary.overallDone} of ${summary.overallTotal} objectives`}
+                ariaLabel={`${playstyleSummary.label} progress: ${playstyleSummary.done} of ${playstyleSummary.total} objectives`}
               />
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5 border-t border-dashed border-[var(--border-dashed)] pt-3 font-mono text-[11px]">
-              <span className="t0-badge-crystal px-2 py-0.5 font-semibold tabular-nums">
-                Crystals {summary.crystalsDone}/{summary.crystalsTotal}
+              <span className="t0-badge-crimson px-2 py-0.5 font-semibold tabular-nums">
+                Steps {playstyleSummary.stepsDone}/{playstyleSummary.stepsTotal}
               </span>
               <span className="t0-badge-crimson px-2 py-0.5 font-semibold tabular-nums">
-                Eidolons {summary.eidolonsDone}/{summary.eidolonsTotal}
+                PT1 Scenes {playstyleSummary.permanentMissablesDone}/{playstyleSummary.permanentMissablesTotal}
               </span>
-              <span className="t0-badge-steel px-2 py-0.5 font-semibold tabular-nums">
-                Rubicus {summary.bestiaryDone}/{summary.bestiaryTotal}
-              </span>
-              <span className="t0-badge-brass px-2 py-0.5 font-semibold tabular-nums">
-                Ultimates {summary.ultWeaponsDone}/{summary.ultWeaponsTotal}
-              </span>
+              {playstyle === '100%' ? (
+                <>
+                  <span className="t0-badge-crystal px-2 py-0.5 font-semibold tabular-nums">
+                    Crystals {summary.crystalsDone}/{summary.crystalsTotal}
+                  </span>
+                  <span className="t0-badge-brass px-2 py-0.5 font-semibold tabular-nums">
+                    Ultimates {summary.ultWeaponsDone}/{summary.ultWeaponsTotal}
+                  </span>
+                </>
+              ) : (
+                <span className="t0-badge-brass px-2 py-0.5 font-semibold tabular-nums">
+                  True 100%: {summary.overallDone}/{summary.overallTotal} ({summary.overallPercent}%)
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -547,6 +599,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                         <span className="t0-badge-muted px-2 py-0.5 text-[11px] font-bold">
                           Ch. {wp.chapter}
                         </span>
+                        <RecoveryBadge status={wp.recoveryStatus} />
                         {reviewed && (
                           <span className="t0-stamp-crystal px-2 py-0.5 text-xs">
                             Reviewed
@@ -607,12 +660,23 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
               Select any category row to jump straight to its dedicated checklist tab.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tabular-nums text-[var(--text-secondary)]">
-            <Target className="h-3.5 w-3.5 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
-            <span>
-              {summary.overallDone}/{summary.overallTotal} Total Objectives
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tabular-nums text-[var(--text-secondary)]">
+              <Target className="h-3.5 w-3.5 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
+              <span>
+                {playstyleSummary.done}/{playstyleSummary.total} {playstyleSummary.shortLabel}
+              </span>
             </span>
-          </span>
+            {playstyle !== '100%' && (
+              <button
+                type="button"
+                onClick={() => setPlaystyle('100%')}
+                className="t0-btn-ghost t0-touch px-2.5 py-1 text-xs font-bold"
+              >
+                Show All 12 Categories (100%)
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="mt-4 grid gap-2.5 md:grid-cols-2">

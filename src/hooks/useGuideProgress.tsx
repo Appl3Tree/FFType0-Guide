@@ -13,6 +13,13 @@ import type {
   FirebaseServices,
   getGuideDocRef as GetGuideDocRef,
 } from '../lib/firebase';
+import {
+  COMPANION_MIRROR_KEY,
+  isValidPlaystyleMode,
+  parseCompanionSettings,
+  readCompanionSettings,
+  writeCompanionMirror,
+} from '../lib/companion';
 import { firebaseEnabled, GUIDE_SLUG } from '../lib/firebaseConfig';
 import {
   AUTH_HINT_KEY,
@@ -51,6 +58,7 @@ import type {
   GuidePlatform,
   GuidePreferences,
   GuideScopeTag,
+  PlaystyleMode,
   SyncConflict,
   SyncStatus,
 } from '../types/guide';
@@ -66,6 +74,8 @@ class UserFacingAuthError extends Error {
 
 export interface GuideProgressContextValue {
   state: GuidePersistedState;
+  playstyle: PlaystyleMode;
+  focusMode: boolean;
   user: User | null;
   firebaseEnabled: boolean;
   syncStatus: SyncStatus;
@@ -77,6 +87,8 @@ export interface GuideProgressContextValue {
   setSpoilerSafe: (value: boolean) => void;
   setTheme: (theme: 'light' | 'dark') => void;
   setPlatform: (platform: GuidePlatform) => void;
+  setPlaystyle: (playstyle: PlaystyleMode) => void;
+  setFocusMode: (value: boolean) => void;
   toggleReviewedWatchpoint: (watchpointId: string) => void;
   setActiveChapter: (chapter: number) => void;
   setRouteBookmark: (bookmark: string) => void;
@@ -263,6 +275,7 @@ async function loadFirebaseHandle(): Promise<LoadedFirebaseHandle | null> {
 
 export function GuideProgressProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<GuidePersistedState>(() => readScopedLocalState(null));
+  const [companionSettings, setCompanionSettings] = useState(() => readCompanionSettings());
   const [user, setUser] = useState<User | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('local-only');
   const [syncError, setSyncError] = useState<string | null>(null);
@@ -426,6 +439,19 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
         }
         return;
       }
+      if (e.key === COMPANION_MIRROR_KEY && e.newValue) {
+        try {
+          const parsed = parseCompanionSettings(JSON.parse(e.newValue));
+          setCompanionSettings((prev) =>
+            prev.playstyle === parsed.playstyle && prev.focusMode === parsed.focusMode
+              ? prev
+              : parsed,
+          );
+        } catch {
+          // Ignore malformed cross-tab companion mirror
+        }
+        return;
+      }
       const activeUid = engineRef.current?.getActiveUid() ?? null;
       if (activeUid && e.key === getSyncMetaStorageKey(activeUid) && e.newValue) {
         const meta = readScopedSyncMeta(activeUid);
@@ -465,6 +491,17 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       // Ignore storage errors
     }
   }, [state.preferences.theme]);
+
+  // Mirror companion settings & status summary outside GuideSyncEngine so cloud adoption never resets them.
+  useEffect(() => {
+    writeCompanionMirror(state, companionSettings.playstyle, companionSettings.focusMode);
+  }, [
+    state,
+    state.checked,
+    state.preferences.spoilerSafe,
+    companionSettings.playstyle,
+    companionSettings.focusMode,
+  ]);
 
   const triggerBestEffortFlush = useCallback((): void => {
     if (debounceTimerRef.current !== null) {
@@ -641,6 +678,20 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
     },
     [applyUserMutation],
   );
+
+  const setPlaystyle = useCallback((playstyle: PlaystyleMode) => {
+    if (!isValidPlaystyleMode(playstyle)) return;
+    setCompanionSettings((prev) =>
+      prev.playstyle === playstyle ? prev : { ...prev, playstyle },
+    );
+  }, []);
+
+  const setFocusMode = useCallback((value: boolean) => {
+    const next = Boolean(value);
+    setCompanionSettings((prev) =>
+      prev.focusMode === next ? prev : { ...prev, focusMode: next },
+    );
+  }, []);
 
   const toggleReviewedWatchpoint = useCallback(
     (watchpointId: string) => {
@@ -920,6 +971,8 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
   const value = useMemo<GuideProgressContextValue>(
     () => ({
       state,
+      playstyle: companionSettings.playstyle,
+      focusMode: companionSettings.focusMode,
       user,
       firebaseEnabled,
       syncStatus,
@@ -931,6 +984,8 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       setSpoilerSafe,
       setTheme,
       setPlatform,
+      setPlaystyle,
+      setFocusMode,
       toggleReviewedWatchpoint,
       setActiveChapter,
       setRouteBookmark,
@@ -954,6 +1009,8 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
     }),
     [
       state,
+      companionSettings.playstyle,
+      companionSettings.focusMode,
       user,
       syncStatus,
       syncError,
@@ -964,6 +1021,8 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       setSpoilerSafe,
       setTheme,
       setPlatform,
+      setPlaystyle,
+      setFocusMode,
       toggleReviewedWatchpoint,
       setActiveChapter,
       setRouteBookmark,

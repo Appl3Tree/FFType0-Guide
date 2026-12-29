@@ -222,6 +222,11 @@ interface GameEmblemProps {
   overallPercent: number;
   overallDone: number;
   overallTotal: number;
+  activeModeLabel?: string;
+  activeModeTagline?: string;
+  activeModePercent?: number;
+  activeModeDone?: number;
+  activeModeTotal?: number;
 }
 
 /**
@@ -240,7 +245,17 @@ export function GameEmblem({
   overallPercent,
   overallDone,
   overallTotal,
+  activeModeLabel,
+  activeModeTagline,
+  activeModePercent,
+  activeModeDone,
+  activeModeTotal,
 }: GameEmblemProps) {
+  const displayModeLabel = activeModeLabel ?? 'True 100% Readiness';
+  const displayTagline = activeModeTagline ?? '3-PLAYTHROUGH CODEX';
+  const displayPercent = activeModePercent ?? overallPercent;
+  const displayDone = activeModeDone ?? overallDone;
+  const displayTotal = activeModeTotal ?? overallTotal;
   return (
     <div className="t0-title-stage relative overflow-hidden">
       {/* Subtle monumental Orience clockwork cog watermark anchored behind the stage */}
@@ -329,7 +344,7 @@ export function GameEmblem({
                 {platformBadge}
               </span>
               <span className="border border-white/65 bg-black/30 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
-                3-PLAYTHROUGH CODEX
+                {displayTagline}
               </span>
             </div>
           </div>
@@ -337,12 +352,12 @@ export function GameEmblem({
           <div className="grid grid-cols-2 gap-3 border-t border-white/40 pt-3 lg:grid-cols-1 lg:gap-2.5">
             <div>
               <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-white">
-                True 100% Readiness
+                {displayModeLabel}
               </p>
               <p className="mt-0.5 font-codex text-2xl font-bold leading-none tabular-nums text-white sm:text-3xl">
-                {overallPercent}%
+                {displayPercent}%
                 <span className="ml-1.5 font-mono text-[11px] font-semibold text-white">
-                  ({overallDone}/{overallTotal})
+                  ({displayDone}/{displayTotal})
                 </span>
               </p>
             </div>

@@ -26,6 +26,7 @@ import type {
   LcieCrystalEntry,
   TaskEntry,
 } from '../../types/guide';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { SpoilerText } from '../ui/SpoilerText';
 
 export const BestiaryDossierBody = memo(function BestiaryDossierBody({
@@ -137,9 +138,12 @@ export const TrialDossierBody = memo(function TrialDossierBody({
           {trial.combatType === 'RTS' ? 'RTS Sortie' : 'Combat'}
         </span>
         {trial.ft1Only && (
-          <span className="t0-stamp-crimson px-2 py-0.5 text-xs">
-            Missable · Ch. 7 FT1 Only
-          </span>
+          <>
+            <span className="t0-stamp-crimson px-2 py-0.5 text-xs">
+              Missable · Ch. 7 FT1 Only
+            </span>
+            <RecoveryBadge status="next-playthrough" compact />
+          </>
         )}
       </div>
 
@@ -196,7 +200,10 @@ export const TaskDossierBody = memo(function TaskDossierBody({ task }: { task: T
         </span>
         <span className="t0-badge-muted px-2 py-0.5">0h Clock Cost</span>
         {task.missableWarning && (
-          <span className="t0-stamp-crimson px-2 py-0.5 text-xs">Missable</span>
+          <>
+            <span className="t0-stamp-crimson px-2 py-0.5 text-xs">Missable</span>
+            <RecoveryBadge status="next-playthrough" compact />
+          </>
         )}
       </div>
 

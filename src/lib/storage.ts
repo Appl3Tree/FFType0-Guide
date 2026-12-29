@@ -88,6 +88,7 @@ const VALID_PLATFORMS: Record<GuidePlatform, true> = {
   steam: true,
 };
 
+
 const VALID_WATCHPOINT_SET: Record<string, true> = Object.create(null);
 for (const watchpointId of VALID_WATCHPOINT_IDS) {
   VALID_WATCHPOINT_SET[watchpointId] = true;
@@ -145,6 +146,7 @@ export function isValidPlatform(value: unknown): value is GuidePlatform {
     Object.prototype.hasOwnProperty.call(VALID_PLATFORMS, value)
   );
 }
+
 
 export function isValidWatchpointId(value: unknown): value is ValidWatchpointId {
   return (

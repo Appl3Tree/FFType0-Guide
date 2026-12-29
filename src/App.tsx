@@ -20,9 +20,10 @@ import {
   X,
 } from 'lucide-react';
 import { CHAPTER_META } from './data/chapterMeta';
-import { getProgressSummary } from './data/progressIds';
+import { getPlaystyleSummary, getProgressSummary } from './data/progressIds';
 import { useGuideProgress } from './hooks/useGuideProgress';
 import { Type0EmblemMark } from './components/ui/GameEmblem';
+import { PlaystyleSelector } from './components/ui/PlaystyleSelector';
 import {
   AgitoMedalIcon,
   AkademeiaClockIcon,
@@ -218,11 +219,13 @@ function getSyncPillLabel(status: string, signedIn: boolean): string {
 export function App() {
   const {
     state,
+    playstyle,
     user,
     syncStatus,
     conflict,
     setSpoilerSafe,
     setTheme,
+    setPlaystyle,
     setActiveChapter,
     signOut,
   } = useGuideProgress();
@@ -243,6 +246,11 @@ export function App() {
   const summary = useMemo(
     () => getProgressSummary(state.checked, state.preferences.platform),
     [state.checked, state.preferences.platform],
+  );
+
+  const playstyleSummary = useMemo(
+    () => getPlaystyleSummary(state.checked, playstyle, state.preferences.platform),
+    [state.checked, playstyle, state.preferences.platform],
   );
 
   const effectiveOverlay: OverlayKind | 'conflict' = conflict ? 'conflict' : activeOverlay;
@@ -505,38 +513,42 @@ export function App() {
           </button>
         </div>
 
-        {/* Dual-Track Segmented Sortie Progress Telemetry */}
-        <div className="space-y-2 border-b border-dashed border-[var(--border-dashed)] px-4 py-3">
-          <div className="flex items-center justify-between text-[11px]">
-            <span className="font-mono font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-              Platform 100%
-            </span>
-            <span className="font-mono font-bold tabular-nums text-[var(--accent-brass-strong)]">
-              {summary.achievementsDone}/{summary.achievementsTotal} ({summary.platformPercent}%)
-            </span>
+        {/* Active Playstyle Switcher + Segmented Sortie Telemetry */}
+        <div className="space-y-2.5 border-b border-dashed border-[var(--border-dashed)] px-3.5 py-3">
+          <PlaystyleSelector value={playstyle} onChange={setPlaystyle} compact />
+
+          <div className="space-y-1.5 pt-0.5">
+            <div className="flex items-center justify-between text-[11px]">
+              <span className="font-mono font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                {playstyleSummary.shortLabel}
+              </span>
+              <span className="font-mono font-bold tabular-nums text-[var(--accent-crimson-strong)]">
+                {playstyleSummary.percent}% ({playstyleSummary.done}/{playstyleSummary.total})
+              </span>
+            </div>
+            <TacticalSortieMeter
+              value={playstyleSummary.percent}
+              max={100}
+              tone="crimson"
+              segments={16}
+              ariaLabel={`${playstyleSummary.label} progress: ${playstyleSummary.percent}%`}
+            />
+            <div className="flex items-center justify-between pt-0.5 text-[11px]">
+              <span className="font-mono font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                Platform 100%
+              </span>
+              <span className="font-mono font-bold tabular-nums text-[var(--accent-brass-strong)]">
+                {summary.achievementsDone}/{summary.achievementsTotal} ({summary.platformPercent}%)
+              </span>
+            </div>
+            <TacticalSortieMeter
+              value={summary.platformPercent}
+              max={100}
+              tone="brass"
+              segments={16}
+              ariaLabel={`Platform achievement progress: ${summary.platformPercent}%`}
+            />
           </div>
-          <TacticalSortieMeter
-            value={summary.platformPercent}
-            max={100}
-            tone="brass"
-            segments={16}
-            ariaLabel={`Platform achievement progress: ${summary.platformPercent}%`}
-          />
-          <div className="flex items-center justify-between pt-0.5 text-[11px]">
-            <span className="font-mono font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-              True 100% Perfect
-            </span>
-            <span className="font-mono font-bold tabular-nums text-[var(--accent-crimson-strong)]">
-              {summary.overallPercent}% ({summary.overallDone}/{summary.overallTotal})
-            </span>
-          </div>
-          <TacticalSortieMeter
-            value={summary.overallPercent}
-            max={100}
-            tone="crimson"
-            segments={16}
-            ariaLabel={`True 100% Perfect Game progress: ${summary.overallPercent}%`}
-          />
         </div>
 
         {/* Primary Dossier Navigation — Slanted Crimson-Wipe Orience Command Strips */}
@@ -786,7 +798,7 @@ export function App() {
                 </button>
               </div>
               <span className="font-mono text-[11px] font-bold tabular-nums text-[var(--text-secondary)]">
-                {summary.crystalsDone}/43 · {summary.overallPercent}%
+                {playstyleSummary.shortLabel} · {playstyleSummary.percent}%
               </span>
             </div>
           </div>
@@ -877,7 +889,7 @@ export function App() {
                 aria-hidden="true"
               />
               <span>
-                {summary.overallDone}/{summary.overallTotal} TRUE 100% ({summary.overallPercent}%)
+                {playstyleSummary.done}/{playstyleSummary.total} {playstyleSummary.shortLabel.toUpperCase()} ({playstyleSummary.percent}%)
               </span>
             </p>
           </div>
@@ -931,6 +943,8 @@ export function App() {
             </div>
 
             <div className="flex-1 space-y-5 overflow-y-auto p-4">
+              <PlaystyleSelector value={playstyle} onChange={setPlaystyle} compact />
+
               <nav aria-label="Primary dossier sections" className="space-y-1.5">
                 {NAV_SECTIONS.map((sec) => {
                   const Icon = sec.icon;

@@ -116,7 +116,7 @@ function isCollectiblesTab(value: string): value is CollectiblesTab {
 }
 
 export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidolonsViewProps) {
-  const { state, isChecked, toggleChecked } = useGuideProgress();
+  const { state, playstyle, setPlaystyle, isChecked, toggleChecked } = useGuideProgress();
   const spoilerSafe = state.preferences.spoilerSafe;
 
   const [activeTab, setActiveTab] = useState<CollectiblesTab>('crystals');
@@ -244,12 +244,19 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
       setCrystalHideCollected(false);
     } else if (rawAnchor.startsWith('eid-')) {
       targetTab = 'eidolons';
+      const targetEid = EIDOLONS.find((e) => e.id === rawAnchor);
+      if (playstyle !== '100%' && targetEid?.requiresNgPlus) {
+        setPlaystyle('100%');
+      }
       setEidolonClass('all');
       setEidolonNgOnly(false);
       setEidolonQuery('');
       setEidolonHideForged(false);
     } else if (rawAnchor.startsWith('end-') || rawAnchor === 'tower-of-agito') {
       targetTab = 'endgame';
+      if (playstyle !== '100%' && rawAnchor !== 'end-01' && rawAnchor !== 'end-06') {
+        setPlaystyle('100%');
+      }
       setEndgameHideCompleted(false);
     } else if (
       rawAnchor === 'chocobo-breeding' ||
@@ -263,7 +270,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
     return scheduleAnchorFocus(rawAnchor, onConsumeNav, {
       fallbackId: `collectibles-tab-${targetTab}`,
     });
-  }, [pendingNav, onConsumeNav]);
+  }, [pendingNav, onConsumeNav, playstyle, setPlaystyle]);
 
   // Filtered lists (gated on activeTab)
   const visibleCrystals: readonly { item: LcieCrystalEntry; realTitle: string }[] = useMemo(() => {
@@ -288,6 +295,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
     const tokens = foldedQuery ? foldedQuery.split(/\s+/) : [];
     return foldedEidolons
       .filter(({ item, foldedHaystack }) => {
+        if (playstyle !== '100%' && item.requiresNgPlus) return false;
         if (eidolonClass !== 'all' && item.eidolonClass !== eidolonClass) return false;
         if (eidolonNgOnly && !item.requiresNgPlus) return false;
         if (eidolonHideForged && state.checked[item.id]) return false;
@@ -299,6 +307,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
       .map((entry) => entry.item);
   }, [
     activeTab,
+    playstyle,
     foldedEidolons,
     eidolonClass,
     eidolonNgOnly,
@@ -309,10 +318,14 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
 
   const visibleEndgame: readonly EndgameMilestoneEntry[] = useMemo(() => {
     if (activeTab !== 'endgame') return EMPTY_VISIBLE_ENDGAME;
+    const modeScoped =
+      playstyle === '100%'
+        ? ENDGAME_MILESTONES
+        : ENDGAME_MILESTONES.filter((m) => m.id === 'end-01' || m.id === 'end-06');
     return endgameHideCompleted
-      ? ENDGAME_MILESTONES.filter((m) => !state.checked[m.id])
-      : ENDGAME_MILESTONES;
-  }, [activeTab, endgameHideCompleted, state.checked]);
+      ? modeScoped.filter((m) => !state.checked[m.id])
+      : modeScoped;
+  }, [activeTab, playstyle, endgameHideCompleted, state.checked]);
 
   const sectionDone = summary.crystalsDone + summary.eidolonsDone + summary.endgameDone;
   const sectionTotal = summary.crystalsTotal + summary.eidolonsTotal + summary.endgameTotal;
@@ -328,6 +341,21 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
         >
           <OrienceCogWatermark className="h-36 w-36" />
         </div>
+        {playstyle !== '100%' && (
+          <div className="t0-callout-brass relative z-10 flex flex-wrap items-center justify-between gap-2 p-2.5 text-xs">
+            <p className="text-[var(--text-primary)]">
+              <strong>{playstyle === 'story' ? 'Story / Casual' : 'Platinum'} Mode</strong> hides
+              NG+-only Eidolons &amp; postgame milestones (keeping Setzer &amp; Chocobos visible).
+            </p>
+            <button
+              type="button"
+              onClick={() => setPlaystyle('100%')}
+              className="t0-btn-ghost t0-touch px-3 py-1 text-xs font-bold"
+            >
+              Show All (True 100%)
+            </button>
+          </div>
+        )}
         <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crystal-strong)]">
