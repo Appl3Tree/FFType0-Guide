@@ -32,24 +32,24 @@ export const BestiaryDossierBody = memo(function BestiaryDossierBody({
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
         {entry.rubicusNumber !== undefined ? (
-          <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono font-bold">
+          <span className="t0-badge-crimson px-2 py-0.5 font-bold">
             Rubicus #{String(entry.rubicusNumber).padStart(2, '0')}
           </span>
         ) : (
-          <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 font-bold">
+          <span className="t0-badge-steel px-2 py-0.5 font-bold">
             Lookup Only · Personae
           </span>
         )}
-        <span className="t0-badge-muted rounded-[2px] px-2 py-0.5 font-medium">
+        <span className="t0-badge-muted px-2 py-0.5 font-medium">
           {entry.category}
         </span>
         {entry.isBoss && (
-          <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-bold">
-            Boss / Priority Target
+          <span className="t0-stamp-brass px-2 py-0.5 text-xs">
+            Priority Target
           </span>
         )}
         {entry.baseHp && (
-          <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 font-mono font-semibold">
+          <span className="t0-badge-steel px-2 py-0.5 font-semibold">
             Base HP: {entry.baseHp}
           </span>
         )}
@@ -118,22 +118,22 @@ export const TrialDossierBody = memo(function TrialDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono font-bold">
+        <span className="t0-badge-crimson px-2 py-0.5 font-bold">
           Trial #{String(trial.number).padStart(2, '0')} · Ch. {trial.chapter}
         </span>
-        <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-mono font-semibold">
+        <span className="t0-badge-brass px-2 py-0.5 font-semibold">
           Lv. {trial.level} · 12h · Max {trial.maxParty}
         </span>
         <span
-          className={`rounded-[2px] px-2 py-0.5 font-bold ${
+          className={`px-2 py-0.5 font-bold ${
             trial.combatType === 'RTS' ? 't0-badge-steel' : 't0-badge-muted'
           }`}
         >
           {trial.combatType === 'RTS' ? 'RTS Sortie' : 'Combat'}
         </span>
         {trial.ft1Only && (
-          <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-bold">
-            Ch. 7 FT1 Only
+          <span className="t0-stamp-crimson px-2 py-0.5 text-xs">
+            Missable · Ch. 7 FT1 Only
           </span>
         )}
       </div>
@@ -156,17 +156,22 @@ export const TrialDossierBody = memo(function TrialDossierBody({
         </div>
         <div>
           <dt className="font-semibold text-[var(--text-primary)]">Agito / Finis Rewards</dt>
-          <dd>
-            <span className="font-semibold text-[var(--text-primary)]">Agito:</span>{' '}
-            <SpoilerText text={trial.agitoReward} /> ·{' '}
-            <span className="font-semibold text-[var(--text-primary)]">Finis:</span>{' '}
-            <SpoilerText text={trial.finisReward} />
+          <dd className="space-x-1">
+            <span className="font-semibold text-[var(--text-primary)]">Agito:</span>
+            <span>
+              <SpoilerText text={trial.agitoReward} />
+            </span>
+            <span>·</span>
+            <span className="t0-stamp-crimson px-1.5 py-0.5 text-[11px]">Finis</span>
+            <span>
+              <SpoilerText text={trial.finisReward} />
+            </span>
           </dd>
         </div>
       </dl>
 
       {trial.notes && (
-        <p className="border-t border-[var(--border-subtle)] pt-1.5 leading-relaxed">
+        <p className="border-t border-dashed border-[var(--border-dashed)] pt-1.5 leading-relaxed">
           <SpoilerText text={trial.notes} />
         </p>
       )}
@@ -178,13 +183,16 @@ export const TaskDossierBody = memo(function TaskDossierBody({ task }: { task: T
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-mono font-bold">
+        <span className="t0-badge-brass px-2 py-0.5 font-bold">
           Task #{String(task.number).padStart(2, '0')} · {task.breakLabel}
         </span>
-        <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 font-semibold">
+        <span className="t0-badge-steel px-2 py-0.5 font-semibold">
           {task.category} · {task.location}
         </span>
-        <span className="t0-badge-muted rounded-[2px] px-2 py-0.5 font-mono">0h Clock Cost</span>
+        <span className="t0-badge-muted px-2 py-0.5">0h Clock Cost</span>
+        {task.missableWarning && (
+          <span className="t0-stamp-crimson px-2 py-0.5 text-xs">Missable</span>
+        )}
       </div>
 
       <dl className="grid gap-1.5 sm:grid-cols-2">
@@ -221,7 +229,7 @@ export const TaskDossierBody = memo(function TaskDossierBody({ task }: { task: T
       )}
 
       {task.notes && (
-        <p className="border-t border-[var(--border-subtle)] pt-1.5 leading-relaxed">
+        <p className="border-t border-dashed border-[var(--border-dashed)] pt-1.5 leading-relaxed">
           <SpoilerText text={task.notes} />
         </p>
       )}
@@ -237,16 +245,16 @@ export const CrystalDossierBody = memo(function CrystalDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-mono font-bold">
+        <span className="t0-badge-crystal px-2 py-0.5 font-bold">
           Crystal #{String(crystal.number).padStart(2, '0')} / 43
         </span>
-        <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 font-semibold">
+        <span className="t0-badge-steel px-2 py-0.5 font-semibold">
           {crystal.area}
         </span>
-        <span className="t0-badge-muted rounded-[2px] px-2 py-0.5">{crystal.chapterGate}</span>
+        <span className="t0-badge-muted px-2 py-0.5">{crystal.chapterGate}</span>
         {crystal.requiresSetzer && (
-          <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-bold">
-            Airship Setzer Required
+          <span className="t0-stamp-brass px-2 py-0.5 text-xs">
+            Airship Setzer
           </span>
         )}
       </div>
@@ -274,15 +282,23 @@ export const EidolonDossierBody = memo(function EidolonDossierBody({
   return (
     <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-bold">
+        <span className="t0-badge-crimson px-2 py-0.5 font-bold">
           {eidolon.eidolonClass} Class
         </span>
-        <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-mono font-semibold">
+        <span
+          className={`px-2 py-0.5 ${
+            eidolon.difficulty === 'Agito'
+              ? 't0-stamp-crimson text-xs'
+              : eidolon.difficulty === 'SO'
+                ? 't0-stamp-brass text-xs'
+                : 't0-badge-brass font-semibold'
+          }`}
+        >
           {eidolon.difficulty}
         </span>
         {eidolon.requiresNgPlus && (
-          <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 font-bold">
-            NG+ / Code Crimson
+          <span className="t0-stamp-steel px-2 py-0.5 text-xs">
+            NG+ Codex
           </span>
         )}
       </div>
@@ -310,13 +326,13 @@ export const EndgameDossierBody = memo(function EndgameDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-bold">
+        <span className="t0-stamp-brass px-2 py-0.5 text-xs">
           {milestone.category}
         </span>
-        <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 font-mono">
+        <span className="t0-badge-steel px-2 py-0.5">
           {milestone.unlockWindow}
         </span>
-        <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-semibold">
+        <span className="t0-badge-crystal px-2 py-0.5 font-semibold">
           <SpoilerText text={milestone.reward} />
         </span>
       </div>
@@ -342,21 +358,26 @@ export const AchievementDossierBody = memo(function AchievementDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-mono font-bold">
+        <span className="t0-badge-brass px-2 py-0.5 font-bold">
           #{String(ach.number).padStart(2, '0')} · {ach.psGrade}
         </span>
         {ach.xboxGamerscore > 0 && (
-          <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-mono font-bold">
+          <span className="t0-badge-crystal px-2 py-0.5 font-bold">
             {ach.xboxGamerscore}G
           </span>
         )}
         <span
-          className={`rounded-[2px] px-2 py-0.5 font-bold ${
-            ach.tag === 'Ch. 7 Cutoff' ? 't0-badge-crimson' : 't0-badge-muted'
+          className={`px-2 py-0.5 ${
+            ach.tag === 'Ch. 7 Cutoff'
+              ? 't0-stamp-crimson text-xs'
+              : 't0-badge-muted font-bold'
           }`}
         >
-          {ach.tag}
+          {ach.tag === 'Ch. 7 Cutoff' ? 'Missable · Ch. 7 Cutoff' : ach.tag}
         </span>
+        {ach.name === 'Perfect Marks' && (
+          <span className="t0-stamp-brass px-2 py-0.5 text-xs">S-Rank</span>
+        )}
       </div>
       <p className="font-medium text-[var(--text-primary)]">
         <Award

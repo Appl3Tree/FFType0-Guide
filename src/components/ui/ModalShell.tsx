@@ -181,11 +181,11 @@ export function ModalShell({
         tabIndex={-1}
         className={`t0-dossier t0-brass-rule relative flex max-h-[90vh] w-full ${maxWidthClass} flex-col overflow-hidden shadow-2xl focus:outline-none`}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3.5 sm:px-5">
+        <div className="flex items-start justify-between gap-3 border-b border-dashed border-[var(--border-dashed)] bg-[var(--bg-elevated)] px-4 py-3.5 sm:px-5">
           <div className="min-w-0 flex-1">
             <h2
               id={titleId}
-              className="font-codex text-lg font-bold tracking-wide text-[var(--text-primary)]"
+              className="font-codex text-xl font-bold text-[var(--text-primary)]"
             >
               {title}
             </h2>

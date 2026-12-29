@@ -20,9 +20,11 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText } from '../../lib/spoiler';
 import type { ActiveView, GuidePlatform } from '../../types/guide';
 import { MultiPlaythroughBranchSvg } from '../svg/MultiPlaythroughBranchSvg';
+import { VermilionCrestSvg } from '../svg/VermilionCrestSvg';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
+import { TacticalSortieMeter, type SortieMeterTone } from '../ui/TacticalSortieMeter';
 
 interface CommandHubViewProps {
   onNavigateView: (view: ActiveView, chapter?: number, anchorId?: string) => void;
@@ -41,7 +43,7 @@ interface LedgerRow {
   done: number;
   total: number;
   trackLabel: string;
-  progressTone: 't0-progress-crimson' | 't0-progress-brass' | 't0-progress-crystal';
+  progressTone: SortieMeterTone;
   targetView: ActiveView;
   targetChapter?: number;
   targetAnchorId?: string;
@@ -132,7 +134,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         done: summary.stepsDone,
         total: summary.stepsTotal,
         trackLabel: 'True 100%',
-        progressTone: 't0-progress-crimson',
+        progressTone: 'crimson',
         targetView: 'walkthrough',
         targetChapter: activeChapter,
       },
@@ -143,7 +145,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         done: summary.trialsDone,
         total: summary.trialsTotal,
         trackLabel: 'True 100%',
-        progressTone: 't0-progress-crimson',
+        progressTone: 'crimson',
         targetView: 'freetime',
         targetAnchorId: 'freetime-tab-trials',
       },
@@ -154,7 +156,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         done: summary.tasksDone,
         total: summary.tasksTotal,
         trackLabel: 'True 100%',
-        progressTone: 't0-progress-brass',
+        progressTone: 'brass',
         targetView: 'freetime',
         targetAnchorId: 'freetime-tab-tasks',
       },
@@ -164,8 +166,8 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         sublabel: `Playthrough 1: ${summary.lecturesPt1Done}/30 · New Game+: ${summary.lecturesNgDone}/30`,
         done: totalLecturesDone,
         total: summary.lecturesTotal,
-        trackLabel: 'True 100%',
-        progressTone: 't0-progress-brass',
+        trackLabel: 'NG+ Codex',
+        progressTone: 'brass',
         targetView: 'freetime',
         targetAnchorId: 'freetime-tab-lectures',
       },
@@ -176,7 +178,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         done: summary.recruitsDone,
         total: summary.recruitsTotal,
         trackLabel: 'True 100%',
-        progressTone: 't0-progress-crystal',
+        progressTone: 'crystal',
         targetView: 'freetime',
         targetAnchorId: 'freetime-tab-lectures',
       },
@@ -186,8 +188,8 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         sublabel: 'Four HD Playthrough 1 permanent missable Rubicus farewell scenes',
         done: summary.ch8ScenesDone,
         total: summary.ch8ScenesTotal,
-        trackLabel: 'Critical Missable',
-        progressTone: 't0-progress-crimson',
+        trackLabel: 'Missable',
+        progressTone: 'crimson',
         targetView: 'freetime',
         targetAnchorId: 'freetime-tab-lectures',
       },
@@ -198,7 +200,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         done: summary.crystalsDone,
         total: summary.crystalsTotal,
         trackLabel: 'True 100%',
-        progressTone: 't0-progress-crystal',
+        progressTone: 'crystal',
         targetView: 'collectibles',
         targetAnchorId: 'collectibles-tab-crystals',
       },
@@ -208,8 +210,8 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         sublabel: '22 permanently unlockable covenants across 6 classes',
         done: summary.eidolonsDone,
         total: summary.eidolonsTotal,
-        trackLabel: 'True 100%',
-        progressTone: 't0-progress-crimson',
+        trackLabel: 'NG+ Codex',
+        progressTone: 'crimson',
         targetView: 'collectibles',
         targetAnchorId: 'collectibles-tab-eidolons',
       },
@@ -219,8 +221,8 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         sublabel: '14 Playthrough 3 solo duel ultimate weapons (1 per Class Zero cadet)',
         done: summary.ultWeaponsDone,
         total: summary.ultWeaponsTotal,
-        trackLabel: 'PT3 Endgame',
-        progressTone: 't0-progress-brass',
+        trackLabel: 'NG+ Codex',
+        progressTone: 'brass',
         targetView: 'arsenal',
         targetAnchorId: 'arsenal-tab-cadets',
       },
@@ -230,8 +232,8 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         sublabel: 'Airship Setzer, Tower of Agito, secret superboss, Kazusa, Emina, Chocobos & SPP',
         done: summary.endgameDone,
         total: summary.endgameTotal,
-        trackLabel: 'True 100%',
-        progressTone: 't0-progress-brass',
+        trackLabel: 'Finis',
+        progressTone: 'brass',
         targetView: 'collectibles',
         targetAnchorId: 'collectibles-tab-endgame',
       },
@@ -242,7 +244,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         done: summary.bestiaryDone,
         total: summary.bestiaryTotal,
         trackLabel: 'True 100%',
-        progressTone: 't0-progress-crystal',
+        progressTone: 'crystal',
         targetView: 'bestiary',
       },
       {
@@ -252,7 +254,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         done: summary.achievementsDone,
         total: summary.achievementsTotal,
         trackLabel: 'Platform 100%',
-        progressTone: 't0-progress-brass',
+        progressTone: 'brass',
         targetView: 'trophies',
       },
     ];
@@ -262,29 +264,37 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
     <div className="space-y-6">
       {/* Hero Command Header */}
       <section className="t0-dossier t0-brass-rule p-4 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
-          <div className="min-w-0 space-y-1">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
-              Dominion of Rubrum · Vermilion Peristylium
-            </p>
-            <h1 className="font-codex text-2xl font-bold tracking-wide text-[var(--text-primary)] sm:text-3xl">
-              Class Zero Command Hub
-            </h1>
-            <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
-              Track your single-run Platform 100% trophy sweep alongside a full three-playthrough
-              True 100% Perfect campaign — including Chapter 7 cutoffs, Chapter 8 Playthrough 1
-              farewell scenes, New Game+ Code Crimson sorties, and Playthrough 3 True Gilgamesh.
-            </p>
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-dashed border-[var(--border-dashed)] pb-4">
+          <div className="flex min-w-0 items-start gap-3.5">
+            <VermilionCrestSvg size={48} className="mt-0.5 hidden shrink-0 sm:block" />
+            <div className="min-w-0 space-y-1">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
+                AKADEMEIA CENTRAL COMMAND // VERMILION PERISTYLIUM
+              </p>
+              <h1 className="font-codex text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl">
+                Class Zero Command Hub
+              </h1>
+              <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
+                Track your single-run Platform 100% trophy sweep alongside a full three-playthrough
+                True 100% Perfect campaign — including Chapter 7 cutoffs, Chapter 8 Playthrough 1
+                farewell scenes, New Game+ Code Crimson sorties, and Playthrough 3 True Gilgamesh.
+              </p>
+            </div>
           </div>
-          <span className="t0-badge-brass rounded-[2px] px-2.5 py-1 font-mono text-xs font-bold">
-            {platformInfo.badge}
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="t0-stamp-crimson px-2.5 py-1 text-xs">
+              CLASSIFIED // RUBRUM EYES ONLY
+            </span>
+            <span className="t0-stamp-brass px-2.5 py-1 text-xs">
+              {platformInfo.badge}
+            </span>
+          </div>
         </div>
 
         {/* Dual-Track Summary Cards */}
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {/* Card 1: Platform 100% */}
-          <div className="t0-inset flex flex-col justify-between gap-3 border-l-[3px] border-l-[var(--accent-brass)] p-4">
+          <div className="t0-inset flex flex-col justify-between gap-3 border-l-[4px] border-l-[var(--accent-brass)] p-4">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-2">
@@ -292,7 +302,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                     className="h-4 w-4 shrink-0 text-[var(--accent-brass-strong)]"
                     aria-hidden="true"
                   />
-                  <h2 className="font-codex text-base font-bold text-[var(--text-primary)]">
+                  <h2 className="font-codex text-lg font-bold text-[var(--text-primary)]">
                     Platform 100%
                   </h2>
                 </div>
@@ -310,15 +320,17 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                 </p>
               )}
 
-              <progress
+              <TacticalSortieMeter
                 value={summary.achievementsDone}
                 max={summary.achievementsTotal}
-                aria-label={`Platform 100% progress: ${summary.achievementsDone} of ${summary.achievementsTotal} core objectives`}
-                className="t0-progress t0-progress-brass block h-2 w-full"
+                tone="brass"
+                size="md"
+                segments={20}
+                ariaLabel={`Platform 100% progress: ${summary.achievementsDone} of ${summary.achievementsTotal} core objectives`}
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[var(--border-dashed)] pt-3">
               <div className="inline-flex items-center gap-1.5 text-xs">
                 <ShieldAlert
                   className="h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
@@ -326,10 +338,10 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                 />
                 <span className="font-semibold text-[var(--text-primary)]">Ch. 7 Cutoff:</span>
                 <span
-                  className={`rounded-[2px] px-2 py-0.5 font-mono font-bold tabular-nums ${
+                  className={`px-2 py-0.5 text-xs tabular-nums ${
                     summary.ch7CutoffAchDone >= summary.ch7CutoffAchTotal
-                      ? 't0-badge-crystal'
-                      : 't0-badge-crimson'
+                      ? 't0-stamp-crystal'
+                      : 't0-stamp-crimson'
                   }`}
                 >
                   {summary.ch7CutoffAchDone}/{summary.ch7CutoffAchTotal}
@@ -347,7 +359,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
           </div>
 
           {/* Card 2: True 100% Perfect */}
-          <div className="t0-inset flex flex-col justify-between gap-3 border-l-[3px] border-l-[var(--accent-crimson)] p-4">
+          <div className="t0-inset flex flex-col justify-between gap-3 border-l-[4px] border-l-[var(--vermilion)] p-4">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-2">
@@ -355,7 +367,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                     className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
                     aria-hidden="true"
                   />
-                  <h2 className="font-codex text-base font-bold text-[var(--text-primary)]">
+                  <h2 className="font-codex text-lg font-bold text-[var(--text-primary)]">
                     True 100% Perfect
                   </h2>
                 </div>
@@ -369,25 +381,27 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                 Ultimate Weapon, Endgame milestone, Rubicus entry &amp; Trophy.
               </p>
 
-              <progress
+              <TacticalSortieMeter
                 value={summary.overallDone}
                 max={summary.overallTotal}
-                aria-label={`True 100% Perfect progress: ${summary.overallDone} of ${summary.overallTotal} objectives`}
-                className="t0-progress t0-progress-crimson block h-2 w-full"
+                tone="crimson"
+                size="md"
+                segments={20}
+                ariaLabel={`True 100% Perfect progress: ${summary.overallDone} of ${summary.overallTotal} objectives`}
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px]">
-              <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-semibold tabular-nums">
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-dashed border-[var(--border-dashed)] pt-3 font-mono text-[11px]">
+              <span className="t0-badge-crystal px-2 py-0.5 font-semibold tabular-nums">
                 Crystals {summary.crystalsDone}/{summary.crystalsTotal}
               </span>
-              <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-semibold tabular-nums">
+              <span className="t0-badge-crimson px-2 py-0.5 font-semibold tabular-nums">
                 Eidolons {summary.eidolonsDone}/{summary.eidolonsTotal}
               </span>
-              <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 font-semibold tabular-nums">
+              <span className="t0-badge-steel px-2 py-0.5 font-semibold tabular-nums">
                 Rubicus {summary.bestiaryDone}/{summary.bestiaryTotal}
               </span>
-              <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-semibold tabular-nums">
+              <span className="t0-badge-brass px-2 py-0.5 font-semibold tabular-nums">
                 Ultimates {summary.ultWeaponsDone}/{summary.ultWeaponsTotal}
               </span>
             </div>
@@ -398,12 +412,12 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
       {/* Quick Resume Bookmark Banner */}
       <section
         aria-label="Quick resume route bookmark"
-        className="t0-dossier flex flex-col justify-between gap-3 border-l-[3px] border-l-[var(--accent-crimson)] p-4 sm:flex-row sm:items-center"
+        className="t0-dossier flex flex-col justify-between gap-3 border-l-[4px] border-l-[var(--vermilion)] p-4 sm:flex-row sm:items-center"
       >
         <div className="flex min-w-0 items-start gap-3">
           <span
             aria-hidden="true"
-            className="t0-badge-crimson mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px]"
+            className="t0-badge-crimson mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center"
           >
             <Bookmark className="h-4 w-4" />
           </span>
@@ -478,12 +492,12 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
 
       {/* 8 Critical Cutoffs & Watchpoints */}
       <section className="t0-dossier p-4 sm:p-5">
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-dashed border-[var(--border-dashed)] pb-3.5">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
               Missable Prevention Protocol
             </p>
-            <h2 className="mt-0.5 font-codex text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+            <h2 className="mt-0.5 font-codex text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
               8 Critical Cutoffs &amp; Watchpoints
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
@@ -495,11 +509,13 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
             <span className="font-mono text-xs font-bold tabular-nums text-[var(--text-secondary)]">
               {reviewedCount}/{CRITICAL_WATCHPOINTS.length} Reviewed
             </span>
-            <progress
+            <TacticalSortieMeter
               value={reviewedCount}
               max={CRITICAL_WATCHPOINTS.length}
-              aria-label={`Critical watchpoints reviewed: ${reviewedCount} of ${CRITICAL_WATCHPOINTS.length}`}
-              className="t0-progress t0-progress-crimson block h-1.5 w-36"
+              tone="crimson"
+              segments={8}
+              className="w-36"
+              ariaLabel={`Critical watchpoints reviewed: ${reviewedCount} of ${CRITICAL_WATCHPOINTS.length}`}
             />
           </div>
         </div>
@@ -513,9 +529,9 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
             return (
               <article
                 key={wp.id}
-                className={`rounded-[2px] border p-3.5 transition-colors ${
+                className={`border p-3.5 transition-colors ${
                   reviewed
-                    ? 'border-[var(--border-subtle)] border-l-[3px] border-l-[var(--accent-crystal)] bg-[var(--bg-inset)]'
+                    ? 'border-[var(--border-subtle)] border-l-[4px] border-l-[var(--accent-crystal)] bg-[var(--bg-inset)]'
                     : isCritical
                       ? 't0-callout-crimson'
                       : 't0-callout-brass'
@@ -532,18 +548,18 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
-                          className={`inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold uppercase ${
-                            isCritical ? 't0-badge-crimson' : 't0-badge-brass'
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs ${
+                            isCritical ? 't0-stamp-crimson' : 't0-stamp-brass'
                           }`}
                         >
                           <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                          <span>{isCritical ? 'Critical Cutoff' : 'Watchpoint'}</span>
+                          <span>{isCritical ? 'Missable · Critical Cutoff' : 'Watchpoint'}</span>
                         </span>
-                        <span className="t0-badge-muted rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                        <span className="t0-badge-muted px-2 py-0.5 text-[11px] font-bold">
                           Ch. {wp.chapter}
                         </span>
                         {reviewed && (
-                          <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                          <span className="t0-stamp-crystal px-2 py-0.5 text-xs">
                             Reviewed
                           </span>
                         )}
@@ -562,7 +578,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                       </button>
                     </div>
 
-                    <h3 className="font-codex text-sm font-bold text-[var(--text-primary)] sm:text-base">
+                    <h3 className="font-codex text-base font-bold text-[var(--text-primary)] sm:text-lg">
                       <SpoilerText text={wp.title} />
                     </h3>
 
@@ -574,7 +590,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                       <SpoilerText text={wp.summary} />
                     </p>
 
-                    <p className="border-t border-[var(--border-subtle)] pt-2 text-xs leading-relaxed text-[var(--text-primary)]">
+                    <p className="border-t border-dashed border-[var(--border-dashed)] pt-2 text-xs leading-relaxed text-[var(--text-primary)]">
                       <span className="font-bold text-[var(--accent-brass-strong)]">
                         Action Plan:{' '}
                       </span>
@@ -590,12 +606,12 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
 
       {/* Complete Dual-Track Completion Ledger (12 Clickable Rows) */}
       <section className="t0-dossier p-4 sm:p-5">
-        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-subtle)] pb-3.5">
+        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-dashed border-[var(--border-dashed)] pb-3.5">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
               Dual-Track Audit
             </p>
-            <h2 className="mt-0.5 font-codex text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+            <h2 className="mt-0.5 font-codex text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
               Complete Dual-Track Completion Ledger
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
@@ -622,26 +638,28 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                 onClick={() =>
                   onNavigateView(row.targetView, row.targetChapter, row.targetAnchorId)
                 }
-                className="t0-inset t0-touch group flex w-full flex-col justify-between gap-2 p-3 text-left transition-colors hover:border-[var(--accent-crimson)]"
+                className="t0-inset t0-touch group flex w-full flex-col justify-between gap-2 p-3 text-left transition-colors hover:border-[var(--vermilion)]"
               >
                 <div className="flex w-full items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-crimson-strong)]">
+                      <span className="font-codex text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-crimson-strong)]">
                         {row.label}
                       </span>
                       <span
-                        className={`rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                        className={`px-1.5 py-0.5 text-[11px] ${
                           isComplete
-                            ? 't0-badge-crystal'
-                            : row.trackLabel === 'Critical Missable'
-                              ? 't0-badge-crimson'
-                              : row.trackLabel === 'Platform 100%'
-                                ? 't0-badge-brass'
-                                : 't0-badge-muted'
+                            ? 't0-stamp-crystal'
+                            : row.trackLabel === 'Missable'
+                              ? 't0-stamp-crimson'
+                              : row.trackLabel === 'NG+ Codex'
+                                ? 't0-stamp-steel'
+                                : row.trackLabel === 'Finis' || row.trackLabel === 'Platform 100%'
+                                  ? 't0-stamp-brass'
+                                  : 't0-badge-muted text-[10px]'
                         }`}
                       >
-                        {isComplete ? 'Complete' : row.trackLabel}
+                        {isComplete ? 'Cleared' : row.trackLabel}
                       </span>
                     </div>
                     <p className="mt-0.5 text-xs text-[var(--text-muted)]">{row.sublabel}</p>
@@ -661,11 +679,12 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                   </div>
                 </div>
 
-                <progress
+                <TacticalSortieMeter
                   value={row.done}
                   max={row.total}
-                  aria-hidden="true"
-                  className={`t0-progress ${isComplete ? 't0-progress-crystal' : row.progressTone} block h-1.5 w-full`}
+                  tone={isComplete ? 'crystal' : row.progressTone}
+                  segments={16}
+                  ariaHidden
                 />
               </button>
             );
@@ -675,12 +694,12 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
 
       {/* 8-Chapter Campaign Briefing Grid */}
       <section className="t0-dossier p-4 sm:p-5">
-        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-subtle)] pb-3.5">
+        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-dashed border-[var(--border-dashed)] pb-3.5">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
               Orience Operations Dossier
             </p>
-            <h2 className="mt-0.5 font-codex text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+            <h2 className="mt-0.5 font-codex text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
               8-Chapter Campaign Briefing Grid
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
@@ -702,20 +721,20 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                 key={ch.chapter}
                 type="button"
                 onClick={() => onNavigateView('walkthrough', ch.chapter)}
-                className={`t0-touch group flex h-full flex-col justify-between gap-3 rounded-[2px] border p-3.5 text-left transition-colors ${
+                className={`t0-touch group flex h-full flex-col justify-between gap-3 border border-t-[3px] p-3.5 text-left transition-colors ${
                   isActiveChapter
-                    ? 'border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)]'
-                    : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] hover:border-[var(--accent-crimson)]'
+                    ? 'border-[var(--vermilion)] bg-[var(--accent-crimson-soft)]'
+                    : 'border-[var(--border-subtle)] border-t-[var(--vermilion)] bg-[var(--bg-inset)] hover:border-[var(--vermilion)]'
                 }`}
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
                       {ch.shortLabel}
-                      {isActiveChapter ? ' · Active' : ''}
+                      {isActiveChapter ? ' // ACTIVE' : ''}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold tabular-nums ${
                         ch.freeTimeTotalHours > 0 ? 't0-badge-brass' : 't0-badge-muted'
                       }`}
                     >
@@ -724,7 +743,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                     </span>
                   </div>
 
-                  <h3 className="font-codex text-sm font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-crimson-strong)]">
+                  <h3 className="font-codex text-base font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-crimson-strong)]">
                     <SpoilerText safeText={ch.spoilerSafeTitle} realText={ch.title} />
                   </h3>
 
@@ -733,18 +752,18 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                   </p>
                 </div>
 
-                <div className="space-y-1.5 border-t border-[var(--border-subtle)] pt-2.5 text-[11px]">
+                <div className="space-y-1.5 border-t border-dashed border-[var(--border-dashed)] pt-2.5 text-[11px]">
                   <p className="text-[var(--text-muted)]">
                     <span className="font-semibold text-[var(--text-primary)]">Breaks: </span>
                     {ch.freeTimeBreaks}
                   </p>
                   {ch.codeCrimsonMission && (
                     <p className="text-[var(--accent-crimson-strong)]">
-                      <span className="font-bold">NG+ Code Crimson: </span>
+                      <span className="font-mono font-bold uppercase">NG+ Codex: </span>
                       <SpoilerText text={ch.codeCrimsonMission} />
                     </p>
                   )}
-                  <span className="inline-flex items-center gap-1 pt-0.5 font-mono text-[11px] font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-crimson-strong)]">
+                  <span className="inline-flex items-center gap-1 pt-0.5 font-mono text-[11px] font-bold uppercase text-[var(--text-primary)] group-hover:text-[var(--accent-crimson-strong)]">
                     <span>Open {ch.shortLabel} Walkthrough</span>
                     <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
@@ -792,7 +811,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         <div
           id={schematicPanelId}
           hidden={!schematicOpen}
-          className="border-t border-[var(--border-subtle)] p-4 sm:p-5"
+          className="border-t border-dashed border-[var(--border-dashed)] p-4 sm:p-5"
         >
           {schematicOpen && (
             <div className="space-y-2.5">

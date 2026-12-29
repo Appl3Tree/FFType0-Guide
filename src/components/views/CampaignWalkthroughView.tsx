@@ -46,6 +46,7 @@ import { matchesScope } from '../ui/scopeUtils';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
+import { TacticalSortieMeter } from '../ui/TacticalSortieMeter';
 import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
 import {
   ACHIEVEMENT_BY_ID,
@@ -123,8 +124,8 @@ const STEP_KIND_META: Record<
     borderClass: 'border-l-[var(--accent-brass)]',
   },
   'code-crimson': {
-    label: 'Code Crimson (NG+)',
-    badgeClass: 't0-badge-crimson',
+    label: 'NG+ Codex · Code Crimson',
+    badgeClass: 't0-stamp-crimson',
     borderClass: 'border-l-[var(--accent-crimson-strong)]',
   },
   rts: {
@@ -176,7 +177,7 @@ function InlineDossierDisclosure({
 
   const wrapperClass =
     accent === 'crimson'
-      ? 'rounded-[2px] border border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)]'
+      ? 'border border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)]'
       : 't0-inset';
 
   const countBadgeClass = allDone
@@ -204,7 +205,7 @@ function InlineDossierDisclosure({
         </span>
         <span className="inline-flex shrink-0 items-center gap-2">
           <span
-            className={`rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${countBadgeClass}`}
+            className={`px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${countBadgeClass}`}
           >
             {doneCount}/{totalCount}
           </span>
@@ -217,7 +218,7 @@ function InlineDossierDisclosure({
       </summary>
 
       {open && (
-        <div className="space-y-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-dossier)] p-3">
+        <div className="space-y-2.5 border-t border-dashed border-[var(--border-dashed)] bg-[var(--bg-dossier)] p-3">
           {children()}
         </div>
       )}
@@ -331,7 +332,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
     <article
       id={step.id}
       tabIndex={-1}
-      className={`t0-dossier scroll-mt-36 border-l-[3px] p-4 focus:outline-none sm:p-5 ${
+      className={`t0-dossier scroll-mt-36 border-l-[4px] p-4 focus:outline-none sm:p-5 ${
         isStepChecked ? 'border-l-[var(--accent-crystal)]' : kindMeta.borderClass
       }`}
     >
@@ -346,27 +347,27 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="t0-badge-muted rounded-[2px] px-2 py-0.5 font-mono text-xs font-bold tabular-nums">
+              <span className="t0-badge-muted px-2 py-0.5 font-mono text-xs font-bold tabular-nums">
                 Step {String(step.order).padStart(2, '0')}
               </span>
               <span
-                className={`rounded-[2px] px-2 py-0.5 text-xs font-bold ${kindMeta.badgeClass}`}
+                className={`px-2 py-0.5 text-xs font-bold ${kindMeta.badgeClass}`}
               >
                 {kindMeta.label}
               </span>
               {step.recommendedLevel && (
-                <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 font-mono text-xs font-semibold">
+                <span className="t0-badge-steel px-2 py-0.5 font-mono text-xs font-semibold">
                   {step.recommendedLevel}
                 </span>
               )}
               {(step.freeTimeLabel || step.freeTimeHours !== undefined) && (
-                <span className="t0-badge-brass inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 font-mono text-xs font-semibold">
+                <span className="t0-badge-brass inline-flex items-center gap-1 px-2 py-0.5 font-mono text-xs font-semibold">
                   <Clock className="h-3 w-3" aria-hidden="true" />
                   <span>{step.freeTimeLabel ?? `${step.freeTimeHours}h`}</span>
                 </span>
               )}
               {isStepChecked && (
-                <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-mono text-xs font-bold">
+                <span className="t0-badge-crystal px-2 py-0.5 font-mono text-xs font-bold">
                   Cleared
                 </span>
               )}
@@ -391,7 +392,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
               safeText={step.spoilerSafeTitle}
               realText={step.title}
               itemLabel={`Step ${step.order}`}
-              className="font-codex text-base font-bold leading-snug sm:text-lg"
+                className="font-codex text-lg font-bold leading-snug sm:text-xl"
             />
           </h3>
         </div>
@@ -406,7 +407,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           />
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
-              Critical Cutoff Warning
+              <span className="t0-stamp-crimson mr-1 px-2 py-0.5">Missable</span> Critical Cutoff Warning
             </p>
             <p className="mt-0.5 font-medium">
               <SpoilerText text={step.warningBanner} />
@@ -455,7 +456,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
 
       {/* Zero-Redirect Inline Collapsible Dossiers */}
       {hasLinkedDossiers && (
-        <div className="mt-4 space-y-2 border-t border-[var(--border-subtle)] pt-3.5">
+        <div className="mt-4 space-y-2 border-t border-dashed border-[var(--border-dashed)] pt-3.5">
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
             Inline Step Dossiers — Check Off Directly Without Leaving This Chapter
           </p>
@@ -487,13 +488,13 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                       />
                       <div className="min-w-0 flex-1 space-y-1 text-xs">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold uppercase">
-                            PT1 Mandatory · 0h
+                          <span className="t0-badge-crimson px-2 py-0.5 font-mono text-[11px] font-bold uppercase">
+                            Missable · PT1 Mandatory · 0h
                           </span>
                           <span className="font-bold text-[var(--text-primary)]">
                             {scene.npc} · {scene.location}
                           </span>
-                          <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-semibold">
+                          <span className="t0-badge-crystal px-2 py-0.5 font-semibold">
                             {scene.reward}
                           </span>
                         </div>
@@ -616,11 +617,11 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                               />
                               <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="t0-badge-brass rounded-[2px] px-1.5 py-0.5 font-mono font-bold">
+                                  <span className="t0-badge-brass px-1.5 py-0.5 font-mono font-bold">
                                     {lec.code}
                                   </span>
                                   {lec.isSpellUnlock && (
-                                    <span className="t0-badge-crystal rounded-[2px] px-1.5 py-0.5 font-bold">
+                                    <span className="t0-badge-crystal px-1.5 py-0.5 font-bold">
                                       Spell Unlock
                                     </span>
                                   )}
@@ -656,10 +657,10 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                               />
                               <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="t0-badge-crimson rounded-[2px] px-1.5 py-0.5 font-mono font-bold">
+                                  <span className="t0-badge-crimson px-1.5 py-0.5 font-mono font-bold">
                                     {lec.code}
                                   </span>
-                                  <span className="t0-badge-muted rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-semibold">
+                                  <span className="t0-badge-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold">
                                     NG+
                                   </span>
                                 </div>
@@ -705,7 +706,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                           <span className="font-codex text-sm font-bold text-[var(--text-primary)]">
                             {recruit.name}
                           </span>
-                          <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-semibold">
+                          <span className="t0-badge-crystal px-2 py-0.5 font-semibold">
                             Class Zero Recruit
                           </span>
                         </div>
@@ -1075,12 +1076,12 @@ export function CampaignWalkthroughView({
       {/* Top Chapter 1–8 Tactical Selector Bar */}
       <section className="t0-dossier t0-brass-rule p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-          <div className="flex items-center gap-2">
-            <BookOpen
-              className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
-              aria-hidden="true"
-            />
-            <h1 className="font-codex text-lg font-bold tracking-wide text-[var(--text-primary)] sm:text-xl">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
+              Dossier 01 // Orience Operations
+            </p>
+            <h1 className="mt-1 flex items-center gap-2 font-codex text-3xl font-bold text-[var(--text-primary)]">
+              <BookOpen className="h-5 w-5 shrink-0 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
               Campaign Walkthrough
             </h1>
           </div>
@@ -1130,7 +1131,7 @@ export function CampaignWalkthroughView({
         </div>
 
         {/* Scope Filter Bar + Hide Cleared Steps Toggle */}
-        <div className="mt-4 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-3.5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mt-4 flex flex-col gap-3 border-t border-dashed border-[var(--border-dashed)] pt-3.5 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0 flex-1">
             <ScopeFilterBar
               activeScopes={activeScopes}
@@ -1192,11 +1193,12 @@ export function CampaignWalkthroughView({
               <span className="font-mono text-xs font-bold tabular-nums text-[var(--text-secondary)]">
                 {currentChapterStats.done}/{currentChapterStats.total} Steps Cleared
               </span>
-              <progress
+              <TacticalSortieMeter
                 value={currentChapterStats.done}
                 max={currentChapterStats.total}
-                aria-label={`Chapter ${chapterMeta.chapter} steps cleared: ${currentChapterStats.done} of ${currentChapterStats.total}`}
-                className="t0-progress t0-progress-crimson block h-1.5 w-40"
+                segments={currentChapterStats.total}
+                className="w-40"
+                ariaLabel={`Chapter ${chapterMeta.chapter} steps cleared: ${currentChapterStats.done} of ${currentChapterStats.total}`}
               />
             </div>
           </div>
@@ -1211,7 +1213,7 @@ export function CampaignWalkthroughView({
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Free Time Budget ({chapterMeta.freeTimeTotalHours}h)</span>
               </p>
-              <p className="mt-1 leading-relaxed text-[var(--text-primary)]">
+              <p className="mt-1 font-mono leading-relaxed text-[var(--text-primary)]">
                 {chapterMeta.freeTimeBreaks}
               </p>
             </div>

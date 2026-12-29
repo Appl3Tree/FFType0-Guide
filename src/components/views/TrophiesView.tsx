@@ -12,6 +12,7 @@ import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import type { ActiveView, GuidePlatform } from '../../types/guide';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
+import { TacticalSortieMeter } from '../ui/TacticalSortieMeter';
 import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
 import { AchievementDossierBody } from './entryBodies';
 
@@ -90,14 +91,17 @@ export function TrophiesView({ pendingNav, onConsumeNav, onNavigateView }: Troph
       <header className="t0-dossier t0-brass-rule space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-[1_1_20rem]">
-            <h1 id="trophies-heading" tabIndex={-1} className="flex scroll-mt-36 items-center gap-2 font-codex text-2xl font-bold">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
+              Dossier 06 // Platform Awards &amp; Remaster Specs
+            </p>
+            <h1 id="trophies-heading" tabIndex={-1} className="mt-1 flex scroll-mt-36 items-center gap-2 font-codex text-3xl font-bold">
               <Award className="h-6 w-6 shrink-0 text-[var(--accent-brass-strong)]" aria-hidden="true" />
               Trophies &amp; Editions
             </h1>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">Track your platform awards, then see what a perfect save needs beyond them.</p>
           </div>
           <label className="space-y-1">
-            <span className="block text-xs font-semibold text-[var(--text-secondary)]">Platform</span>
+            <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">Platform</span>
             <select
               value={platform}
               onChange={(event) => {
@@ -112,26 +116,31 @@ export function TrophiesView({ pendingNav, onConsumeNav, onNavigateView }: Troph
             </select>
           </label>
         </div>
-        <div className="space-y-2">
+        <div className="space-y-2 border-t border-dashed border-[var(--border-dashed)] pt-3">
           <p className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold">
             <span>Core awards <span className="text-xs font-normal text-[var(--text-muted)]">(without the automatic PS4 Platinum)</span></span>
             <span className="font-mono text-xs tabular-nums text-[var(--accent-crimson-strong)]" aria-live="polite">
               {summary.achievementsDone} / {summary.achievementsTotal} earned
             </span>
           </p>
-          <progress
-            value={summary.platformPercent}
-            max={100}
-            aria-label="Core trophy and achievement progress"
-            className="t0-progress t0-progress-crimson block h-1.5 w-full"
+          <TacticalSortieMeter
+            value={summary.achievementsDone}
+            max={summary.achievementsTotal}
+            tone="crimson"
+            size="md"
+            segments={20}
+            ariaLabel="Core trophy and achievement progress"
           />
         </div>
       </header>
 
       <section className="t0-callout-crimson flex items-start gap-3 p-3.5 sm:p-4">
         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
-        <div className="space-y-1">
-          <h2 className="font-codex font-bold text-[var(--accent-crimson-strong)]">Chapter 7 Point of No Return</h2>
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="t0-stamp-crimson px-2 py-0.5 text-xs">Missable · Ch. 7 Cutoff</span>
+            <h2 className="font-codex text-lg font-bold text-[var(--accent-crimson-strong)]">Chapter 7 Point of No Return</h2>
+          </div>
           <p className="text-sm text-[var(--text-primary)]">
             Earn all {summary.ch7CutoffAchTotal} cutoff awards before starting <strong>Capturing the Imperial Capital</strong>.
             Mission Replay won’t restore Free Time or the world map, so missed objectives can require another story run.
@@ -219,8 +228,8 @@ export function TrophiesView({ pendingNav, onConsumeNav, onNavigateView }: Troph
       </div>
 
       <CompletionReference onNavigateView={onNavigateView} spoilerSafe={spoilerSafe} />
-      <section className="t0-dossier space-y-3 border-l-[3px] border-l-[var(--accent-steel)] p-3.5 sm:p-4">
-        <h2 className="font-codex text-lg font-bold">Platform &amp; PC Specs</h2>
+      <section className="t0-dossier space-y-3 border-l-[4px] border-l-[var(--accent-steel)] p-3.5 sm:p-4">
+        <h2 className="font-codex text-xl font-bold">Platform &amp; PC Specs</h2>
         <div className="grid gap-3 lg:grid-cols-3">
           {PLATFORM_SUMMARY.map((entry) => (
             <article key={entry.platform} className="t0-inset space-y-2 p-3 text-sm text-[var(--text-secondary)]">
@@ -235,8 +244,8 @@ export function TrophiesView({ pendingNav, onConsumeNav, onNavigateView }: Troph
           ))}
         </div>
       </section>
-      <section className="t0-dossier space-y-3 border-l-[3px] border-l-[var(--accent-brass)] p-3.5 sm:p-4">
-        <h2 className="font-codex text-lg font-bold">PSP Original vs. HD Remaster Differences</h2>
+      <section className="t0-dossier space-y-3 border-l-[4px] border-l-[var(--accent-brass)] p-3.5 sm:p-4">
+        <h2 className="font-codex text-xl font-bold">PSP Original vs. HD Remaster Differences</h2>
         {PSP_VS_HD_DIFFERENCES.map((entry) => (
           <article key={entry.id} className="t0-inset space-y-2 p-3 text-sm text-[var(--text-secondary)]">
             <h3 className="font-codex font-bold text-[var(--text-primary)]"><SpoilerText text={entry.area} /></h3>
@@ -250,7 +259,7 @@ export function TrophiesView({ pendingNav, onConsumeNav, onNavigateView }: Troph
                 <dd><SpoilerText text={entry.hdRemaster} /></dd>
               </div>
             </dl>
-            <p className="border-t border-[var(--border-subtle)] pt-2">
+            <p className="border-t border-dashed border-[var(--border-dashed)] pt-2">
               <strong className="text-[var(--accent-brass-strong)]">What this means for your run: </strong>
               <SpoilerText text={entry.guideImpact} />
             </p>
@@ -270,8 +279,8 @@ function CompletionReference({
 }) {
   const guide = PLATINUM_VS_TRUE_100;
   return (
-    <section className="t0-dossier space-y-3 border-l-[3px] border-l-[var(--accent-brass)] p-3.5 sm:p-4">
-      <h2 className="font-codex text-lg font-bold">Platform Platinum/1,000G vs. True 100% Perfect Game</h2>
+    <section className="t0-dossier space-y-3 border-l-[4px] border-l-[var(--accent-brass)] p-3.5 sm:p-4">
+      <h2 className="font-codex text-xl font-bold">Platform Platinum/1,000G vs. True 100% Perfect Game</h2>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="t0-callout-brass p-3 text-sm">
           <h3 className="mb-1 font-bold text-[var(--accent-brass-strong)]">Platform Awards</h3>

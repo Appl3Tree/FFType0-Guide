@@ -36,6 +36,7 @@ import { ChocoboAndEndgameSvg } from '../svg/ChocoboAndEndgameSvg';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
+import { TacticalSortieMeter } from '../ui/TacticalSortieMeter';
 import {
   handleTabListKeyDown,
   scheduleAnchorFocus,
@@ -321,7 +322,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crystal-strong)]">
               Dossier 03 · Relics, Covenants &amp; Endgame Mastery
             </p>
-            <h1 className="mt-1 font-codex text-2xl font-bold tracking-wide text-[var(--text-primary)]">
+            <h1 className="mt-1 font-codex text-3xl font-bold text-[var(--text-primary)]">
               l&apos;Cie Crystals, Eidolons &amp; Endgame Systems
             </h1>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -340,7 +341,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
           </div>
         </div>
 
-        <div className="grid gap-2.5 sm:grid-cols-3">
+        <div className="grid gap-2.5 border-t border-dashed border-[var(--border-dashed)] pt-3 sm:grid-cols-3">
           <div className="t0-inset space-y-1.5 p-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-[var(--text-primary)]">l&apos;Cie Crystals</span>
@@ -348,11 +349,11 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                 {summary.crystalsDone}/{summary.crystalsTotal}
               </span>
             </div>
-            <progress
+            <TacticalSortieMeter
               value={summary.crystalsDone}
               max={summary.crystalsTotal}
-              aria-label={`l'Cie Crystals collected: ${summary.crystalsDone} of ${summary.crystalsTotal}`}
-              className="t0-progress t0-progress-crystal block h-1.5 w-full"
+              tone="crystal"
+              ariaLabel={`l'Cie Crystals collected: ${summary.crystalsDone} of ${summary.crystalsTotal}`}
             />
           </div>
 
@@ -363,11 +364,10 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                 {summary.eidolonsDone}/{summary.eidolonsTotal}
               </span>
             </div>
-            <progress
+            <TacticalSortieMeter
               value={summary.eidolonsDone}
               max={summary.eidolonsTotal}
-              aria-label={`Eidolons forged: ${summary.eidolonsDone} of ${summary.eidolonsTotal}`}
-              className="t0-progress t0-progress-crimson block h-1.5 w-full"
+              ariaLabel={`Eidolons forged: ${summary.eidolonsDone} of ${summary.eidolonsTotal}`}
             />
           </div>
 
@@ -378,11 +378,12 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                 {summary.endgameDone}/{summary.endgameTotal}
               </span>
             </div>
-            <progress
+            <TacticalSortieMeter
               value={summary.endgameDone}
               max={summary.endgameTotal}
-              aria-label={`Endgame milestones completed: ${summary.endgameDone} of ${summary.endgameTotal}`}
-              className="t0-progress t0-progress-brass block h-1.5 w-full"
+              tone="brass"
+              segments={summary.endgameTotal}
+              ariaLabel={`Endgame milestones completed: ${summary.endgameDone} of ${summary.endgameTotal}`}
             />
           </div>
         </div>
@@ -406,7 +407,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
               Tower of Agito (Lv. 128), and HD Solo SPP (40k → 120k → 150k Ultima).
             </p>
           </div>
-          <span className="t0-badge-crystal inline-flex shrink-0 items-center gap-1 rounded-[2px] px-2.5 py-1 font-mono text-[11px] font-bold">
+          <span className="t0-badge-crystal inline-flex shrink-0 items-center gap-1 px-2.5 py-1 font-mono text-[11px] font-bold">
             <span>{showEndgameDiagram ? 'Hide Schematic' : 'Show Schematic'}</span>
             {showEndgameDiagram ? (
               <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -418,7 +419,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
         {showEndgameDiagram && (
           <div
             id={diagramPanelId}
-            className="border-t border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 sm:p-4"
+            className="border-t border-dashed border-[var(--border-dashed)] bg-[var(--bg-inset)] p-3 sm:p-4"
           >
             <ChocoboAndEndgameSvg />
           </div>
@@ -904,13 +905,13 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                    <span className="t0-badge-crimson px-2 py-0.5 font-mono text-[11px] font-bold">
                       Fixed Lv. 128 · Agito Difficulty
                     </span>
-                    <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 text-[11px] font-bold">
+                    <span className="t0-badge-brass px-2 py-0.5 text-[11px] font-bold">
                       Eibon Region · Airship Setzer Required
                     </span>
-                    <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 text-[11px] font-semibold">
+                    <span className="t0-badge-crystal px-2 py-0.5 text-[11px] font-semibold">
                       5×100 Endurance + Cosmic Malboro
                     </span>
                   </div>
@@ -968,7 +969,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                 <div
                   tabIndex={0}
                   aria-label="Tower of Agito 6-chamber tactical table"
-                  className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
+                  className="overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
                 >
                   <table className="w-full min-w-[720px] border-collapse text-left text-xs">
                     <thead>
@@ -1019,7 +1020,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                           <td className="space-y-1.5 px-3 py-2.5 text-[var(--text-secondary)]">
                             <div>{floor.stairwellChest}</div>
                             {floor.keyPickup && (
-                              <span className="t0-badge-crystal inline-block rounded-[2px] px-2 py-0.5 font-semibold">
+                              <span className="t0-badge-crystal inline-block px-2 py-0.5 font-semibold">
                                 Key Pickup: {floor.keyPickup}
                               </span>
                             )}
@@ -1081,13 +1082,13 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                    <span className="t0-badge-brass px-2 py-0.5 font-mono text-[11px] font-bold">
                       Opens Ch. 2 FT3
                     </span>
-                    <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                    <span className="t0-badge-crimson px-2 py-0.5 font-mono text-[11px] font-bold">
                       6h Free Time Per Cycle
                     </span>
-                    <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 text-[11px] font-semibold">
+                    <span className="t0-badge-crystal px-2 py-0.5 text-[11px] font-semibold">
                       Master Chocobo Chain
                     </span>
                   </div>
@@ -1149,7 +1150,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                   <div
                     tabIndex={0}
                     aria-label="Chocobo breeding routes table"
-                    className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
+                    className="overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
                   >
                     <table className="w-full min-w-[580px] border-collapse text-left text-xs">
                       <thead>
@@ -1181,7 +1182,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                             <td className="whitespace-nowrap px-3 py-2 font-semibold text-[var(--text-primary)]">
                               <span>{route.result}</span>
                               {route.recommendedForMaster && (
-                                <span className="t0-badge-crystal ml-2 rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                                <span className="t0-badge-crystal ml-2 px-1.5 py-0.5 font-mono text-[10px] font-bold">
                                   Master Chain
                                 </span>
                               )}
@@ -1210,7 +1211,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                   <div
                     tabIndex={0}
                     aria-label="Chocobo greens reference table"
-                    className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
+                    className="overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
                   >
                     <table className="w-full min-w-[560px] border-collapse text-left text-xs">
                       <thead>
@@ -1255,13 +1256,13 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                    <span className="t0-badge-steel px-2 py-0.5 font-mono text-[11px] font-bold">
                       Repeatable Pickups
                     </span>
-                    <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 text-[11px] font-semibold">
+                    <span className="t0-badge-brass px-2 py-0.5 text-[11px] font-semibold">
                       Class Eight Moogle · Entrance
                     </span>
-                    <span className="t0-badge-muted rounded-[2px] px-2 py-0.5 text-[11px]">
+                    <span className="t0-badge-muted px-2 py-0.5 text-[11px]">
                       {KNOWING_TAG_GUIDE.turnInWindow}
                     </span>
                   </div>
@@ -1314,7 +1315,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                     <ul className="space-y-2 text-xs text-[var(--text-secondary)]">
                       {KNOWING_TAG_GUIDE.trophyThresholds.map((th) => (
                         <li key={th.count}>
-                          <span className="t0-badge-brass mr-1.5 rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                          <span className="t0-badge-brass mr-1.5 px-1.5 py-0.5 font-mono text-[10px] font-bold">
                             {th.count} Tags
                           </span>
                           <strong className="text-[var(--text-primary)]">{th.name}: </strong>
@@ -1344,7 +1345,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                   <div
                     tabIndex={0}
                     aria-label="Knowing Tag single-transaction reward tiers table"
-                    className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
+                    className="overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
                   >
                     <table className="w-full min-w-[360px] border-collapse text-left text-xs">
                       <thead>
@@ -1383,13 +1384,13 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                    <span className="t0-badge-crimson px-2 py-0.5 font-mono text-[11px] font-bold">
                       HD Solo AI Support
                     </span>
-                    <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                    <span className="t0-badge-brass px-2 py-0.5 font-mono text-[11px] font-bold">
                       120k God SP Crystal
                     </span>
-                    <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                    <span className="t0-badge-crystal px-2 py-0.5 font-mono text-[11px] font-bold">
                       150k Ultima Spell
                     </span>
                   </div>
@@ -1445,7 +1446,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                   <div
                     tabIndex={0}
                     aria-label="HD Solo SPP rank milestones table"
-                    className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
+                    className="overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
                   >
                     <table className="w-full min-w-[680px] border-collapse text-left text-xs">
                       <thead>

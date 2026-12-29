@@ -32,6 +32,7 @@ import { getProgressSummary } from './data/progressIds';
 import { useGuideProgress } from './hooks/useGuideProgress';
 import { VermilionCrestSvg } from './components/svg/VermilionCrestSvg';
 import { lockBodyScroll, ModalShell } from './components/ui/ModalShell';
+import { TacticalSortieMeter } from './components/ui/TacticalSortieMeter';
 import { ModalErrorBoundary, ViewBoundary } from './components/ui/ViewBoundary';
 import type { NavigationRequest } from './components/ui/tabListNav';
 import { CommandHubView } from './components/views/CommandHubView';
@@ -444,10 +445,10 @@ export function App() {
   const spoilerSafe = state.preferences.spoilerSafe;
 
   return (
-    <div className="min-h-screen bg-[var(--bg-ground)] text-[var(--text-primary)] lg:flex">
+    <div className="t0-field-ground min-h-screen text-[var(--text-primary)] lg:flex">
       <a
         href="#t0-main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-[2px] focus:bg-[var(--accent-crimson)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[var(--accent-crimson-ink)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:bg-[var(--vermilion)] focus:px-4 focus:py-2 focus:font-codex focus:text-sm focus:font-bold focus:text-[var(--accent-crimson-ink)]"
       >
         Skip to main content
       </a>
@@ -456,9 +457,22 @@ export function App() {
       <aside
         aria-label="Akademeia Command Rail"
         inert={effectiveOverlay !== 'none'}
-        className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[252px] lg:shrink-0 lg:flex-col lg:border-r lg:border-[var(--border-subtle)] lg:bg-[var(--bg-rail)]"
+        className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[260px] lg:shrink-0 lg:flex-col lg:border-r lg:border-t-[3px] lg:border-r-[var(--border-subtle)] lg:border-t-[var(--vermilion)] lg:bg-[var(--bg-rail)]"
       >
-        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-dossier)] px-4 py-3.5">
+        {/* Hub Back-Link Bar */}
+        <div className="border-b border-dashed border-[var(--border-dashed)] bg-[var(--bg-elevated)] px-3 py-2">
+          <a
+            href="https://appl3tree.github.io/FF-Guides/"
+            className="t0-hub-link flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-sm"
+          >
+            <span>← All Guides</span>
+            <span className="font-mono text-[10px] font-semibold text-[var(--text-muted)]">
+              FF HUB
+            </span>
+          </a>
+        </div>
+
+        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-dossier)] px-4 py-3">
           <button
             type="button"
             onClick={() => navigateTo('hub')}
@@ -466,41 +480,47 @@ export function App() {
           >
             <VermilionCrestSvg size={36} className="shrink-0" />
             <div className="min-w-0">
-              <span className="block font-codex text-sm font-bold tracking-wider text-[var(--text-primary)]">
+              <span className="block font-codex text-lg font-bold leading-none text-[var(--text-primary)]">
                 FF TYPE-0 HD
               </span>
-              <span className="block font-mono text-[10px] uppercase tracking-widest text-[var(--accent-crimson-strong)]">
-                Class Zero Crimson Codex
+              <span className="mt-1 block font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
+                Class Zero // Crimson Codex
               </span>
             </div>
           </button>
         </div>
 
-        {/* Dual-Track Progress Telemetry */}
-        <div className="space-y-2 border-b border-[var(--border-subtle)] px-4 py-3">
+        {/* Dual-Track Segmented Sortie Progress Telemetry */}
+        <div className="space-y-2 border-b border-dashed border-[var(--border-dashed)] px-4 py-3">
           <div className="flex items-center justify-between text-[11px]">
-            <span className="font-semibold text-[var(--text-secondary)]">Platform 100%</span>
-            <span className="font-mono font-bold text-[var(--accent-brass-strong)]">
+            <span className="font-mono font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+              Platform 100%
+            </span>
+            <span className="font-mono font-bold tabular-nums text-[var(--accent-brass-strong)]">
               {summary.achievementsDone}/{summary.achievementsTotal} ({summary.platformPercent}%)
             </span>
           </div>
-          <progress
+          <TacticalSortieMeter
             value={summary.platformPercent}
             max={100}
-            aria-label={`Platform achievement progress: ${summary.platformPercent}%`}
-            className="t0-progress t0-progress-brass block h-1.5 w-full"
+            tone="brass"
+            segments={16}
+            ariaLabel={`Platform achievement progress: ${summary.platformPercent}%`}
           />
-          <div className="flex items-center justify-between text-[11px]">
-            <span className="font-semibold text-[var(--text-secondary)]">True 100% Perfect</span>
-            <span className="font-mono font-bold text-[var(--accent-crimson-strong)]">
+          <div className="flex items-center justify-between pt-0.5 text-[11px]">
+            <span className="font-mono font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+              True 100% Perfect
+            </span>
+            <span className="font-mono font-bold tabular-nums text-[var(--accent-crimson-strong)]">
               {summary.overallPercent}% ({summary.overallDone}/{summary.overallTotal})
             </span>
           </div>
-          <progress
+          <TacticalSortieMeter
             value={summary.overallPercent}
             max={100}
-            aria-label={`True 100% Perfect Game progress: ${summary.overallPercent}%`}
-            className="t0-progress t0-progress-crimson block h-1.5 w-full"
+            tone="crimson"
+            segments={16}
+            ariaLabel={`True 100% Perfect Game progress: ${summary.overallPercent}%`}
           />
         </div>
 
@@ -518,16 +538,18 @@ export function App() {
                 type="button"
                 aria-current={current ? 'page' : undefined}
                 onClick={() => navigateTo(sec.id)}
-                className="t0-rail-item t0-touch flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs"
+                className="t0-rail-item t0-touch flex w-full items-center gap-2.5 px-3 py-2 text-left text-[15px]"
               >
-                <span className="font-mono text-[10px] text-[var(--text-muted)]">{sec.code}</span>
+                <span className="font-mono text-[10px] font-semibold text-[var(--text-muted)]">
+                  {sec.code}
+                </span>
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="truncate">{sec.shortLabel}</span>
               </button>
             );
           })}
 
-          <div className="mt-4 border-t border-[var(--border-subtle)] pt-3">
+          <div className="mt-4 border-t border-dashed border-[var(--border-dashed)] pt-3">
             <p className="px-3 pb-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
               Quick Chapter Jump
             </p>
@@ -541,13 +563,13 @@ export function App() {
                   type="button"
                   aria-current={isCurrentCh ? 'true' : undefined}
                   onClick={() => navigateTo('walkthrough', ch.chapter)}
-                  className={`t0-touch flex flex-col items-start justify-center rounded-[2px] border px-2 py-1 text-left ${
+                  className={`t0-touch flex flex-col items-start justify-center border px-2 py-1 text-left ${
                     isCurrentCh ? 't0-btn-active' : 't0-btn-ghost'
                   }`}
                 >
-                  <span className="font-mono text-[11px] font-bold">Ch. {ch.chapter}</span>
+                  <span className="font-mono text-[11px] font-bold">CH. {ch.chapter}</span>
                   <span className="font-mono text-[10px] text-[var(--text-muted)]">
-                    {ch.freeTimeTotalHours > 0 ? `${ch.freeTimeTotalHours}h FT` : 'No FT'}
+                    {ch.freeTimeTotalHours > 0 ? `${ch.freeTimeTotalHours}h FT` : 'NO FT'}
                   </span>
                 </button>
                 );
@@ -556,16 +578,16 @@ export function App() {
           </div>
         </nav>
 
-        <div className="border-t border-[var(--border-subtle)] px-4 py-2.5 font-mono text-[10px] text-[var(--text-muted)]">
+        <div className="border-t border-dashed border-[var(--border-dashed)] bg-[var(--bg-dossier)] px-4 py-2.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
           <div className="flex items-center justify-between">
-            <span>Crystals</span>
-            <span className="font-bold text-[var(--accent-crystal-strong)]">
+            <span>l&apos;Cie Crystals</span>
+            <span className="font-bold tabular-nums text-[var(--accent-crystal-strong)]">
               {summary.crystalsDone}/{summary.crystalsTotal}
             </span>
           </div>
           <div className="mt-0.5 flex items-center justify-between">
             <span>Eidolons · Rubicus</span>
-            <span className="font-bold text-[var(--text-secondary)]">
+            <span className="font-bold tabular-nums text-[var(--text-secondary)]">
               {summary.eidolonsDone}/{summary.eidolonsTotal} · {summary.bestiaryDone}/
               {summary.bestiaryTotal}
             </span>
@@ -577,21 +599,27 @@ export function App() {
       <div className="flex min-w-0 flex-1 flex-col">
         <header
           inert={effectiveOverlay !== 'none'}
-          className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-dossier)]"
+          className="sticky top-0 z-40 border-b border-[var(--border-subtle)] border-t-[3px] border-t-[var(--vermilion)] bg-[var(--bg-dossier)]"
         >
           <div className="mx-auto flex h-[58px] max-w-6xl items-center justify-between gap-2 px-3 sm:px-5">
-            <div className="flex min-w-0 items-center gap-2">
-              <div className="min-w-0 font-codex text-sm font-bold tracking-wide text-[var(--text-primary)] sm:text-base">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <a
+                href="https://appl3tree.github.io/FF-Guides/"
+                className="t0-hub-link hidden min-h-11 shrink-0 items-center px-3 py-2 text-xs md:inline-flex lg:hidden"
+              >
+                ← All Guides
+              </a>
+              <div className="min-w-0 font-codex text-base font-bold text-[var(--text-primary)] sm:text-lg">
                 <button
                   type="button"
                   onClick={() => navigateTo('hub')}
                   className="t0-touch inline-flex max-w-full items-center gap-2 text-left"
                 >
                   <VermilionCrestSvg size={30} className="shrink-0 lg:hidden" />
-                  <span className="truncate sm:hidden">Type-0</span>
+                  <span className="truncate sm:hidden">Type-0 HD</span>
                   <span className="hidden truncate sm:inline lg:hidden">FF Type-0 HD</span>
                   <span className="hidden truncate lg:inline">
-                    Final Fantasy Type-0 HD · Orience Tactical Dossier
+                    Final Fantasy Type-0 HD // Orience Tactical Dossier
                   </span>
                 </button>
               </div>
@@ -605,8 +633,8 @@ export function App() {
                 className="t0-btn-ghost t0-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold sm:px-3"
               >
                 <Search className="h-4 w-4 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
-                <span className="hidden sm:inline">Search</span>
-                <kbd className="hidden rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] xl:inline">
+                <span className="hidden font-codex text-sm sm:inline">Search</span>
+                <kbd className="hidden border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] xl:inline">
                   Ctrl+K
                 </kbd>
               </button>
@@ -625,7 +653,9 @@ export function App() {
                 ) : (
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                <span aria-hidden="true">Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
+                <span aria-hidden="true" className="font-mono text-[11px] uppercase">
+                  Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}
+                </span>
               </button>
 
               <button
@@ -642,7 +672,7 @@ export function App() {
                   }`}
                   aria-hidden="true"
                 />
-                <span className="hidden sm:inline">
+                <span className="hidden font-codex text-sm sm:inline">
                   {getSyncPillLabel(syncStatus, Boolean(user))}
                 </span>
               </button>
@@ -654,7 +684,7 @@ export function App() {
                 className="t0-btn-ghost t0-touch hidden items-center gap-1.5 px-2.5 py-2 text-xs font-bold md:inline-flex"
               >
                 <Archive className="h-4 w-4 text-[var(--accent-brass-strong)]" aria-hidden="true" />
-                <span className="hidden xl:inline">Backup</span>
+                <span className="hidden font-codex text-sm xl:inline">Backup</span>
               </button>
 
               <button
@@ -662,10 +692,14 @@ export function App() {
                 onClick={() => setTheme(isDark ? 'light' : 'dark')}
                 aria-label={
                   isDark
-                    ? 'Switch to Rubrum Archive Light theme'
-                    : 'Switch to Akademeia War Room Dark theme'
+                    ? 'Switch to Akademeia Manila Field Dossier light theme'
+                    : 'Switch to Crimson Codex Night Ops dark theme'
                 }
-                title={isDark ? 'Rubrum Archive (Light)' : 'Akademeia War Room (Dark)'}
+                title={
+                  isDark
+                    ? 'Akademeia Manila Field Dossier (Light)'
+                    : 'Crimson Codex Night Ops (Dark)'
+                }
                 className="t0-btn-ghost t0-touch inline-flex h-11 w-11 items-center justify-center"
               >
                 {isDark ? (
@@ -681,7 +715,7 @@ export function App() {
                 onClick={() => openOverlay('drawer')}
                 aria-expanded={effectiveOverlay === 'drawer'}
                 aria-controls="t0-command-drawer"
-                className="t0-btn-primary t0-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs lg:hidden"
+                className="t0-btn-primary t0-touch inline-flex items-center gap-1.5 px-3 py-2 text-sm lg:hidden"
               >
                 <Menu className="h-4 w-4" aria-hidden="true" />
                 <span>Dossier</span>
@@ -689,16 +723,22 @@ export function App() {
             </div>
           </div>
 
-          {/* Mobile / Tablet Compact Utility Strip (<md) */}
-          <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] md:hidden">
-            <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-1.5">
-              <div className="flex items-center gap-1.5">
+          {/* Mobile Compact Utility Strip (<md) with persistent ← All Guides back-link */}
+          <div className="border-t border-dashed border-[var(--border-dashed)] bg-[var(--bg-elevated)] md:hidden">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-1.5 px-3 py-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <a
+                  href="https://appl3tree.github.io/FF-Guides/"
+                  className="t0-hub-link inline-flex min-h-11 items-center px-2.5 py-1.5 text-xs"
+                >
+                  ← All Guides
+                </a>
                 <button
                   type="button"
                   aria-label="Spoiler-Safe mode"
                   aria-pressed={spoilerSafe}
                   onClick={() => setSpoilerSafe(!spoilerSafe)}
-                  className={`t0-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold ${
+                  className={`t0-touch inline-flex items-center gap-1 px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase ${
                     spoilerSafe ? 't0-btn-active' : 't0-btn-ghost'
                   }`}
                 >
@@ -707,18 +747,18 @@ export function App() {
                   ) : (
                     <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
-                  <span aria-hidden="true">Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
+                  <span aria-hidden="true">Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => openOverlay('backup')}
-                  className="t0-btn-ghost t0-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
+                  className="t0-btn-ghost t0-touch inline-flex items-center gap-1 px-2.5 py-1.5 font-codex text-xs font-bold"
                 >
                   <Archive className="h-3.5 w-3.5 text-[var(--accent-brass-strong)]" aria-hidden="true" />
                   <span>Backup</span>
                 </button>
               </div>
-              <span className="font-mono text-xs font-bold text-[var(--text-secondary)]">
+              <span className="font-mono text-[11px] font-bold tabular-nums text-[var(--text-secondary)]">
                 {summary.crystalsDone}/43 · {summary.overallPercent}%
               </span>
             </div>
@@ -798,17 +838,16 @@ export function App() {
 
         <footer
           inert={effectiveOverlay !== 'none'}
-          className="mt-8 border-t border-[var(--border-subtle)] bg-[var(--bg-dossier)] py-4 text-xs text-[var(--text-muted)]"
+          className="mt-8 border-t border-dashed border-[var(--border-dashed)] bg-[var(--bg-dossier)] py-4 text-xs text-[var(--text-muted)]"
         >
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row">
-            <p>
-              Final Fantasy Type-0 HD · Dominion of Rubrum Class Zero Crimson Codex (PC / PS4 / Xbox
-              One)
+            <p className="font-mono text-[11px] uppercase tracking-wider">
+              AKADEMEIA CENTRAL COMMAND // CLASS ZERO CRIMSON CODEX (PC · PS4 · XBOX ONE)
             </p>
-            <p className="inline-flex items-center gap-1.5 font-mono font-semibold text-[var(--text-secondary)]">
+            <p className="inline-flex items-center gap-1.5 font-mono font-semibold tabular-nums text-[var(--text-secondary)]">
               <Shield className="h-3.5 w-3.5 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
               <span>
-                {summary.overallDone}/{summary.overallTotal} True 100% ({summary.overallPercent}%)
+                {summary.overallDone}/{summary.overallTotal} TRUE 100% ({summary.overallPercent}%)
               </span>
             </p>
           </div>
@@ -830,12 +869,12 @@ export function App() {
             aria-modal="true"
             aria-label="Class Zero Tactical Dossier Navigation"
             tabIndex={-1}
-            className="flex h-full w-full max-w-xs flex-col border-l border-[var(--border-brass)] bg-[var(--bg-dossier)] shadow-2xl"
+            className="flex h-full w-full max-w-xs flex-col border-l-2 border-t-[3px] border-l-[var(--vermilion)] border-t-[var(--vermilion)] bg-[var(--bg-dossier)] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3">
+            <div className="flex items-center justify-between border-b border-dashed border-[var(--border-dashed)] bg-[var(--bg-elevated)] px-4 py-3">
               <div className="flex items-center gap-2">
                 <VermilionCrestSvg size={28} />
-                <span className="font-codex text-sm font-bold tracking-wide text-[var(--text-primary)]">
+                <span className="font-codex text-base font-bold text-[var(--text-primary)]">
                   Crimson Codex
                 </span>
               </div>
@@ -847,6 +886,18 @@ export function App() {
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
+            </div>
+
+            <div className="border-b border-dashed border-[var(--border-dashed)] bg-[var(--bg-rail)] px-4 py-2.5">
+              <a
+                href="https://appl3tree.github.io/FF-Guides/"
+                className="t0-hub-link flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-sm"
+              >
+                <span>← All Guides</span>
+                <span className="font-mono text-[10px] font-semibold text-[var(--text-muted)]">
+                  FF HUB
+                </span>
+              </a>
             </div>
 
             <div className="flex-1 space-y-5 overflow-y-auto p-4">
@@ -864,7 +915,7 @@ export function App() {
                         navigateTo(sec.id);
                         focusMainContent();
                       }}
-                      className={`t0-touch flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-xs font-bold ${
+                      className={`t0-touch flex w-full items-center gap-2.5 px-3 py-2.5 text-left font-codex text-sm font-bold ${
                         current ? 't0-btn-active' : 't0-btn-ghost'
                       }`}
                     >
@@ -878,7 +929,7 @@ export function App() {
                 })}
               </nav>
 
-              <div className="border-t border-[var(--border-subtle)] pt-4">
+              <div className="border-t border-dashed border-[var(--border-dashed)] pt-4">
                 <p className="mb-2 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
                   Jump to Chapter
                 </p>

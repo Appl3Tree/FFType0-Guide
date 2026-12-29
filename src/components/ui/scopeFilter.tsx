@@ -64,10 +64,10 @@ export function ScopeFilterBar({
                   : `Toggle ${opt.label} scope`
               }
               onClick={() => onToggleScope(opt.id)}
-              className={`t0-touch inline-flex items-center rounded-[2px] border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-80 ${
+              className={`t0-touch inline-flex items-center border px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-colors disabled:opacity-80 ${
                 active
-                  ? 't0-badge-crimson'
-                  : 'border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                  ? 't0-stamp-crimson'
+                  : 'border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:border-[var(--vermilion)] hover:text-[var(--text-primary)]'
               }`}
             >
               {compact ? opt.shortLabel : opt.label}

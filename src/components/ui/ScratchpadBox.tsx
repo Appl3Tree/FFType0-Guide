@@ -81,11 +81,11 @@ export function ScratchpadBox({
   };
 
   return (
-    <section className="t0-dossier border-l-[3px] border-l-[var(--accent-brass)] p-3.5 sm:p-4">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+    <section className="t0-dossier border-l-[4px] border-l-[var(--accent-brass)] p-3.5 sm:p-4">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[var(--border-dashed)] pb-2">
         <label
           htmlFor={textareaId}
-          className="inline-flex items-center gap-2 font-codex text-sm font-bold text-[var(--accent-brass-strong)]"
+          className="inline-flex items-center gap-2 font-codex text-base font-bold text-[var(--accent-brass-strong)]"
         >
           <PenLine className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{label}</span>

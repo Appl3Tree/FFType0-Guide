@@ -42,6 +42,7 @@ import type {
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
+import { TacticalSortieMeter } from '../ui/TacticalSortieMeter';
 import {
   handleTabListKeyDown,
   scheduleAnchorFocus,
@@ -338,7 +339,7 @@ const CadetProfileCard = memo(function CadetProfileCard({
         <SpoilerText text={profile.signatureAbilities} spoilerSafe={spoilerSafe} allowReveal />
       </p>
 
-      <dl className="grid gap-2 border-t border-[var(--border-subtle)] pt-2 text-xs text-[var(--text-secondary)] sm:grid-cols-2">
+      <dl className="grid gap-2 border-t border-dashed border-[var(--border-dashed)] pt-2 text-xs text-[var(--text-secondary)] sm:grid-cols-2">
         <div>
           <dt className="font-semibold text-[var(--text-primary)]">200-KS Armory</dt>
           <dd>
@@ -352,7 +353,9 @@ const CadetProfileCard = memo(function CadetProfileCard({
           </dd>
         </div>
         <div>
-          <dt className="font-semibold text-[var(--text-primary)]">Finis Armory</dt>
+          <dt className="mb-1 font-semibold text-[var(--text-primary)]">
+            <span className="t0-stamp-crimson mr-1 px-1.5 py-0.5">Finis</span> Armory
+          </dt>
           <dd>
             <SpoilerText text={profile.finisArmory} spoilerSafe={spoilerSafe} allowReveal />
           </dd>
@@ -387,10 +390,10 @@ const WeaponCard = memo(function WeaponCard({ weapon, spoilerSafe }: WeaponCardP
           <SpoilerText text={weapon.name} spoilerSafe={spoilerSafe} />
         </h3>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+          <span className="t0-badge-crimson px-2 py-0.5 font-mono text-[11px] font-bold">
             ATK {weapon.attack}
           </span>
-          <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 text-xs font-bold">
+          <span className="t0-badge-brass px-2 py-0.5 text-xs font-bold">
             {weapon.cadet} · T{weapon.tier}
           </span>
         </div>
@@ -430,7 +433,7 @@ const AccessoryCard = memo(function AccessoryCard({ entry, spoilerSafe }: Access
           />
           <SpoilerText text={entry.name} spoilerSafe={spoilerSafe} />
         </h2>
-        <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 text-xs font-bold">
+        <span className="t0-badge-brass px-2 py-0.5 text-xs font-bold">
           {entry.category}
         </span>
       </div>
@@ -463,10 +466,10 @@ const SpellCard = memo(function SpellCard({ spell, spoilerSafe }: SpellCardProps
           <SpoilerText text={spell.name} spoilerSafe={spoilerSafe} />
         </h3>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 text-xs font-bold">
+          <span className="t0-badge-steel px-2 py-0.5 text-xs font-bold">
             {spell.category}
           </span>
-          <span className="t0-badge-muted rounded-[2px] px-2 py-0.5 font-mono text-[11px]">
+          <span className="t0-badge-muted px-2 py-0.5 font-mono text-[11px]">
             {spell.archetype}
           </span>
         </div>
@@ -504,7 +507,7 @@ const ItemCard = memo(function ItemCard({
           <SpoilerText text={item.name} spoilerSafe={spoilerSafe} />
         </h3>
         <span
-          className={`rounded-[2px] px-2 py-0.5 text-xs font-bold ${ITEM_BADGE_CLASS[item.category]}`}
+          className={`px-2 py-0.5 text-xs font-bold ${ITEM_BADGE_CLASS[item.category]}`}
         >
           {item.category}
         </span>
@@ -596,10 +599,10 @@ const ShopCard = memo(function ShopCard({
             <SpoilerText text={shop.name} spoilerSafe={spoilerSafe} />
           </h3>
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="t0-badge-muted rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+            <span className="t0-badge-muted px-2 py-0.5 font-mono text-[11px] font-bold">
               {shop.stock.length} items
             </span>
-            <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 text-xs font-bold">
+            <span className="t0-badge-steel px-2 py-0.5 text-xs font-bold">
               <SpoilerText text={shop.region} spoilerSafe={spoilerSafe} />
             </span>
           </div>
@@ -975,10 +978,13 @@ export function ArsenalAndShopsView({
   return (
     <div className="space-y-5">
       <header className="t0-dossier t0-brass-rule p-4 sm:p-5">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
+          Dossier 05 // Rubrum Armory &amp; Supply
+        </p>
         <h1
           id="arsenal-heading"
           tabIndex={-1}
-          className="flex scroll-mt-36 items-center gap-2 font-codex text-2xl font-bold"
+          className="mt-1 flex scroll-mt-36 items-center gap-2 font-codex text-3xl font-bold"
         >
           <Swords className="h-6 w-6 shrink-0 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
           Arsenal, Magic &amp; Shops
@@ -989,7 +995,7 @@ export function ArsenalAndShopsView({
           routes, and look up every item, costume, enemy drop, and concrete Orience shop price.
         </p>
 
-        <div className="mt-4 space-y-2">
+        <div className="mt-4 space-y-2 border-t border-dashed border-[var(--border-dashed)] pt-3">
           <p className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold">
             <span>Playthrough 3 True Gilgamesh Ultimate Weapons</span>
             <span
@@ -999,11 +1005,11 @@ export function ArsenalAndShopsView({
               {ultWeaponsDone} / {CADET_WEAPON_PROFILES.length} claimed
             </span>
           </p>
-          <progress
-            value={(ultWeaponsDone / CADET_WEAPON_PROFILES.length) * 100}
-            max={100}
-            aria-label="Class Zero Ultimate Weapons progress"
-            className="t0-progress t0-progress-crimson block h-1.5 w-full"
+          <TacticalSortieMeter
+            value={ultWeaponsDone}
+            max={CADET_WEAPON_PROFILES.length}
+            segments={CADET_WEAPON_PROFILES.length}
+            ariaLabel="Class Zero Ultimate Weapons progress"
           />
         </div>
       </header>
@@ -1521,7 +1527,7 @@ export function ArsenalAndShopsView({
                         {entry.color} Phantoma
                       </h3>
                       <span
-                        className={`${PHANTOMA_BADGE_CLASS[entry.color]} rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold`}
+                        className={`${PHANTOMA_BADGE_CLASS[entry.color]} px-2 py-0.5 font-mono text-[11px] font-bold`}
                       >
                         {entry.mpRecovery}
                       </span>

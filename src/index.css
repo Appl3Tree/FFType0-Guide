@@ -1,96 +1,124 @@
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ==========================================================================
-   Final Fantasy Type-0 HD — Orience Military-Academy Crimson Codex Theme
-   Dark Default: Akademeia Command Obsidian + Vermilion Bird Crimson & Brass
-   Light Mode:   Dominion Rubrum Classified Archive Parchment + Ink & Crimson
-   Zero backdrop-filter on content panels (prevents native <select> occlusion).
+   Final Fantasy Type-0 HD — Orience Crimson Codex / Class Zero Military Dossier
+   Dark Default: Crimson Codex Night Ops (#0a0a0c carbon, #131317 gunmetal, #dc2626 vermilion)
+   Light Mode:   Akademeia Manila Field Dossier (#ede7d9 manila stock, #f9f6ef sheet, #b91c1c ink)
+   Zero border-radius (0px sharp dossiers), zero backdrop-filter, strict CSP.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Light Theme — Rubrum Classified Military Archive */
-  --bg-ground: #efe8da;
-  --bg-dossier: #f9f5ec;
-  --bg-elevated: #f3ecde;
-  --bg-inset: #e8dfcd;
-  --bg-rail: #e5dcc9;
-  --scrim: rgba(18, 14, 16, 0.62);
+  /* Light Theme — Akademeia Manila Field Dossier */
+  --bg-ground: #ede7d9;
+  --bg-dossier: #f9f6ef;
+  --bg-elevated: #f2ecdf;
+  --bg-inset: #e7e0cf;
+  --bg-rail: #e3dbc7;
+  --scrim: rgba(20, 20, 22, 0.68);
+  --grid-minor: rgba(20, 20, 22, 0.048);
+  --grid-major: rgba(185, 28, 28, 0.075);
+  --meter-slot: #d5cbb5;
 
-  --text-primary: #17151a;
-  --text-secondary: #3b353e;
-  --text-muted: #5a525e;
+  --text-primary: #141416;
+  --text-secondary: #34343a;
+  --text-muted: #525158;
 
-  --border-subtle: #c8bc9f;
-  --border-brass: #9e7425;
-  --border-control: #786a52; /* >= 3.6:1 non-text contrast against archive surfaces */
+  --border-subtle: #b4a890;
+  --border-dashed: #85785f;
+  --border-brass: #9a5806;
+  --border-control: #625949; /* >= 5.2:1 non-text border contrast on manila/briefing sheets */
+  --bracket-ink: #756a55;
 
-  /* Vermilion Bird Crimson (Primary Dominion Accent) */
-  --accent-crimson: #9f1b28;
-  --accent-crimson-strong: #85121d;
-  --accent-crimson-soft: #f6e0e3;
+  /* Vermilion Bird Crimson Stamp Ink */
+  --vermilion: #b91c1c;
+  --vermilion-hover: #991b1b;
+  --accent-crimson: #b91c1c;
+  --accent-crimson-strong: #991b1b;
+  --accent-crimson-soft: #f6e0df;
   --accent-crimson-ink: #ffffff;
 
-  /* Cadet Command Brass / Gold (Free Time, S-Rank, SPP) */
-  --accent-brass: #8a5e10;
-  --accent-brass-strong: #6e4806;
-  --accent-brass-soft: #f5ebd2;
+  /* Cadet Command Brass Ink */
+  --accent-brass: #9a5806;
+  --accent-brass-strong: #7c4404;
+  --accent-brass-soft: #f5e9ce;
   --accent-brass-ink: #ffffff;
 
-  /* Militesi / Lorican Tactical Steel (Bestiary, RTS, Airship) */
-  --accent-steel: #274f78;
-  --accent-steel-strong: #1c3d5e;
-  --accent-steel-soft: #dfeaf5;
+  /* Militesi / Lorican Tactical Steel Ink */
+  --accent-steel: #1e4b7a;
+  --accent-steel-strong: #173a5e;
+  --accent-steel-soft: #dde9f5;
 
-  /* Crystal / Phantoma Emerald (Cleared, Verified, Eidolon) */
-  --accent-crystal: #17694f;
-  --accent-crystal-strong: #0f523d;
-  --accent-crystal-soft: #d9efe7;
+  /* Crystal / Phantoma Emerald Ink */
+  --accent-crystal: #116448;
+  --accent-crystal-strong: #0c4d37;
+  --accent-crystal-soft: #d7ede5;
+
+  --focus-ring: #b91c1c;
 }
 
 .dark {
   color-scheme: dark;
 
-  /* Dark Default — Akademeia War Room Obsidian */
-  --bg-ground: #0c0d11;
-  --bg-dossier: #14161d;
-  --bg-elevated: #1b1e28;
-  --bg-inset: #101218;
-  --bg-rail: #11131a;
-  --scrim: rgba(5, 6, 9, 0.78);
+  /* Dark Default — Crimson Codex Night Ops */
+  --bg-ground: #0a0a0c;
+  --bg-dossier: #131317;
+  --bg-elevated: #1a1a20;
+  --bg-inset: #0e0e12;
+  --bg-rail: #0d0d10;
+  --scrim: rgba(4, 4, 6, 0.84);
+  --grid-minor: rgba(244, 241, 234, 0.028);
+  --grid-major: rgba(220, 38, 38, 0.07);
+  --meter-slot: #22232d;
 
-  --text-primary: #f2ece1;
-  --text-secondary: #c9c0b2;
-  --text-muted: #9b9286;
+  --text-primary: #f4f1ea;
+  --text-secondary: #cbc5b8;
+  --text-muted: #98938a;
 
-  --border-subtle: #2c3040;
-  --border-brass: #a87e30;
-  --border-control: #6e758d; /* >= 3.6:1 non-text contrast on dark surfaces */
+  --border-subtle: #383946;
+  --border-dashed: #57596b;
+  --border-brass: #b87a1a;
+  --border-control: #74788b; /* >= 4.0:1 non-text border contrast on dark sheets */
+  --bracket-ink: #64677a;
 
-  /* Vermilion Bird Crimson (opaque soft surface prevents nested alpha compounding; >= 6.4:1 AA) */
-  --accent-crimson: #d93848;
-  --accent-crimson-strong: #ff7582;
-  --accent-crimson-soft: #29151c;
+  /* Vermilion Bird Crimson (opaque soft surface prevents nested alpha compounding; >= 6.2:1 AA) */
+  --vermilion: #dc2626;
+  --vermilion-hover: #b91c1c;
+  --accent-crimson: #dc2626;
+  --accent-crimson-strong: #ff7373;
+  --accent-crimson-soft: #261114;
   --accent-crimson-ink: #ffffff;
 
   /* Cadet Command Brass */
-  --accent-brass: #d4a246;
-  --accent-brass-strong: #e8be6c;
-  --accent-brass-soft: rgba(212, 162, 70, 0.15);
-  --accent-brass-ink: #12100b;
+  --accent-brass: #d97706;
+  --accent-brass-strong: #f6b33c;
+  --accent-brass-soft: #24190c;
+  --accent-brass-ink: #0a0a0c;
 
   /* Tactical Steel */
-  --accent-steel: #689cd2;
-  --accent-steel-strong: #92bce6;
-  --accent-steel-soft: rgba(104, 156, 210, 0.16);
+  --accent-steel: #5b92cc;
+  --accent-steel-strong: #8ec0f2;
+  --accent-steel-soft: #101b29;
 
   /* Phantoma Emerald */
-  --accent-crystal: #3ab38a;
-  --accent-crystal-strong: #67d1ac;
-  --accent-crystal-soft: rgba(58, 179, 138, 0.16);
+  --accent-crystal: #2ea87e;
+  --accent-crystal-strong: #5ee0b3;
+  --accent-crystal-soft: #0e221c;
+
+  --focus-ring: #f6b33c;
 }
 
 @layer base {
@@ -110,8 +138,33 @@
   body {
     margin: 0;
     background-color: var(--bg-ground);
+    background-image:
+      linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px),
+      linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+    background-size:
+      24px 24px,
+      24px 24px,
+      96px 96px,
+      96px 96px;
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Enforce razor-sharp 0px military dossier geometry on interactive controls & blocks */
+  button,
+  input,
+  select,
+  textarea,
+  article,
+  section,
+  aside,
+  header,
+  footer,
+  kbd,
+  progress {
+    border-radius: 0 !important;
   }
 
   select option {
@@ -136,204 +189,345 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-brass);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 }
 
-/* Architectural Military Dossier Plates — sharp 2px beveled corners, engraved rules */
-.t0-dossier {
-  background-color: var(--bg-dossier);
-  border: 1px solid var(--border-subtle);
-  border-radius: 3px;
+@layer components {
+  /* ==========================================================================
+     Class Zero Sharp 0px Military Dossier Plates, Classification Bars & L-Brackets
+     ========================================================================== */
+  .t0-dossier {
+    background-color: var(--bg-dossier);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0 !important;
+    /* Top-left 4px vermilion classification bar + sharp tactical corner L-brackets */
+    background-image:
+      linear-gradient(var(--vermilion), var(--vermilion)),
+      linear-gradient(var(--bracket-ink), var(--bracket-ink)),
+      linear-gradient(var(--bracket-ink), var(--bracket-ink)),
+      linear-gradient(var(--bracket-ink), var(--bracket-ink)),
+      linear-gradient(var(--bracket-ink), var(--bracket-ink));
+    background-size:
+      44px 4px,
+      9px 1px,
+      1px 9px,
+      9px 1px,
+      1px 9px;
+    background-position:
+      0 0,
+      100% 0,
+      100% 0,
+      100% 100%,
+      100% 100%;
+    background-repeat: no-repeat;
+  }
+
+  /* Command Hero & Modal Dossier Header Rule — Full 3px Vermilion Bar + Brass Sub-Rule */
+  .t0-brass-rule {
+    border-top: 3px solid var(--vermilion);
+    box-shadow: inset 0 1px 0 var(--border-brass);
+    background-image:
+      linear-gradient(var(--vermilion), var(--vermilion)),
+      linear-gradient(var(--accent-brass), var(--accent-brass)),
+      linear-gradient(var(--accent-brass), var(--accent-brass)),
+      linear-gradient(var(--vermilion), var(--vermilion)),
+      linear-gradient(var(--vermilion), var(--vermilion));
+    background-size:
+      68px 4px,
+      12px 1px,
+      1px 12px,
+      12px 1px,
+      1px 12px;
+    background-position:
+      0 0,
+      100% 0,
+      100% 0,
+      0 100%,
+      0 100%;
+    background-repeat: no-repeat;
+  }
+
+  .t0-field-ground {
+    background-color: transparent;
+  }
+
+  .t0-inset {
+    background-color: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0 !important;
+  }
+
+  .t0-touch {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Controls — strict >= 44px touch target, 0px corners & AA border contrast */
+  .t0-control {
+    background-color: var(--bg-inset);
+    color: var(--text-primary);
+    border: 1px solid var(--border-control);
+    border-radius: 0 !important;
+    min-height: 44px;
+  }
+
+  .t0-control::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+
+  .t0-control:focus {
+    border-color: var(--vermilion);
+  }
+
+  /* Tactical Buttons — Razor-Sharp 0px Command Keys (high-contrast hover) */
+  .t0-btn-primary {
+    background-color: var(--vermilion);
+    color: var(--accent-crimson-ink);
+    border: 1.5px solid var(--vermilion);
+    border-radius: 0 !important;
+    font-family: 'Barlow Condensed', 'IBM Plex Sans', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .t0-btn-primary:hover:not(:disabled) {
+    background-color: var(--vermilion-hover);
+    border-color: var(--vermilion-hover);
+  }
+
+  .t0-btn-ghost {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-control);
+    border-radius: 0 !important;
+    transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+  }
+
+  .t0-btn-ghost:hover:not(:disabled) {
+    border-color: var(--vermilion);
+    color: var(--accent-crimson-strong);
+  }
+
+  .t0-btn-active {
+    background-color: var(--accent-crimson-soft);
+    color: var(--accent-crimson-strong);
+    border: 1.5px solid var(--vermilion);
+    border-radius: 0 !important;
+    font-weight: 700;
+  }
+
+  /* Stencil Hub Back-Link (← All Guides) */
+  .t0-hub-link {
+    background-color: var(--bg-inset);
+    color: var(--text-primary);
+    border: 1px solid var(--border-control);
+    border-left: 4px solid var(--vermilion);
+    border-radius: 0 !important;
+    font-family: 'Barlow Condensed', 'IBM Plex Sans', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .t0-hub-link:hover {
+    background-color: var(--accent-crimson-soft);
+    border-color: var(--vermilion);
+    color: var(--accent-crimson-strong);
+  }
+
+  .t0-hub-link:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Left-Docked Akademeia Command Rail Item (Barlow Condensed Military Stencil) */
+  .t0-rail-item {
+    border-left: 4px solid transparent;
+    border-radius: 0 !important;
+    color: var(--text-secondary);
+    font-family: 'Barlow Condensed', 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .t0-rail-item:hover {
+    background-color: var(--bg-elevated);
+    border-left-color: var(--border-brass);
+    color: var(--text-primary);
+  }
+
+  .t0-rail-item[aria-current='page'] {
+    background-color: var(--accent-crimson-soft);
+    border-left-color: var(--vermilion);
+    color: var(--accent-crimson-strong);
+    font-weight: 700;
+  }
+
+  /* ==========================================================================
+     Classified Rubber-Stamp & Stencil Classification Badges (0px, 1.5px border)
+     ========================================================================== */
+  .t0-badge-crimson,
+  .t0-badge-brass,
+  .t0-badge-steel,
+  .t0-badge-crystal,
+  .t0-badge-muted,
+  .t0-stamp-crimson,
+  .t0-stamp-brass,
+  .t0-stamp-steel,
+  .t0-stamp-crystal {
+    border-radius: 0 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    line-height: 1.2;
+  }
+
+  .t0-badge-crimson {
+    background-color: var(--accent-crimson-soft);
+    color: var(--accent-crimson-strong);
+    border: 1.5px solid var(--vermilion);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  .t0-badge-brass {
+    background-color: var(--accent-brass-soft);
+    color: var(--accent-brass-strong);
+    border: 1.5px solid var(--accent-brass);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  .t0-badge-steel {
+    background-color: var(--accent-steel-soft);
+    color: var(--accent-steel-strong);
+    border: 1.5px solid var(--accent-steel);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  .t0-badge-crystal {
+    background-color: var(--accent-crystal-soft);
+    color: var(--accent-crystal-strong);
+    border: 1.5px solid var(--accent-crystal);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  .t0-badge-muted {
+    background-color: var(--bg-inset);
+    color: var(--text-secondary);
+    border: 1.5px solid var(--border-control);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  /* High-Priority Classified Rubber-Stamp Tags (MISSABLE, FINIS, NG+ CODEX, S-RANK) */
+  .t0-stamp-crimson {
+    background-color: var(--accent-crimson-soft);
+    color: var(--accent-crimson-strong);
+    border: 1.5px solid var(--vermilion);
+    box-shadow: inset 0 0 0 1px var(--bg-dossier);
+    font-family: 'Barlow Condensed', 'IBM Plex Mono', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .t0-stamp-brass {
+    background-color: var(--accent-brass-soft);
+    color: var(--accent-brass-strong);
+    border: 1.5px solid var(--accent-brass);
+    box-shadow: inset 0 0 0 1px var(--bg-dossier);
+    font-family: 'Barlow Condensed', 'IBM Plex Mono', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .t0-stamp-steel {
+    background-color: var(--accent-steel-soft);
+    color: var(--accent-steel-strong);
+    border: 1.5px solid var(--accent-steel);
+    box-shadow: inset 0 0 0 1px var(--bg-dossier);
+    font-family: 'Barlow Condensed', 'IBM Plex Mono', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .t0-stamp-crystal {
+    background-color: var(--accent-crystal-soft);
+    color: var(--accent-crystal-strong);
+    border: 1.5px solid var(--accent-crystal);
+    box-shadow: inset 0 0 0 1px var(--bg-dossier);
+    font-family: 'Barlow Condensed', 'IBM Plex Mono', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  /* Tactical Callout Strips — Sharp 0px with 4px Left Classification Bar */
+  .t0-callout-crimson {
+    background-color: var(--accent-crimson-soft);
+    border-left: 4px solid var(--vermilion);
+    border-top: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0 !important;
+  }
+
+  .t0-callout-brass {
+    background-color: var(--accent-brass-soft);
+    border-left: 4px solid var(--accent-brass);
+    border-top: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0 !important;
+  }
+
+  .t0-callout-steel {
+    background-color: var(--accent-steel-soft);
+    border-left: 4px solid var(--accent-steel);
+    border-top: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0 !important;
+  }
+
+  .t0-callout-crystal {
+    background-color: var(--accent-crystal-soft);
+    border-left: 4px solid var(--accent-crystal);
+    border-top: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0 !important;
+  }
+
+  /* Zero-Inline-Style SVG Segmented Military Sortie Meter Housing */
+  .t0-meter-housing {
+    display: block;
+    background-color: var(--bg-inset);
+    border: 1px solid var(--border-control);
+    border-radius: 0 !important;
+    padding: 2px;
+    overflow: hidden;
+  }
+
+  .t0-meter-over {
+    border-color: var(--vermilion);
+    background-color: var(--accent-crimson-soft);
+  }
 }
 
-.t0-brass-rule {
-  border-top: 2px solid var(--accent-crimson);
-  box-shadow: inset 0 1px 0 var(--border-brass);
-}
-
-.t0-inset {
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
-  border-radius: 2px;
-}
-
-.t0-touch {
-  min-height: 44px;
-  min-width: 44px;
-}
-
-/* Controls — strict >= 44px touch target & AA non-text border contrast */
-.t0-control {
-  background-color: var(--bg-inset);
-  color: var(--text-primary);
-  border: 1px solid var(--border-control);
-  border-radius: 2px;
-  min-height: 44px;
-}
-
-.t0-control::placeholder {
-  color: var(--text-muted);
-  opacity: 1;
-}
-
-.t0-control:focus {
-  border-color: var(--accent-crimson);
-}
-
-/* Buttons */
-.t0-btn-primary {
-  background-color: var(--accent-crimson);
-  color: var(--accent-crimson-ink);
-  border: 1px solid var(--accent-crimson-strong);
-  border-radius: 2px;
-  font-weight: 700;
-  transition: filter 120ms ease, background-color 120ms ease;
-}
-
-.t0-btn-primary:hover:not(:disabled) {
-  filter: brightness(1.08);
-}
-
-.t0-btn-ghost {
-  background-color: var(--bg-elevated);
-  color: var(--text-primary);
-  border: 1px solid var(--border-control);
-  border-radius: 2px;
-  transition: border-color 120ms ease, background-color 120ms ease;
-}
-
-.t0-btn-ghost:hover:not(:disabled) {
-  border-color: var(--accent-crimson);
-}
-
-.t0-btn-active {
-  background-color: var(--accent-crimson-soft);
-  color: var(--accent-crimson-strong);
-  border: 1px solid var(--accent-crimson);
-  border-radius: 2px;
-  font-weight: 700;
-}
-
-/* Left-Docked Akademeia Command Rail Item */
-.t0-rail-item {
-  border-left: 3px solid transparent;
-  color: var(--text-secondary);
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
-}
-
-.t0-rail-item:hover {
-  background-color: var(--bg-elevated);
-  color: var(--text-primary);
-}
-
-.t0-rail-item[aria-current='page'] {
-  background-color: var(--accent-crimson-soft);
-  border-left-color: var(--accent-crimson);
-  color: var(--accent-crimson-strong);
-  font-weight: 700;
-}
-
-/* Classification Badges */
-.t0-badge-crimson {
-  background-color: var(--accent-crimson-soft);
-  color: var(--accent-crimson-strong);
-  border: 1px solid var(--accent-crimson);
-}
-
-.t0-badge-brass {
-  background-color: var(--accent-brass-soft);
-  color: var(--accent-brass-strong);
-  border: 1px solid var(--border-brass);
-}
-
-.t0-badge-steel {
-  background-color: var(--accent-steel-soft);
-  color: var(--accent-steel-strong);
-  border: 1px solid var(--accent-steel);
-}
-
-.t0-badge-crystal {
-  background-color: var(--accent-crystal-soft);
-  color: var(--accent-crystal-strong);
-  border: 1px solid var(--accent-crystal);
-}
-
-.t0-badge-muted {
-  background-color: var(--bg-inset);
-  color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
-}
-
-/* Tactical Callout Strips */
-.t0-callout-crimson {
-  background-color: var(--accent-crimson-soft);
-  border-left: 3px solid var(--accent-crimson);
-  border-top: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  border-radius: 2px;
-}
-
-.t0-callout-brass {
-  background-color: var(--accent-brass-soft);
-  border-left: 3px solid var(--accent-brass);
-  border-top: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  border-radius: 2px;
-}
-
-.t0-callout-steel {
-  background-color: var(--accent-steel-soft);
-  border-left: 3px solid var(--accent-steel);
-  border-top: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  border-radius: 2px;
-}
-
-.t0-callout-crystal {
-  background-color: var(--accent-crystal-soft);
-  border-left: 3px solid var(--accent-crystal);
-  border-top: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  border-radius: 2px;
-}
-
-/* CSP-Safe Native Progress Meters (Zero inline style attributes) */
-.t0-progress {
-  appearance: none;
-  -webkit-appearance: none;
-  border: none;
-  background-color: var(--bg-inset);
-  overflow: hidden;
-  border-radius: 1px;
-}
-
-.t0-progress::-webkit-progress-bar {
-  background-color: var(--bg-inset);
-}
-
-.t0-progress-crimson::-webkit-progress-value {
-  background-color: var(--accent-crimson);
-}
-.t0-progress-crimson::-moz-progress-bar {
-  background-color: var(--accent-crimson);
-}
-
-.t0-progress-brass::-webkit-progress-value {
-  background-color: var(--accent-brass);
-}
-.t0-progress-brass::-moz-progress-bar {
-  background-color: var(--accent-brass);
-}
-
-.t0-progress-crystal::-webkit-progress-value {
-  background-color: var(--accent-crystal);
-}
-.t0-progress-crystal::-moz-progress-bar {
-  background-color: var(--accent-crystal);
+@layer utilities {
+  /* Military Stencil Display Typography (Barlow Condensed) */
+  .font-codex {
+    font-family: 'Barlow Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+  }
 }

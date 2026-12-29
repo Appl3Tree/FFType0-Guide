@@ -11,6 +11,7 @@ import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
+import { TacticalSortieMeter } from '../ui/TacticalSortieMeter';
 import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
 import { BestiaryDossierBody } from './entryBodies';
 
@@ -94,7 +95,10 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
   return (
     <div className="space-y-5">
       <header className="t0-dossier t0-brass-rule p-4 sm:p-5">
-        <h1 id="bestiary-heading" tabIndex={-1} className="flex scroll-mt-36 items-center gap-2 font-codex text-2xl font-bold">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-steel-strong)]">
+          Dossier 04 // Rubicus Enemy Compendium
+        </p>
+        <h1 id="bestiary-heading" tabIndex={-1} className="mt-1 flex scroll-mt-36 items-center gap-2 font-codex text-3xl font-bold">
           <Skull className="h-6 w-6 shrink-0 text-[var(--accent-steel-strong)]" aria-hidden="true" />
           Rubicus Bestiary
         </h1>
@@ -102,18 +106,20 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
           Find enemies by name, location, or drop. Check a foe off once it appears in your Rubicus Enemy Compendium.
           Historical Personae are included for reference and do not count toward the compendium.
         </p>
-        <div className="mt-4 space-y-2">
+        <div className="mt-4 space-y-2 border-t border-dashed border-[var(--border-dashed)] pt-3">
           <p className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold">
             <span>Enemy Compendium</span>
             <span className="font-mono text-xs tabular-nums text-[var(--accent-crimson-strong)]" aria-live="polite">
               {summary.bestiaryDone} / {summary.bestiaryTotal} logged
             </span>
           </p>
-          <progress
-            value={(summary.bestiaryDone / summary.bestiaryTotal) * 100}
-            max={100}
-            aria-label="Rubicus Enemy Compendium progress"
-            className="t0-progress t0-progress-crimson block h-1.5 w-full"
+          <TacticalSortieMeter
+            value={summary.bestiaryDone}
+            max={summary.bestiaryTotal}
+            tone="crimson"
+            size="md"
+            segments={20}
+            ariaLabel="Rubicus Enemy Compendium progress"
           />
         </div>
       </header>
@@ -197,7 +203,7 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
                 <SpoilerRevealTitle safeText={entry.spoilerSafeName} realText={entry.name} />
               </h2>
               {entry.lookupOnly && (
-                <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 text-xs font-bold">
+                <span className="t0-badge-steel px-2 py-0.5 text-xs font-bold">
                   Lookup Only · Historical Personae
                 </span>
               )}
@@ -217,7 +223,7 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
         </div>
       )}
 
-      <section className="t0-dossier space-y-3 border-l-[3px] border-l-[var(--accent-steel)] p-3.5 sm:p-4">
+      <section className="t0-dossier space-y-3 border-l-[4px] border-l-[var(--accent-steel)] p-3.5 sm:p-4">
         <h2 className="flex items-center gap-2 font-codex text-lg font-bold">
           <Compass className="h-5 w-5 shrink-0 text-[var(--accent-steel-strong)]" aria-hidden="true" />
           Optional Dungeons Tactical Reference

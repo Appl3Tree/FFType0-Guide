@@ -57,26 +57,33 @@ export function FreeTimeClockBudgetSvg() {
           Playthrough 1 surplus.
         </desc>
 
-        {/* Outer dossier plate */}
+        {/* Outer dossier plate — razor-sharp 0px military dossier */}
         <rect
           x="14"
           y="14"
           width="1132"
           height="292"
-          rx="2"
           fill="var(--bg-dossier)"
           stroke="var(--border-subtle)"
+          strokeWidth="1.5"
+        />
+        <rect x="14" y="14" width="1132" height="3" fill="var(--vermilion)" />
+        {/* Tactical L-bracket corner ticks */}
+        <path
+          d="M14 28 V14 H28 M1132 14 H1146 V28 M14 292 V306 H28 M1132 306 H1146 V292"
+          stroke="var(--accent-brass)"
           strokeWidth="1.5"
         />
 
         {/* Header */}
         <text
           x="32"
-          y="37"
+          y="38"
           fill="var(--text-primary)"
-          fontSize="13"
+          fontFamily="'Barlow Condensed', 'IBM Plex Sans', sans-serif"
+          fontSize="16"
           fontWeight="700"
-          letterSpacing="0.06em"
+          letterSpacing="0.07em"
         >
           AKADEMEIA FREE TIME CLOCK &amp; CHAPTER ALLOCATION
         </text>
@@ -85,20 +92,21 @@ export function FreeTimeClockBudgetSvg() {
           y="37"
           textAnchor="end"
           fill="var(--text-muted)"
-          fontSize="11"
+          fontFamily="'IBM Plex Mono', monospace"
+          fontSize="10.5"
           fontWeight="600"
           letterSpacing="0.04em"
         >
-          1 DISPLAYED DAY = 12 USABLE HOURS · CAMPAIGN TOTAL: 446H
+          1 DISPLAYED DAY = 12 USABLE HOURS // CAMPAIGN TOTAL: 446H
         </text>
         <line
           x1="30"
           y1="47"
           x2="1130"
           y2="47"
-          stroke="var(--border-brass)"
+          stroke="var(--border-dashed)"
           strokeWidth="1"
-          strokeOpacity="0.65"
+          strokeDasharray="6 4"
         />
 
         {/* Row 1: Five Clock Cost Rule Chips */}
@@ -140,7 +148,6 @@ export function FreeTimeClockBudgetSvg() {
               y="58"
               width="210"
               height="48"
-              rx="2"
               fill="var(--bg-elevated)"
               stroke="var(--border-subtle)"
               strokeWidth="1.1"
@@ -150,7 +157,8 @@ export function FreeTimeClockBudgetSvg() {
               x={chip.x + 14}
               y="77"
               fill="var(--text-primary)"
-              fontSize="11"
+              fontFamily="'IBM Plex Mono', monospace"
+              fontSize="10.5"
               fontWeight="700"
               letterSpacing="0.03em"
             >
@@ -173,7 +181,6 @@ export function FreeTimeClockBudgetSvg() {
           y="118"
           width="1100"
           height="108"
-          rx="2"
           fill="var(--bg-inset)"
           stroke="var(--border-subtle)"
           strokeWidth="1.1"
@@ -183,8 +190,9 @@ export function FreeTimeClockBudgetSvg() {
           y1="190"
           x2="1114"
           y2="190"
-          stroke="var(--border-subtle)"
+          stroke="var(--border-dashed)"
           strokeWidth="1"
+          strokeDasharray="4 3"
         />
 
         {CHAPTER_BUDGETS.map((ch, idx) => {
@@ -206,7 +214,6 @@ export function FreeTimeClockBudgetSvg() {
                 y={barY}
                 width={barW}
                 height={barH}
-                rx="1.5"
                 fill={fill}
               />
               <text
@@ -214,6 +221,7 @@ export function FreeTimeClockBudgetSvg() {
                 y={barY - 5}
                 textAnchor="middle"
                 fill={ch.highlight ? 'var(--accent-crimson-strong)' : 'var(--text-primary)'}
+                fontFamily="'IBM Plex Mono', monospace"
                 fontSize="11"
                 fontWeight="700"
               >
@@ -224,6 +232,7 @@ export function FreeTimeClockBudgetSvg() {
                 y="205"
                 textAnchor="middle"
                 fill="var(--text-primary)"
+                fontFamily="'IBM Plex Mono', monospace"
                 fontSize="11"
                 fontWeight="700"
               >
@@ -242,27 +251,27 @@ export function FreeTimeClockBudgetSvg() {
           );
         })}
 
-        {/* Row 3: Chapter 7 Allocation Callout */}
+        {/* Row 3: Chapter 7 Segmented 14 × 12h Day-Block Allocation Callout */}
         <g>
           <rect
             x="30"
             y="238"
             width="1100"
             height="54"
-            rx="2"
             fill="var(--bg-elevated)"
             stroke="var(--border-subtle)"
             strokeWidth="1.2"
           />
-          <rect x="30" y="238" width="4" height="54" fill="var(--accent-crimson)" />
+          <rect x="30" y="238" width="4" height="54" fill="var(--vermilion)" />
 
           <text
             x="46"
             y="259"
             fill="var(--accent-crimson-strong)"
-            fontSize="11.5"
+            fontFamily="'Barlow Condensed', 'IBM Plex Sans', sans-serif"
+            fontSize="14"
             fontWeight="700"
-            letterSpacing="0.02em"
+            letterSpacing="0.05em"
           >
             CH. 7 BUDGET CRUNCH: 168H (96H + 72H) − 144H (12 TRIALS) = 24H PT1 SURPLUS
           </text>
@@ -270,50 +279,49 @@ export function FreeTimeClockBudgetSvg() {
             6 FT1-only trials · Kazusa/Emina at 2h–6h left · Skip PT2 trials (+144h).
           </text>
 
-          {/* Proportional 144h vs 24h bar */}
+          {/* Segmented 14 × 12h Tactical Sortie Block Bar (12 Crimson Trial Days + 2 Crystal Surplus Days) */}
           <rect
-            x="728"
-            y="254"
-            width="386"
-            height="22"
-            rx="2"
+            x="724"
+            y="249"
+            width="392"
+            height="32"
             fill="var(--bg-inset)"
-            stroke="var(--border-subtle)"
-            strokeWidth="1"
+            stroke="var(--border-control)"
+            strokeWidth="1.2"
           />
-          <rect
-            x="728"
-            y="254"
-            width="331"
-            height="22"
-            rx="1.5"
-            fill="var(--accent-crimson)"
-          />
+          {Array.from({ length: 14 }, (_, blockIdx) => {
+            const isTrial = blockIdx < 12;
+            const bx = 728 + blockIdx * 27.5;
+            return (
+              <rect
+                key={blockIdx}
+                x={bx}
+                y="253"
+                width="24.5"
+                height="24"
+                fill={isTrial ? 'var(--accent-crimson)' : 'var(--accent-crystal)'}
+              />
+            );
+          })}
           <text
-            x="893.5"
+            x="891"
             y="269"
             textAnchor="middle"
             fill="var(--accent-crimson-ink)"
-            fontSize="10.5"
+            fontFamily="'IBM Plex Mono', monospace"
+            fontSize="10"
             fontWeight="700"
-            letterSpacing="0.03em"
+            letterSpacing="0.04em"
           >
-            12 EXPERT TRIALS · 144H (85.7%)
+            12 × 12H TRIAL BLOCKS (144H)
           </text>
-          <rect
-            x="1059"
-            y="254"
-            width="55"
-            height="22"
-            rx="1.5"
-            fill="var(--accent-crystal)"
-          />
           <text
-            x="1086.5"
+            x="1086"
             y="269"
             textAnchor="middle"
-            fill="var(--accent-brass-ink)"
-            fontSize="10.5"
+            fill="var(--accent-crimson-ink)"
+            fontFamily="'IBM Plex Mono', monospace"
+            fontSize="10"
             fontWeight="700"
           >
             24H

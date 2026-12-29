@@ -163,15 +163,15 @@ export function CommandPalette({ open, onClose, onSelect }: CommandPaletteProps)
                     type="button"
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => handleChoose(item)}
-                    className={`t0-touch flex w-full items-center justify-between gap-3 rounded-[2px] border px-3 py-2.5 text-left transition-colors ${
+                    className={`t0-touch flex w-full items-center justify-between gap-3 border px-3 py-2.5 text-left transition-colors ${
                       active
-                        ? 'border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)]'
+                        ? 'border-[var(--vermilion)] border-l-[4px] bg-[var(--accent-crimson-soft)]'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] hover:border-[var(--accent-brass)]'
                     }`}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="t0-badge-brass rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide">
+                        <span className="t0-badge-brass px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide">
                           {item.kind}
                         </span>
                         <span className="truncate text-sm font-bold text-[var(--text-primary)]">

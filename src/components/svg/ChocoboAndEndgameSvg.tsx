@@ -53,26 +53,32 @@ export function ChocoboAndEndgameSvg() {
           </marker>
         </defs>
 
-        {/* Outer dossier plate */}
+        {/* Outer dossier plate — razor-sharp 0px military dossier */}
         <rect
           x="14"
           y="14"
           width="1132"
           height="282"
-          rx="2"
           fill="var(--bg-dossier)"
           stroke="var(--border-subtle)"
+          strokeWidth="1.5"
+        />
+        <rect x="14" y="14" width="1132" height="3" fill="var(--vermilion)" />
+        <path
+          d="M14 28 V14 H28 M1132 14 H1146 V28 M14 282 V296 H28 M1132 296 H1146 V282"
+          stroke="var(--accent-brass)"
           strokeWidth="1.5"
         />
 
         {/* Header */}
         <text
           x="32"
-          y="37"
+          y="38"
           fill="var(--text-primary)"
-          fontSize="13"
+          fontFamily="'Barlow Condensed', 'IBM Plex Sans', sans-serif"
+          fontSize="16"
           fontWeight="700"
-          letterSpacing="0.06em"
+          letterSpacing="0.07em"
         >
           MASTER CHOCOBO BREEDING &amp; ENDGAME UNLOCK SCHEMATIC
         </text>
@@ -81,20 +87,21 @@ export function ChocoboAndEndgameSvg() {
           y="37"
           textAnchor="end"
           fill="var(--text-muted)"
-          fontSize="11"
+          fontFamily="'IBM Plex Mono', monospace"
+          fontSize="10.5"
           fontWeight="600"
           letterSpacing="0.04em"
         >
-          CH. 2 FT3 RANCH · CH. 7 SETZER · TOWER LV. 128 · HD SOLO SPP
+          CH. 2 FT3 RANCH // CH. 7 SETZER // TOWER LV. 128 // HD SOLO SPP
         </text>
         <line
           x1="30"
           y1="47"
           x2="1130"
           y2="47"
-          stroke="var(--border-brass)"
+          stroke="var(--border-dashed)"
           strokeWidth="1"
-          strokeOpacity="0.65"
+          strokeDasharray="6 4"
         />
 
         {/* TOP BAND: Master Chocobo Chain */}
@@ -104,7 +111,6 @@ export function ChocoboAndEndgameSvg() {
             y="58"
             width="1100"
             height="84"
-            rx="2"
             fill="var(--bg-inset)"
             stroke="var(--border-subtle)"
             strokeWidth="1.1"
@@ -134,7 +140,6 @@ export function ChocoboAndEndgameSvg() {
             y="70"
             width="172"
             height="60"
-            rx="2"
             fill="var(--bg-elevated)"
             stroke="var(--border-control)"
             strokeWidth="1.2"
@@ -176,7 +181,6 @@ export function ChocoboAndEndgameSvg() {
             y="70"
             width="172"
             height="60"
-            rx="2"
             fill="var(--bg-elevated)"
             stroke="var(--accent-steel)"
             strokeWidth="1.3"
@@ -218,7 +222,6 @@ export function ChocoboAndEndgameSvg() {
             y="70"
             width="172"
             height="60"
-            rx="2"
             fill="var(--bg-elevated)"
             stroke="var(--accent-brass)"
             strokeWidth="1.3"
@@ -260,7 +263,6 @@ export function ChocoboAndEndgameSvg() {
             y="70"
             width="174"
             height="60"
-            rx="2"
             fill="var(--accent-crystal-soft)"
             stroke="var(--accent-crystal)"
             strokeWidth="1.5"
@@ -291,7 +293,6 @@ export function ChocoboAndEndgameSvg() {
             y="156"
             width="354"
             height="126"
-            rx="2"
             fill="var(--bg-elevated)"
             stroke="var(--border-subtle)"
             strokeWidth="1.2"
@@ -331,7 +332,6 @@ export function ChocoboAndEndgameSvg() {
             y="156"
             width="354"
             height="126"
-            rx="2"
             fill="var(--bg-elevated)"
             stroke="var(--border-subtle)"
             strokeWidth="1.2"
@@ -371,7 +371,6 @@ export function ChocoboAndEndgameSvg() {
             y="156"
             width="354"
             height="126"
-            rx="2"
             fill="var(--bg-elevated)"
             stroke="var(--border-subtle)"
             strokeWidth="1.2"
@@ -397,7 +396,6 @@ export function ChocoboAndEndgameSvg() {
             y="208"
             width="102"
             height="44"
-            rx="2"
             fill="var(--bg-inset)"
             stroke="var(--border-subtle)"
             strokeWidth="1"
@@ -424,10 +422,9 @@ export function ChocoboAndEndgameSvg() {
             y="208"
             width="102"
             height="44"
-            rx="2"
             fill="var(--bg-inset)"
             stroke="var(--accent-brass)"
-            strokeWidth="1.1"
+            strokeWidth="1.5"
           />
           <text x="961" y="226" textAnchor="middle" fill="var(--accent-brass)" fontSize="11" fontWeight="700">
             120,000
@@ -451,10 +448,9 @@ export function ChocoboAndEndgameSvg() {
             y="208"
             width="86"
             height="44"
-            rx="2"
             fill="var(--accent-crimson-soft)"
-            stroke="var(--accent-crimson)"
-            strokeWidth="1.2"
+            stroke="var(--vermilion)"
+            strokeWidth="1.5"
           />
           <text x="1073" y="226" textAnchor="middle" fill="var(--accent-crimson-strong)" fontSize="11" fontWeight="700">
             150,000

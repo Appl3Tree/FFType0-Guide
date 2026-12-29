@@ -33,10 +33,10 @@ export const T0Checkbox = memo(function T0Checkbox({
       />
       <span
         aria-hidden="true"
-        className={`pointer-events-none inline-flex h-6 w-6 items-center justify-center rounded-[2px] border-2 transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--accent-brass)] ${
+        className={`pointer-events-none inline-flex h-6 w-6 items-center justify-center border-2 transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--focus-ring)] ${
           checked
-            ? 'border-[var(--accent-crimson-strong)] bg-[var(--accent-crimson)] text-[var(--accent-crimson-ink)]'
-            : 'border-[var(--border-control)] bg-[var(--bg-inset)] text-transparent peer-hover:border-[var(--accent-crimson)]'
+            ? 'border-[var(--vermilion)] bg-[var(--vermilion)] text-[var(--accent-crimson-ink)]'
+            : 'border-[var(--border-control)] bg-[var(--bg-inset)] text-transparent peer-hover:border-[var(--vermilion)]'
         }`}
       >
         <Check className="h-3.5 w-3.5 stroke-[3]" />

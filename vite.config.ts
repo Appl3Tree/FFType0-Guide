@@ -15,14 +15,9 @@ export default defineConfig(({ mode }) => {
       (env.VITE_FIREBASE_APP_ID ?? '').trim() &&
       configuredSlug === EXPECTED_GUIDE_SLUG,
   );
-  const styleSrc =
-    mode === 'development'
-      ? "style-src 'self' 'unsafe-inline'"
-      : "style-src 'self'";
-
   const csp = isFirebaseConfigured
-    ? `default-src 'self'; script-src 'self' https://apis.google.com/js/api.js https://apis.google.com/_/scs/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; ${styleSrc}; img-src 'self'; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com ${safeAuthOrigin}; frame-src ${safeAuthOrigin} https://accounts.google.com https://www.google.com/recaptcha/; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';`
-    : `default-src 'self'; script-src 'self'; ${styleSrc}; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';`;
+    ? `default-src 'self'; script-src 'self' https://apis.google.com/js/api.js https://apis.google.com/_/scs/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com ${safeAuthOrigin}; frame-src ${safeAuthOrigin} https://accounts.google.com https://www.google.com/recaptcha/; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';`
+    : `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';`;
 
   return {
     plugins: [
@@ -38,6 +33,8 @@ export default defineConfig(({ mode }) => {
       },
     ],
     base: '/FFType0-Guide/',
+    // React Fast Refresh requires an inline bootstrap; keep the same strict CSP in dev.
+    server: { hmr: false },
     build: {
       outDir: 'dist',
       assetsInlineLimit: 0,

@@ -41,6 +41,7 @@ import { FreeTimeClockBudgetSvg } from '../svg/FreeTimeClockBudgetSvg';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
+import { FreeTimeBlockMeter, TacticalSortieMeter } from '../ui/TacticalSortieMeter';
 import {
   handleTabListKeyDown,
   scheduleAnchorFocus,
@@ -117,8 +118,8 @@ const PRIORITY_BADGE_CLASS: Record<
   FreeTimeBreakPlan['keyEvents'][number]['priority'],
   string
 > = {
-  'PT1 Mandatory': 't0-badge-crimson',
-  'NG+ Exclusive': 't0-badge-steel',
+  'PT1 Mandatory': 't0-stamp-crimson',
+  'NG+ Exclusive': 't0-stamp-steel',
   PT1: 't0-badge-brass',
   PT2: 't0-badge-muted',
 };
@@ -192,7 +193,7 @@ const SlotCounterRow = memo(function SlotCounterRow({
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-xs font-bold text-[var(--text-primary)]">{label}</span>
-          <span className="t0-badge-brass rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold">
+          <span className="t0-badge-brass px-1.5 py-0.5 font-mono text-[10px] font-bold">
             {hoursEach}h each
           </span>
         </div>
@@ -281,31 +282,21 @@ const FreeTimeSlotCalculator = memo(function FreeTimeSlotCalculator({
     });
   }, [selectedBreak.id]);
 
-  const plannedHours =
-    plan.trials * 12 + plan.worldExits * 6 + plan.npcEvents * 2 + plan.lectures * 2;
+  const trialsHours = plan.trials * 12;
+  const worldExitsHours = plan.worldExits * 6;
+  const npcEventsHours = plan.npcEvents * 2;
+  const lecturesHours = plan.lectures * 2;
+  const plannedHours = trialsHours + worldExitsHours + npcEventsHours + lecturesHours;
   const remainingHours = selectedBreak.usableHours - plannedHours;
   const overBudget = plannedHours > selectedBreak.usableHours;
   const overByHours = overBudget ? plannedHours - selectedBreak.usableHours : 0;
 
-  const progressMax = selectedBreak.usableHours > 0 ? selectedBreak.usableHours : 1;
-  const progressValue =
-    selectedBreak.usableHours > 0
-      ? Math.min(plannedHours, selectedBreak.usableHours)
-      : plannedHours > 0
-        ? 1
-        : 0;
   const progressPercent =
     selectedBreak.usableHours > 0
       ? Math.round((plannedHours / selectedBreak.usableHours) * 100)
       : plannedHours > 0
         ? 100
         : 0;
-
-  const progressBarTone = overBudget
-    ? 't0-progress-crimson'
-    : plannedHours > 0 && remainingHours === 0
-      ? 't0-progress-crystal'
-      : 't0-progress-brass';
 
   return (
     <section
@@ -430,11 +421,13 @@ const FreeTimeSlotCalculator = memo(function FreeTimeSlotCalculator({
             Tasks, Arena &amp; Ch. 8 Scenes = 0h
           </span>
         </div>
-        <progress
-          value={progressValue}
-          max={progressMax}
-          aria-label={`Planned hours for ${selectedBreak.label}: ${plannedHours} of ${selectedBreak.usableHours} usable hours`}
-          className={`t0-progress ${progressBarTone} block h-2 w-full`}
+        <FreeTimeBlockMeter
+          usableHours={selectedBreak.usableHours}
+          trialsHours={trialsHours}
+          worldExitsHours={worldExitsHours}
+          npcEventsHours={npcEventsHours}
+          lecturesHours={lecturesHours}
+          ariaLabel={`Planned hours for ${selectedBreak.label}: ${plannedHours} of ${selectedBreak.usableHours} usable hours`}
         />
       </div>
 
@@ -839,7 +832,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
               Dossier 02 · Akademeia Scheduling &amp; Field Orders
             </p>
-            <h1 className="mt-1 font-codex text-2xl font-bold tracking-wide text-[var(--text-primary)]">
+            <h1 className="mt-1 font-codex text-3xl font-bold text-[var(--text-primary)]">
               Free Time, Expert Trials &amp; Tasks
             </h1>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -858,7 +851,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
           </div>
         </div>
 
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-2.5 border-t border-dashed border-[var(--border-dashed)] pt-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="t0-inset space-y-1.5 p-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-[var(--text-primary)]">Expert Trials</span>
@@ -866,11 +859,11 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                 {summary.trialsDone}/{summary.trialsTotal}
               </span>
             </div>
-            <progress
+            <TacticalSortieMeter
               value={summary.trialsDone}
               max={summary.trialsTotal}
-              aria-label={`Expert Trials progress: ${summary.trialsDone} of ${summary.trialsTotal}`}
-              className="t0-progress t0-progress-crimson block h-1.5 w-full"
+              segments={20}
+              ariaLabel={`Expert Trials progress: ${summary.trialsDone} of ${summary.trialsTotal}`}
             />
           </div>
 
@@ -881,11 +874,12 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                 {summary.tasksDone}/{summary.tasksTotal}
               </span>
             </div>
-            <progress
+            <TacticalSortieMeter
               value={summary.tasksDone}
               max={summary.tasksTotal}
-              aria-label={`Tasks progress: ${summary.tasksDone} of ${summary.tasksTotal}`}
-              className="t0-progress t0-progress-brass block h-1.5 w-full"
+              tone="brass"
+              segments={16}
+              ariaLabel={`Tasks progress: ${summary.tasksDone} of ${summary.tasksTotal}`}
             />
           </div>
 
@@ -896,13 +890,14 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                 {summary.lecturesPt1Done + summary.lecturesNgDone}/{summary.lecturesTotal}
               </span>
             </div>
-            <progress
+            <TacticalSortieMeter
               value={summary.lecturesPt1Done + summary.lecturesNgDone}
               max={summary.lecturesTotal}
-              aria-label={`Moglin Lectures progress: ${
+              tone="crystal"
+              segments={16}
+              ariaLabel={`Moglin Lectures progress: ${
                 summary.lecturesPt1Done + summary.lecturesNgDone
               } of ${summary.lecturesTotal}`}
-              className="t0-progress t0-progress-crystal block h-1.5 w-full"
             />
           </div>
 
@@ -914,13 +909,13 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                 {summary.ch8ScenesTotal}
               </span>
             </div>
-            <progress
+            <TacticalSortieMeter
               value={summary.recruitsDone + summary.ch8ScenesDone}
               max={summary.recruitsTotal + summary.ch8ScenesTotal}
-              aria-label={`Recruits and Chapter 8 scenes progress: ${
+              segments={summary.recruitsTotal + summary.ch8ScenesTotal}
+              ariaLabel={`Recruits and Chapter 8 scenes progress: ${
                 summary.recruitsDone + summary.ch8ScenesDone
               } of ${summary.recruitsTotal + summary.ch8ScenesTotal}`}
-              className="t0-progress t0-progress-crimson block h-1.5 w-full"
             />
           </div>
         </div>
@@ -950,7 +945,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
               168h vs. 144h Expert Trials crunch.
             </p>
           </div>
-          <span className="t0-badge-brass inline-flex shrink-0 items-center gap-1 rounded-[2px] px-2.5 py-1 font-mono text-[11px] font-bold">
+          <span className="t0-badge-brass inline-flex shrink-0 items-center gap-1 px-2.5 py-1 font-mono text-[11px] font-bold">
             <span>{showClockDiagram ? 'Hide Schematic' : 'Show Schematic'}</span>
             {showClockDiagram ? (
               <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -962,7 +957,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
         {showClockDiagram && (
           <div
             id={clockDiagramPanelId}
-            className="border-t border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 sm:p-4"
+            className="border-t border-dashed border-[var(--border-dashed)] bg-[var(--bg-inset)] p-3 sm:p-4"
           >
             <FreeTimeClockBudgetSvg />
           </div>
@@ -1035,24 +1030,24 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                   <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                        <span className="t0-badge-crimson px-2 py-0.5 font-mono text-[11px] font-bold">
                           Ch. {plan.chapter}.{plan.breakNumber}
                         </span>
-                        <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                        <span className="t0-badge-brass px-2 py-0.5 font-mono text-[11px] font-bold">
                           {plan.inGameTimer} · {plan.usableHours}h usable
                         </span>
-                        <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 text-[11px] font-semibold">
+                        <span className="t0-badge-steel px-2 py-0.5 text-[11px] font-semibold">
                           {plan.location}
                         </span>
                         <span
-                          className={`rounded-[2px] px-2 py-0.5 text-[11px] font-semibold ${
+                          className={`px-2 py-0.5 text-[11px] font-semibold ${
                             plan.worldMapOpen ? 't0-badge-crystal' : 't0-badge-muted'
                           }`}
                         >
                           {plan.worldMapOpen ? 'World Map Open' : 'Local Only'}
                         </span>
                         {plan.trialsAvailable > 0 && (
-                          <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                          <span className="t0-badge-crimson px-2 py-0.5 font-mono text-[11px] font-bold">
                             {plan.trialsAvailable} Expert{' '}
                             {plan.trialsAvailable === 1 ? 'Trial' : 'Trials'} (
                             {plan.trialsAvailable * 12}h)
@@ -1112,7 +1107,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                       <div
                         tabIndex={0}
                         aria-label={`${plan.label} priority events table`}
-                        className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
+                        className="overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
                       >
                         <table className="w-full min-w-[600px] border-collapse text-left text-xs">
                           <thead>
@@ -1139,7 +1134,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                               <tr key={`${plan.id}-ev-${idx}`}>
                                 <td className="whitespace-nowrap px-3 py-2">
                                   <span
-                                    className={`inline-block rounded-[2px] px-2 py-0.5 font-mono text-[10px] font-bold ${PRIORITY_BADGE_CLASS[ev.priority]}`}
+                                    className={`inline-block px-2 py-0.5 font-mono text-[10px] font-bold ${PRIORITY_BADGE_CLASS[ev.priority]}`}
                                   >
                                     {ev.priority}
                                   </span>
@@ -1531,7 +1526,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
               {/* Prominent Crimson-Bordered 4 PT1-Mandatory Chapter 8 Rubicus Scenes */}
               <section
                 aria-labelledby="ch8-pt1-heading"
-                className="space-y-3.5 rounded-[3px] border-2 border-[var(--accent-crimson)] bg-[var(--bg-dossier)] p-4 sm:p-5"
+                className="t0-dossier t0-brass-rule space-y-3.5 border-2 border-[var(--vermilion)] p-4 sm:p-5"
               >
                 <div className="t0-callout-crimson flex items-start gap-3 p-3.5">
                   <ShieldAlert
@@ -1540,13 +1535,16 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                   />
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
+                      <span className="t0-stamp-crimson px-2 py-0.5 text-xs">
+                        Missable · PT1 Only
+                      </span>
                       <h3
                         id="ch8-pt1-heading"
-                        className="font-codex text-base font-bold text-[var(--accent-crimson-strong)]"
+                        className="font-codex text-lg font-bold text-[var(--accent-crimson-strong)]"
                       >
                         4 Playthrough 1 Mandatory Chapter 8 Rubicus Scenes (0h Each)
                       </h3>
-                      <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                      <span className="t0-badge-crimson px-2 py-0.5 text-[11px]">
                         {summary.ch8ScenesDone} / {summary.ch8ScenesTotal} Viewed
                       </span>
                     </div>
@@ -1582,13 +1580,13 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                         />
                         <div className="min-w-0 flex-1 space-y-1.5 text-xs">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-bold">
+                            <span className="t0-badge-crimson px-2 py-0.5 font-bold">
                               {scene.npc}
                             </span>
-                            <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 font-semibold">
+                            <span className="t0-badge-steel px-2 py-0.5 font-semibold">
                               {scene.location}
                             </span>
-                            <span className="t0-badge-muted rounded-[2px] px-2 py-0.5 font-mono">
+                            <span className="t0-badge-muted px-2 py-0.5 font-mono">
                               0h · PT1 Only
                             </span>
                           </div>
@@ -1634,7 +1632,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                       New Game+ Task (<em>The Power of Friendship</em> → Akatoki Amethyst).
                     </p>
                   </div>
-                  <span className="t0-badge-brass rounded-[2px] px-2.5 py-1 font-mono text-xs font-bold">
+                  <span className="t0-badge-brass px-2.5 py-1 font-mono text-xs font-bold">
                     {summary.recruitsDone} / {summary.recruitsTotal} Recruited
                   </span>
                 </div>
@@ -1715,10 +1713,10 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs font-bold">
-                    <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5">
+                    <span className="t0-badge-crimson px-2 py-0.5">
                       PT1 {summary.lecturesPt1Done}/30
                     </span>
-                    <span className="t0-badge-steel rounded-[2px] px-2 py-0.5">
+                    <span className="t0-badge-steel px-2 py-0.5">
                       NG+ {summary.lecturesNgDone}/30
                     </span>
                   </div>
@@ -1855,17 +1853,17 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                           <div className="min-w-0 flex-1 space-y-1 text-xs">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span
-                                className={`rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                                className={`px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                                   lec.playthrough === 'PT1' ? 't0-badge-crimson' : 't0-badge-steel'
                                 }`}
                               >
                                 {lec.playthrough}
                               </span>
-                              <span className="t0-badge-muted rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-semibold">
+                              <span className="t0-badge-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold">
                                 {lec.breakLabel}
                               </span>
                               {lec.isSpellUnlock && (
-                                <span className="t0-badge-brass rounded-[2px] px-1.5 py-0.5 text-[10px] font-bold">
+                                <span className="t0-badge-brass px-1.5 py-0.5 text-[10px] font-bold">
                                   Spell Unlock
                                 </span>
                               )}
@@ -1929,13 +1927,13 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                    <span className="t0-badge-crimson px-2 py-0.5 font-mono text-[11px] font-bold">
                       2h–6h Remaining Window
                     </span>
-                    <span className="t0-badge-steel rounded-[2px] px-2 py-0.5 text-[11px] font-semibold">
+                    <span className="t0-badge-steel px-2 py-0.5 text-[11px] font-semibold">
                       Armory → Crystarium Hidden Lab
                     </span>
-                    <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 text-[11px] font-semibold">
+                    <span className="t0-badge-brass px-2 py-0.5 text-[11px] font-semibold">
                       Required for Emina Sheerga
                     </span>
                   </div>
@@ -1967,7 +1965,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                 </div>
 
                 {/* Kazusa Part 1 */}
-                <div className="space-y-2.5 border-t border-[var(--border-subtle)] pt-3">
+                <div className="space-y-2.5 border-t border-dashed border-[var(--border-dashed)] pt-3">
                   <div>
                     <h4 className="font-codex text-sm font-bold text-[var(--accent-crimson-strong)]">
                       Part 1 — Chapters 2–5 Cadet Pairs (7 Scenes)
@@ -1988,7 +1986,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                   <div
                     tabIndex={0}
                     aria-label="Kazusa Part 1 cadet pair table"
-                    className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
+                    className="overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
                   >
                     <table className="w-full min-w-[480px] border-collapse text-left text-xs">
                       <thead>
@@ -2014,7 +2012,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                               {row.leaders}
                             </td>
                             <td className="px-3 py-2">
-                              <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-mono text-[10px] font-bold">
+                              <span className="t0-badge-crystal px-2 py-0.5 font-mono text-[10px] font-bold">
                                 Logged in Rubicus
                               </span>
                             </td>
@@ -2026,7 +2024,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                 </div>
 
                 {/* Kazusa Part 2 */}
-                <div className="space-y-2.5 border-t border-[var(--border-subtle)] pt-3">
+                <div className="space-y-2.5 border-t border-dashed border-[var(--border-dashed)] pt-3">
                   <div>
                     <h4 className="font-codex text-sm font-bold text-[var(--accent-crimson-strong)]">
                       Part 2 — Chapter 7 Cadet Pairs (8 Scenes Including Empty Hammering Scene)
@@ -2047,7 +2045,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                   <div
                     tabIndex={0}
                     aria-label="Kazusa Part 2 cadet pair table"
-                    className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
+                    className="overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
                   >
                     <table className="w-full min-w-[500px] border-collapse text-left text-xs">
                       <thead>
@@ -2077,11 +2075,11 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                             </td>
                             <td className="px-3 py-2">
                               {row.inRubicus ? (
-                                <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-mono text-[10px] font-bold">
+                                <span className="t0-badge-crystal px-2 py-0.5 font-mono text-[10px] font-bold">
                                   Logged in Rubicus
                                 </span>
                               ) : (
-                                <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[10px] font-bold">
+                                <span className="t0-badge-crimson px-2 py-0.5 font-mono text-[10px] font-bold">
                                   Required · Unlisted
                                 </span>
                               )}
@@ -2117,13 +2115,13 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="t0-badge-brass rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                    <span className="t0-badge-brass px-2 py-0.5 font-mono text-[11px] font-bold">
                       {EMINA_GUIDE.location} · 2h–6h Left
                     </span>
-                    <span className="t0-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                    <span className="t0-badge-crimson px-2 py-0.5 font-mono text-[11px] font-bold">
                       ID Answer: {EMINA_GUIDE.idCode}
                     </span>
-                    <span className="t0-badge-crystal rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+                    <span className="t0-badge-crystal px-2 py-0.5 font-mono text-[11px] font-bold">
                       Cheapest Route: {EMINA_GUIDE.cheapestRouteTotalGil.toLocaleString()} Gil
                     </span>
                   </div>
@@ -2221,7 +2219,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                   <div
                     tabIndex={0}
                     aria-label="Emina 8-gift cheapest shopping table"
-                    className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
+                    className="overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
                   >
                     <table className="w-full min-w-[600px] border-collapse text-left text-xs">
                       <thead>

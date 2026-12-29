@@ -64,26 +64,32 @@ export function MultiPlaythroughBranchSvg() {
           </marker>
         </defs>
 
-        {/* Outer dossier plate */}
+        {/* Outer dossier plate — razor-sharp 0px military dossier */}
         <rect
           x="14"
           y="14"
           width="1132"
           height="282"
-          rx="2"
           fill="var(--bg-dossier)"
           stroke="var(--border-subtle)"
+          strokeWidth="1.5"
+        />
+        <rect x="14" y="14" width="1132" height="3" fill="var(--vermilion)" />
+        <path
+          d="M14 28 V14 H28 M1132 14 H1146 V28 M14 282 V296 H28 M1132 296 H1146 V282"
+          stroke="var(--accent-brass)"
           strokeWidth="1.5"
         />
 
         {/* Header strip */}
         <text
           x="32"
-          y="37"
+          y="38"
           fill="var(--text-primary)"
-          fontSize="13"
+          fontFamily="'Barlow Condensed', 'IBM Plex Sans', sans-serif"
+          fontSize="16"
           fontWeight="700"
-          letterSpacing="0.06em"
+          letterSpacing="0.07em"
         >
           MULTI-PLAYTHROUGH CAMPAIGN &amp; CODE CRIMSON ROUTE
         </text>
@@ -92,20 +98,21 @@ export function MultiPlaythroughBranchSvg() {
           y="37"
           textAnchor="end"
           fill="var(--text-muted)"
-          fontSize="11"
+          fontFamily="'IBM Plex Mono', monospace"
+          fontSize="10.5"
           fontWeight="600"
           letterSpacing="0.04em"
         >
-          HD REMASTER · 13 PRIMARY + 6 CODE CRIMSON = 19 STORY RECORDS
+          HD REMASTER // 13 PRIMARY + 6 CODE CRIMSON = 19 STORY RECORDS
         </text>
         <line
           x1="30"
           y1="47"
           x2="1130"
           y2="47"
-          stroke="var(--border-brass)"
+          stroke="var(--border-dashed)"
           strokeWidth="1"
-          strokeOpacity="0.65"
+          strokeDasharray="6 4"
         />
 
         {/* CARD 1: PT1 Officer / Platinum */}
@@ -115,21 +122,19 @@ export function MultiPlaythroughBranchSvg() {
             y="60"
             width="330"
             height="154"
-            rx="2"
             fill="var(--bg-elevated)"
             stroke="var(--border-subtle)"
             strokeWidth="1.2"
           />
-          <rect x="30" y="60" width="330" height="4" fill="var(--accent-crimson)" />
+          <rect x="30" y="60" width="330" height="4" fill="var(--vermilion)" />
           <rect
             x="44"
             y="72"
             width="162"
             height="20"
-            rx="2"
             fill="var(--accent-crimson-soft)"
-            stroke="var(--accent-crimson)"
-            strokeWidth="1"
+            stroke="var(--vermilion)"
+            strokeWidth="1.5"
           />
           <text
             x="125"
@@ -202,7 +207,6 @@ export function MultiPlaythroughBranchSvg() {
             y="60"
             width="330"
             height="154"
-            rx="2"
             fill="var(--bg-elevated)"
             stroke="var(--border-subtle)"
             strokeWidth="1.2"
@@ -213,10 +217,9 @@ export function MultiPlaythroughBranchSvg() {
             y="72"
             width="186"
             height="20"
-            rx="2"
             fill="var(--accent-brass-soft)"
             stroke="var(--accent-brass)"
-            strokeWidth="1"
+            strokeWidth="1.5"
           />
           <text
             x="522"
@@ -289,7 +292,6 @@ export function MultiPlaythroughBranchSvg() {
             y="60"
             width="330"
             height="154"
-            rx="2"
             fill="var(--bg-elevated)"
             stroke="var(--border-subtle)"
             strokeWidth="1.2"
@@ -300,10 +302,9 @@ export function MultiPlaythroughBranchSvg() {
             y="72"
             width="184"
             height="20"
-            rx="2"
             fill="var(--accent-steel-soft)"
             stroke="var(--accent-steel)"
-            strokeWidth="1"
+            strokeWidth="1.5"
           />
           <text
             x="906"
@@ -344,7 +345,6 @@ export function MultiPlaythroughBranchSvg() {
             y="226"
             width="1100"
             height="56"
-            rx="2"
             fill="var(--bg-inset)"
             stroke="var(--border-subtle)"
             strokeWidth="1.2"
