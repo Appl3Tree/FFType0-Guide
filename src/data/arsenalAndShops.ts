@@ -4410,7 +4410,7 @@ export const ALTOCRYSTARIUM_SPELLS: SpellEntry[] = [
     name: 'Fire SHG',
     category: 'Fire',
     archetype: 'Shotgun (SHG)',
-    unlockMethod: 'Clear Chapter 2 mission The Cadets’ First Deployment (Officer).',
+    unlockMethod: 'Clear Chapter 1 Mission 0 — The Akademeia Liberation (Officer).',
   },
   {
     id: 'spell-04',

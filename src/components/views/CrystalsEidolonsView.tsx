@@ -27,6 +27,8 @@ import {
   LCIE_CRYSTAL_NOTE,
   SPP_RANK_LADDER,
   TOWER_OF_AGITO_FLOORS,
+  TOWER_OF_AGITO_LOADOUTS,
+  TOWER_OF_AGITO_PREPARATION,
 } from '../../data/collectiblesAndEndgame';
 import { getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
@@ -46,6 +48,8 @@ import {
   CrystalDossierBody,
   EidolonDossierBody,
   EndgameDossierBody,
+  TowerFloorTable,
+  TowerPreparationGrid,
 } from './entryBodies';
 
 type CollectiblesTab = 'crystals' | 'eidolons' | 'endgame' | 'systems';
@@ -923,9 +927,9 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                     <span>Tower of Agito — 6-Chamber Tactical Breakdown</span>
                   </h3>
                   <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                    Bring Lv. 99 cadets stocked with Anima Lanterns or Phoenix Pinions (Reraise)
-                    and upgraded Firaga BOM-II. You can save at the staircase Relic Terminals
-                    between chambers.
+                    Deploy one cadet at the entrance Relic Terminal, keep a Reraise item bound to
+                    your shortcut, and save at every stairwell Relic Terminal before opening the
+                    chest.
                   </p>
                 </div>
 
@@ -936,7 +940,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                       l&apos;Cie Tagisu&apos;s Crystal (#27)
                     </p>
                     <p className="mt-0.5 text-[var(--text-secondary)]">
-                      Collected at the staircase save point immediately between the Third Chamber
+                      Beside the Relic Terminal on Staircase 3 (Area 8), between the Third Chamber
                       (Glasya Labolas) and Fourth Chamber (Mushussu).
                     </p>
                   </div>
@@ -946,8 +950,8 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                       Darksoul Swarm (Task Spoil)
                     </p>
                     <p className="mt-0.5 text-[var(--text-secondary)]">
-                      Obtained inside the Tower (Chamber of Decision) — deliver 1× Darksoul Swarm to
-                      the Armory Guildmaster in Ch. 7 FT2 for <em>Slayer&apos;s Spoils VII</em> →{' '}
+                      Left chest in the Chamber of Decision (once per playthrough). Deliver to the
+                      Armory Guildmaster in Ch. 7 FT2 for <em>Slayer&apos;s Spoils VII</em> →{' '}
                       <strong>Soul of Thamasa</strong> (All Magic +100).
                     </p>
                   </div>
@@ -965,71 +969,11 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
                   </div>
                 </div>
 
-                {/* 6-Chamber Table */}
-                <div
-                  tabIndex={0}
-                  aria-label="Tower of Agito 6-chamber tactical table"
-                  className="overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
-                >
-                  <table className="w-full min-w-[720px] border-collapse text-left text-xs">
-                    <thead>
-                      <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                        <th scope="col" className="px-3 py-2">
-                          Chamber
-                        </th>
-                        <th scope="col" className="px-3 py-2">
-                          Enemies (Lv. 128)
-                        </th>
-                        <th scope="col" className="px-3 py-2">
-                          Spawn Ramp
-                        </th>
-                        <th scope="col" className="px-3 py-2">
-                          Safe Strategy
-                        </th>
-                        <th scope="col" className="px-3 py-2">
-                          Stairwell Chest &amp; Key Pickups
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[var(--border-subtle)]">
-                      {TOWER_OF_AGITO_FLOORS.map((floor) => (
-                        <tr
-                          key={floor.chamber}
-                          className={
-                            floor.keyPickup ? 'bg-[var(--accent-brass-soft)]' : undefined
-                          }
-                        >
-                          <td className="whitespace-nowrap px-3 py-2.5 font-mono font-bold text-[var(--text-primary)]">
-                            <div>Chamber {floor.chamber}</div>
-                            <div className="font-sans text-[11px] font-medium text-[var(--text-muted)]">
-                              {floor.name}
-                            </div>
-                          </td>
-                          <td className="px-3 py-2.5 font-semibold text-[var(--accent-crimson-strong)]">
-                            {floor.mandatoryEnemies}
-                            <div className="font-mono text-[10px] text-[var(--text-muted)]">
-                              Lv. {floor.enemyLevel}
-                            </div>
-                          </td>
-                          <td className="px-3 py-2.5 text-[var(--text-secondary)]">
-                            {floor.spawnNotes}
-                          </td>
-                          <td className="px-3 py-2.5 leading-relaxed text-[var(--text-primary)]">
-                            {floor.safeStrategy}
-                          </td>
-                          <td className="space-y-1.5 px-3 py-2.5 text-[var(--text-secondary)]">
-                            <div>{floor.stairwellChest}</div>
-                            {floor.keyPickup && (
-                              <span className="t0-badge-crystal inline-block px-2 py-0.5 font-semibold">
-                                Key Pickup: {floor.keyPickup}
-                              </span>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <TowerPreparationGrid
+                  prep={TOWER_OF_AGITO_PREPARATION}
+                  loadouts={TOWER_OF_AGITO_LOADOUTS}
+                />
+                <TowerFloorTable floors={TOWER_OF_AGITO_FLOORS} />
               </section>
             </>
           )}

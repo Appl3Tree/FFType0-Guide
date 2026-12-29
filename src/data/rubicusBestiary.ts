@@ -82,7 +82,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     variants: '2nd Lt. Mauritz',
     category: 'Militesi Infantry',
     locations:
-      'Militesi stronghold missions from Chapter 2 onward (The Capture of Togoreth Stronghold, The Infiltration of Iscah, Capturing the Imperial Capital).',
+      'Militesi stronghold missions from Chapter 2 onward (The Capture of Togoreth Stronghold, The Infiltration of Iscah).',
     affinities: 'Armored infantry profile; elemental spells and rear strikes bypass frontal suppression.',
     statusImmunities: 'Resistant to frontal flinching while braced.',
     sightWindow: 'Reliable Killsight and Breaksight openings right after sustained gunfire pauses.',
@@ -97,7 +97,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     name: 'RPG-155 Gunner',
     category: 'Militesi Infantry',
     locations:
-      'Militesi missions and garrisons (The Akademeia Liberation, The Capture of Togoreth Stronghold, Operation MA Demolition, Capturing the Imperial Capital).',
+      'Militesi missions and garrisons (The Akademeia Liberation, The Capture of Togoreth Stronghold, Operation MA Demolition).',
     affinities: 'Standard infantry profile; drops rapidly to quick ranged or elemental attacks.',
     statusImmunities: 'Vulnerable to Killsight, knockback, and stagger.',
     sightWindow: 'Long Killsight window while crouching to aim and fire the rocket launcher.',
@@ -111,7 +111,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     name: 'Shock Trooper',
     category: 'Militesi Infantry',
     locations:
-      'Mid-to-late Militesi missions (Operation MA Demolition, Escaping the Imperial Capital, The Clash on Big Bridge, Capturing the Imperial Capital).',
+      'Mid-to-late Militesi missions (Operation MA Demolition, Escaping the Imperial Capital, The Clash on Big Bridge).',
     affinities: 'Standard enhanced-infantry profile; weak to sustained crowd control and AoE magic.',
     statusImmunities: 'Vulnerable to Breaksight, Killsight, and Stun.',
     sightWindow: 'Flashes Breaksight/Killsight during close-quarters rush finishers.',
@@ -170,7 +170,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     name: 'Airborne Trooper',
     category: 'Militesi Infantry',
     locations:
-      'Mid-to-late Militesi operations (Operation MA Demolition, The Clash on Big Bridge, Capturing the Imperial Capital) and Setzer aerial encounters.',
+      'Mid-to-late Militesi operations (Operation MA Demolition, The Clash on Big Bridge) and Setzer aerial encounters.',
     affinities: 'Standard infantry profile; airborne positioning favors ranged cadets and magic.',
     statusImmunities: 'Vulnerable to Killsight and stagger that grounds them.',
     sightWindow: 'Opens Killsight while hovering to aim or diving toward the squad.',
@@ -246,7 +246,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     name: 'Striker Transport',
     category: 'Militesi Magitek Armor',
     locations:
-      'Militesi reinforcement and depot missions (The Cadets’ First Deployment, The Infiltration of Iscah, Operation MA Demolition, Capturing the Imperial Capital).',
+      'Militesi reinforcement and depot missions (The Cadets’ First Deployment, The Infiltration of Iscah, Operation MA Demolition).',
     affinities: 'Mechanized support unit; Lightning and AoE spells dismantle it quickly.',
     statusImmunities: 'Mechanical unit; immune to casual knockback.',
     sightWindow: 'Exposes Breaksight while deploying troops or turning.',
@@ -261,7 +261,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     variants: 'Maj. Odilon, Campini Squad',
     category: 'Militesi Magitek Armor',
     locations:
-      'Heavy Militesi missions (The Capture of Togoreth Stronghold, The Clash on Big Bridge — 2 Colossi SO unlocks Thunder MIS-II, Capturing the Imperial Capital) and Bazz approach.',
+      'Heavy Militesi missions (The Capture of Togoreth Stronghold, The Clash on Big Bridge — 2 Colossi SO unlocks Thunder MIS-II) and Bazz approach.',
     affinities: 'Heavy Magitek Armor; Lightning spells and Breaksight chains cut through high defense.',
     statusImmunities: 'Heavy mechanical frame; resists knockback and casual flinch.',
     sightWindow: 'Consistent Breaksight windows after wide slams and shoulder-cannon volleys.',
@@ -275,7 +275,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     name: 'Helldiver',
     category: 'Militesi Magitek Armor',
     locations:
-      'Aerial Militesi engagements (Operation MA Demolition, The Clash on Big Bridge, Capturing the Imperial Capital) and Setzer airspace.',
+      'Aerial Militesi engagements (Operation MA Demolition, The Clash on Big Bridge) and Setzer airspace.',
     affinities: 'Airborne Magitek craft; ranged cadets and Lightning spells deal decisive damage.',
     statusImmunities: 'Mechanical aircraft; cannot be tripped by ground-only melee.',
     sightWindow: 'Flashes Breaksight/Killsight during strafing runs and hovering missile locks.',
@@ -430,7 +430,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     name: 'Nomad',
     category: 'Militesi Magitek Armor',
     locations:
-      'Militesi field garrisons (The Infiltration of Iscah, Operation MA Demolition, Capturing the Imperial Capital).',
+      'Militesi field garrisons (The Infiltration of Iscah, Operation MA Demolition).',
     affinities: 'Armored turret/support vehicle; vulnerable to Lightning and ranged Breaksights.',
     statusImmunities: 'Mechanical resistance to knockback.',
     sightWindow: 'Exposes Breaksight between salvo volleys.',
@@ -444,7 +444,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     name: 'Mid-sized Carrier',
     category: 'Militesi Magitek Armor',
     locations:
-      'Militesi airfields and transport zones (The Akademeia Liberation, Escaping the Imperial Capital — Carrier SO unlocks Blizzard ROK-II, Capturing the Imperial Capital).',
+      'Militesi airfields and transport zones (The Akademeia Liberation, Escaping the Imperial Capital — Carrier SO unlocks Blizzard ROK-II).',
     affinities: 'Large mechanical transport; takes steady damage from Lightning and AoE magic.',
     statusImmunities: 'Heavy mechanical hull; immune to stagger and standard ailments.',
     sightWindow: 'Exposes Breaksight windows while deploying cargo or firing defense turrets.',

@@ -264,7 +264,7 @@ check(
 );
 
 // =========================================================================
-// 5. 28 Player Relevance Queries (Safe Mode)
+// 5. Player Relevance Queries (Safe Mode)
 // =========================================================================
 const relevanceQueries = [
   ['Setzer', 'collectibles', 'Setzer'],
@@ -309,6 +309,10 @@ const relevanceQueries = [
   ['Wrecked Balmung', 'arsenal', 'Wrecked Balmung'],
   ['MPV-B2 Trunk Key', 'arsenal', 'MPV-B2 Trunk Key'],
   ['Cetme', 'arsenal', 'Cetme'],
+  ['Fire SHG Megalixir', 'walkthrough', 'The Akademeia Liberation'],
+  ['Formation Charts', 'walkthrough', 'Escaping the Imperial Capital'],
+  ['red ruby', 'walkthrough', 'Final Dungeon Descent'],
+  ['Seven Avoid', 'collectibles', 'Conquer the Tower of Agito'],
 ];
 
 for (const [query, expectedView, expectedTitlePart] of relevanceQueries) {

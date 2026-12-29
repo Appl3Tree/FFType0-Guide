@@ -23,6 +23,11 @@ import {
 } from 'lucide-react';
 import { CAMPAIGN_WALKTHROUGH } from '../../data/campaignWalkthrough';
 import { CHAPTER_META } from '../../data/chapterMeta';
+import {
+  TOWER_OF_AGITO_FLOORS,
+  TOWER_OF_AGITO_LOADOUTS,
+  TOWER_OF_AGITO_PREPARATION,
+} from '../../data/collectiblesAndEndgame';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, safeTitle, scrollAndFocusElement } from '../../lib/spoiler';
 import { ALL_SCOPES, type ValidNoteKey } from '../../lib/storage';
@@ -67,6 +72,8 @@ import {
   EidolonDossierBody,
   EndgameDossierBody,
   TaskDossierBody,
+  TowerFloorTable,
+  TowerPreparationGrid,
   TrialDossierBody,
 } from './entryBodies';
 
@@ -158,8 +165,9 @@ function resolveLinkedEntries<T>(
 interface InlineDossierDisclosureProps {
   title: string;
   icon: ReactNode;
-  doneCount: number;
-  totalCount: number;
+  doneCount?: number;
+  totalCount?: number;
+  badgeText?: string;
   accent?: 'default' | 'crimson' | 'brass' | 'crystal';
   children: () => ReactNode;
 }
@@ -169,11 +177,14 @@ function InlineDossierDisclosure({
   icon,
   doneCount,
   totalCount,
+  badgeText,
   accent = 'default',
   children,
 }: InlineDossierDisclosureProps) {
   const [open, setOpen] = useState(false);
-  const allDone = totalCount > 0 && doneCount >= totalCount;
+  const hasCounts = doneCount !== undefined && totalCount !== undefined;
+  const allDone = hasCounts && totalCount > 0 && doneCount >= totalCount;
+  const pillText = badgeText ?? (hasCounts ? `${doneCount}/${totalCount}` : undefined);
 
   const wrapperClass =
     accent === 'crimson'
@@ -204,11 +215,13 @@ function InlineDossierDisclosure({
           <span className="truncate">{title}</span>
         </span>
         <span className="inline-flex shrink-0 items-center gap-2">
-          <span
-            className={`px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${countBadgeClass}`}
-          >
-            {doneCount}/{totalCount}
-          </span>
+          {pillText && (
+            <span
+              className={`px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${countBadgeClass}`}
+            >
+              {pillText}
+            </span>
+          )}
           {open ? (
             <ChevronDown className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
           ) : (
@@ -249,6 +262,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
 }: WalkthroughStepCardProps) {
   const kindMeta = STEP_KIND_META[step.kind];
   const safeStepTitle = safeTitle(step.title, step.spoilerSafeTitle, spoilerSafe);
+  const route = step.route;
 
   const linkedBestiary = useMemo<BestiaryEntry[]>(
     () => resolveLinkedEntries(step.linkedBestiaryIds, BESTIARY_BY_ID),
@@ -421,6 +435,90 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
         <SpoilerText text={step.summary} />
       </p>
 
+      {/* Inline S-Rank Thresholds & First-Clear Rewards */}
+      {step.sRank && (
+        <section className="t0-inset mt-3.5 space-y-2.5 p-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h4 className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
+              <Award className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>S-Rank · AAA Targets</span>
+            </h4>
+            <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+              <span className="t0-badge-brass px-2 py-0.5">
+                Time: {step.sRank.clearTime === 'Fixed' ? 'Fixed' : `≤ ${step.sRank.clearTime}`}
+              </span>
+              <span className="t0-badge-crystal px-2 py-0.5">
+                {step.kind === 'rts' ? 'Objectives' : 'Phantoma'}: {step.sRank.target > 0 ? `≥ ${step.sRank.target}` : 0}
+              </span>
+              <span className="t0-badge-crimson px-2 py-0.5">
+                Casualties: {step.sRank.casualties > 0 ? `≤ ${step.sRank.casualties}` : 0}
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-1.5 border-t border-dashed border-[var(--border-dashed)] pt-2">
+            <h5 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
+              First-Clear Rewards
+            </h5>
+            {step.sRank.commonUnlock && (
+              <p className="text-[var(--text-primary)]">
+                <span className="font-mono font-bold text-[var(--accent-crystal-strong)]">
+                  Any difficulty:{' '}
+                </span>
+                <SpoilerText text={step.sRank.commonUnlock} />
+              </p>
+            )}
+            {step.sRank.firstClear.map((row, idx) => (
+              <div key={idx} className="space-y-1">
+                {row.condition && (
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                    <SpoilerText text={row.condition} />
+                  </p>
+                )}
+                <dl className="grid gap-1.5 sm:grid-cols-3">
+                  <div>
+                    <dt className="font-mono text-[10px] uppercase text-[var(--text-muted)]">
+                      Officer
+                    </dt>
+                    <dd className="font-semibold text-[var(--accent-crystal-strong)]">
+                      <SpoilerText text={row.officer} />
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[10px] uppercase text-[var(--text-muted)]">
+                      Agito
+                    </dt>
+                    <dd className="font-medium text-[var(--text-primary)]">
+                      <SpoilerText text={row.agito} />
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[10px] uppercase text-[var(--text-muted)]">
+                      Finis
+                    </dt>
+                    <dd className="font-medium text-[var(--text-primary)]">
+                      <SpoilerText text={row.finis} />
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            ))}
+          </div>
+
+          {step.sRank.note && (
+            <p className="leading-relaxed text-[var(--text-secondary)]">
+              <SpoilerText text={step.sRank.note} />
+            </p>
+          )}
+          <p className="border-t border-dashed border-[var(--border-dashed)] pt-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
+            Where small-party bonuses apply, <em>Army of One</em> (1 cadet selected in a 14-slot
+            mission) allows two total grades below AAA (e.g., ACA or BAB). <em>A Lonely Battle</em>{' '}
+            (1–2 selected) allows one (e.g., BAA). Count the cadets selected at deployment, not
+            the ones you use. Finis has no such bonuses; aim for AAA.
+          </p>
+        </section>
+      )}
+
       {/* Numbered Tactical Objectives */}
       <div className="mt-4 space-y-2">
         <h4 className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
@@ -451,6 +549,66 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
             <span className="font-bold text-[var(--accent-steel-strong)]">Field Tactics: </span>
             <SpoilerText text={step.tactics} />
           </p>
+        </div>
+      )}
+
+      {/* Inline Room Walkthrough, Special Orders & Boss Windows */}
+      {route && (
+        <div className="mt-3.5">
+          <InlineDossierDisclosure
+            title={step.kind === 'finale' ? 'Final Boss Fight Guide' : route.some((entry) => entry.orders)
+              ? 'Room Route & Special Orders'
+              : 'Room Route & Tactics'}
+            icon={<Compass className="h-4 w-4 text-[var(--accent-crimson-strong)]" />}
+            badgeText={`${route.length} ${route.length === 1 ? 'section' : 'sections'}`}
+          >
+            {() => (
+              <ol className="space-y-2.5 text-xs">
+                {route.map((entry) => (
+                  <li
+                    key={entry.title}
+                    className={`space-y-1.5 p-3 ${
+                      entry.warning ? 't0-callout-crimson' : 't0-inset'
+                    }`}
+                  >
+                    <p className="font-codex text-sm font-bold text-[var(--text-primary)]">
+                      <SpoilerText text={entry.title} />
+                    </p>
+                    {entry.instructions && (
+                      <p className="leading-relaxed text-[var(--text-secondary)]">
+                        <SpoilerText text={entry.instructions} />
+                      </p>
+                    )}
+                    {entry.orders && (
+                      <ul className="space-y-1.5 border-t border-dashed border-[var(--border-dashed)] pt-2">
+                        {entry.orders.map((order) => (
+                          <li
+                            key={order.objective}
+                            className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-[var(--text-primary)]"
+                          >
+                            <span className="min-w-0 flex-1 basis-48">
+                              <span className="t0-badge-brass mr-1.5 px-1.5 py-0.5 font-mono text-[10px]">
+                                SO {order.time}
+                              </span>
+                              {order.effect && (
+                                <span className="t0-badge-steel mr-1.5 px-1.5 py-0.5 font-mono text-[10px]">
+                                  {order.effect}
+                                </span>
+                              )}
+                              <SpoilerText text={order.objective} />
+                            </span>
+                            <span className="t0-badge-crystal px-1.5 py-0.5 font-mono text-[10px]">
+                              Reward: <SpoilerText text={order.reward} />
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </InlineDossierDisclosure>
         </div>
       )}
 
@@ -854,6 +1012,15 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                           />
                         </p>
                         <EndgameDossierBody milestone={milestone} />
+                        {milestone.id === 'end-02' && (
+                          <div className="space-y-3 border-t border-dashed border-[var(--border-dashed)] pt-3">
+                            <TowerPreparationGrid
+                              prep={TOWER_OF_AGITO_PREPARATION}
+                              loadouts={TOWER_OF_AGITO_LOADOUTS}
+                            />
+                            <TowerFloorTable floors={TOWER_OF_AGITO_FLOORS} />
+                          </div>
+                        )}
                       </div>
                     </div>
                   );

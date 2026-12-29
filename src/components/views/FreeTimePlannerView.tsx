@@ -1069,6 +1069,18 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                     </button>
                   </div>
 
+                  {plan.warningBanner && (
+                    <div className="t0-callout-crimson flex items-start gap-2 p-2.5 text-xs leading-relaxed text-[var(--text-primary)]">
+                      <AlertTriangle
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
+                        aria-hidden="true"
+                      />
+                      <p className="font-medium">
+                        <SpoilerText text={plan.warningBanner} />
+                      </p>
+                    </div>
+                  )}
+
                   {/* PT1 vs PT2 Routing Bullets */}
                   <div className="grid gap-3 md:grid-cols-2">
                     <div className="t0-inset space-y-1.5 p-3">

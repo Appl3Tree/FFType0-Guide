@@ -42,7 +42,7 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     area: 'Keziah (Togoreth)',
     chapterGate: 'Ch. 3+',
     acquisition:
-      "Deliver all 10 of the Quaestor's sequential missives around town, then report back after the tenth delivery.",
+      'Take each missive from the Dominion Quaestor at the entrance; after each delivery, return to her for the next one. On the tenth, ask townspeople for a hint before approaching the last recipient; otherwise they won’t accept it. Report back after the final delivery.',
     notes: 'Leaving Keziah mid-sequence resets your delivery progress; finish all 10 in one visit.',
   },
   {
@@ -61,7 +61,7 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     area: 'Iscah (Rebuilt)',
     chapterGate: 'Ch. 7 (Rebuilt Iscah)',
     acquisition:
-      "Accept the mayor's stolen Jewel of Iscah quest, speak to Atra, inspect the nearby chocobo, and return the jewel to the mayor.",
+      'Talk to the mayor twice and follow the thief up the stairs. Return to the mayor and agree to help, question the child, then check in with the mayor again. Speak to Atra twice. Climb the stairs past the mayor, turn right to the Legionary’s chocobo, choose “Inspect,” and return the jewel. This also opens the Night Bazaar.',
     notes:
       'Requires rebuilding Iscah by completing Mayor Aoba\'s Chapter 3 Task "The People\'s Hero."',
   },
@@ -107,7 +107,7 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     area: 'Roshana (Roshana Province)',
     chapterGate: 'Ch. 7',
     acquisition:
-      'Complete Subaru\'s 15-Mandragora Task ("Do unto Others"), tell the soldier on the upper ramp to report in, then pick up the crystal revealed beneath her.',
+      'Complete Subaru’s “Do unto Others” (15 Mandragoras on the Roshana plains, not the forests). Speak to the Dominion Quaestor at the base of the ramp below Subaru. Go up the right ramp and turn right again; ask the Legionary to move and pick up the crystal where she stood.',
   },
   {
     id: 'crys-12',
@@ -116,9 +116,8 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     area: 'Rama (Roshana Province)',
     chapterGate: 'Ch. 7',
     acquisition:
-      'Complete Yukisato\'s entry Task ("Prevailing over Prejudice"), then solve the changing countersign five times to open the eastern gate and claim the crystal.',
-    notes:
-      'Wrong answers or leaving town reset the countersign; check the hint NPC near the entrance.',
+      'After Yukisato’s “Prevailing over Prejudice,” speak to the hint NPC immediately right of the town entrance. Tell the citizen at the gate the answer that matches the hint (e.g., “My niece took third place” means pick option 3). Give five correct countersigns in a row to open the east gate and collect the crystal.',
+    notes: 'The countersign changes when you re-enter, so check the hint every visit. If you get it wrong twice, leave and re-enter to try again.',
   },
   {
     id: 'crys-13',
@@ -137,7 +136,7 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     area: 'Shakara (Rilochy Province)',
     chapterGate: 'Ch. 7',
     acquisition:
-      'Complete the local Bomb Task ("Boom or Bust"), advance the woman\'s gemstone dialogue, and trade 20 Hi-Potions to the man on the opposite ramp.',
+      'Go up the left ramp and complete Ametsuchi’s “Boom or Bust.” On that same side, speak to the woman near the gate and choose “Oh, that sounds interesting” until she mentions a gemstone. Go up the right ramp and find the man on the right side of the platform; give him 20 Hi-Potions for the crystal.',
   },
   {
     id: 'crys-15',
@@ -146,7 +145,7 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     area: 'Rilochy (Rilochy Province)',
     chapterGate: 'Ch. 7',
     acquisition:
-      'Donate 100 Gil, exit and re-enter Rilochy, and repeat until you have donated 1,000 Gil total (10 donations).',
+      'Stand at the back of the line in front of the gate for about five seconds until it opens. Follow the corridor to the priestess and donate 100 Gil. Exit and re-enter for each new donation; ten visits (1,000 Gil total) earn the crystal.',
   },
   {
     id: 'crys-16',
@@ -155,7 +154,7 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     area: 'Amiter (Dragon Sanctuary)',
     chapterGate: 'Ch. 7 (Setzer + Fog)',
     acquisition:
-      'Complete Otokusa\'s 99 Lesser Lopros Task ("A Tonberry in Need"), return to Amiter during foggy weather, and speak with the Tonberry on the last/right ramp.',
+      'Complete and turn in Otokusa’s “A Tonberry in Need” (99 Lesser Lopros). Wait on the Dragon Sanctuary world map until fog rolls in, then re-enter Amiter and speak to the Tonberry on the last ramp to the right.',
     requiresSetzer: true,
     notes:
       'Dragon Sanctuary is airship-only; best finished in New Game+ due to Lv. 72 Lesser Lopros.',
@@ -196,7 +195,9 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     area: 'Bethnel Caverns (Meroë Region)',
     chapterGate: 'Ch. 5+ (High-Level Dungeon)',
     acquisition:
-      'Fight deep into Bethnel Caverns (Bed of Behemoths / deepest interior chamber) past Lv. 55+ Behemoths and Behemoth Kings to retrieve the crystal.',
+      'Do not stop at the Area 7 Waterfall Grotto weapon chests or Area 10 (Winding Beastpath). Push past the Lv. 55+ Behemoths and Behemoth Kings through Winding Beastpath and Cavern of Echoes (Area 11) into Bed of the Behemoths (Area 12), guarded by two Behemoth Kings, to collect the crystal.',
+    notes:
+      'Source discrepancy: Prima’s crystal index mislists this pickup as Area 10, whereas Prima’s own Optional Dungeons loot table and Gamer Guides place it in Area 12 (Bed of the Behemoths) past Winding Beastpath (Area 10) and Cavern of Echoes (Area 11).',
   },
   {
     id: 'crys-21',
@@ -263,7 +264,7 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     area: 'Tower of Agito (Eibon Region)',
     chapterGate: 'Ch. 7 / NG+ (Setzer, Lv. 128)',
     acquisition:
-      'Fly Setzer into the Tower of Agito, clear the first three 100-enemy chambers, and pick up the crystal at the staircase save point between the Third and Fourth Chambers.',
+      'Land Setzer at the Tower of Agito and clear the first three 100-enemy chambers. Pick up the crystal from the floor beside the Relic Terminal at the third staircase (Area 8), between the Glasya Labolas chamber and the Mushussu chamber.',
     requiresSetzer: true,
   },
   {
@@ -393,10 +394,10 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     number: 42,
     name: "Rem's",
     spoilerSafeName: "Final-Dungeon l'Cie Crystal A",
-    area: 'Pandæmonium (Ch. 8)',
+    area: 'Sanctuary of Descension · Area 34, Pandæmonium',
     chapterGate: 'Ch. 8 Final Dungeon',
     acquisition:
-      "Pick up from the center ground in Area 34 of Pandæmonium immediately after Cid's Crucibles.",
+      'Inspect the crystals on the left three times: two scenes play, then two ground pickups appear. Collect the first crystal before leaving Area 34.',
     spoiler: true,
     notes:
       'Final-dungeon pickup; persists into New Game+ and can also be collected on a later story cycle if missed.',
@@ -406,10 +407,10 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     number: 43,
     name: "Machina's",
     spoilerSafeName: "Final-Dungeon l'Cie Crystal B",
-    area: 'Pandæmonium (Ch. 8)',
+    area: 'Sanctuary of Descension · Area 34, Pandæmonium',
     chapterGate: 'Ch. 8 Final Dungeon',
     acquisition:
-      'Pick up in Area 34 of Pandæmonium directly alongside the first final-dungeon crystal.',
+      'Inspect the crystals on the left three times to reveal both ground pickups. Collect this crystal beside the first one before leaving Area 34.',
     spoiler: true,
     notes:
       'Final-dungeon pickup; persists into New Game+ and can also be collected on a later story cycle if missed.',
@@ -660,12 +661,10 @@ export const ENDGAME_MILESTONES: EndgameMilestoneEntry[] = [
     summary:
       "Orience's supreme endurance gauntlet in the Eibon Region. Every foe is locked at Lv. 128 on Agito difficulty across five 100-kill chambers leading to the Cosmic Malboro.",
     steps: [
-      'Fly Setzer into the Tower of Agito in Eibon Region (best tackled on NG+ with Lv. 99 cadets, Anima Lanterns or Phoenix Pinions for Reraise, and upgraded Firaga BOM-II).',
-      'Chamber 1 (100 Tonberries): Magic-cancel Firaga BOM-II point-blank to stunlock groups (up to 6 spawn after 40 kills) and harvest Anima Lanterns.',
-      'Chamber 2 (100 Coeurls): Keep distance as active spawns ramp from 2 to 4 and synchronize kills so respawns stay predictable.',
-      "Chamber 3 (100 Glasya Labolas): Charge elemental magic while moving rather than canceling into their fast lunges; collect Tagisu's Crystal at the staircase save point afterward.",
-      'Chamber 4 (100 Mushussu) & Chamber 5 (100 Behemoth Kings): Wake sleeping Mushussu with spells and dodge poison bubbles, then kite Behemoth Kings laterally while respecting their invulnerable tail spin.',
-      'Chamber 6 (Cosmic Malboro): Exploit its Fire weakness with ranged charged Firaga BOM-II while dodging Bad Breath, then claim the fixed first-clear Agito Insignia (1 per playthrough).',
+      'Land Setzer at the tower in Eibon. Deploy one solo cadet at the entrance Relic Terminal and give them a Reraise item on the shortcut. Use the loadouts and chamber route below.',
+      'After Chamber 3, pick up Tagisu’s Crystal at the third staircase (Area 8). Save before opening each staircase chest if you want to reroll its loot.',
+      'After Chamber 5, open the left chest in the Chamber of Decision for Darksoul Swarm (Slayer’s Spoils VII → Soul of Thamasa). Then choose to continue at the warp device.',
+      'Defeat Cosmic Malboro with fully charged Firaga BOM-II, then open its chest for the first-clear Agito Insignia (one per playthrough).',
     ],
   },
   {
@@ -776,6 +775,52 @@ export const ENDGAME_MILESTONES: EndgameMilestoneEntry[] = [
   },
 ];
 
+export const TOWER_OF_AGITO_PREPARATION = [
+  {
+    title: 'Solo deployment',
+    text: 'The tower is fixed at Lv. 128 on Agito regardless of your game difficulty. Assign only one cadet at the entrance Relic Terminal; AI companions die quickly. Save between chambers.',
+  },
+  {
+    title: 'SP Crystal and second accessory',
+    text: 'SP Crystal (120,000 lifetime SPP) grants Auto-Freecast, Protect, Regen, Trance and Aura, +100 ATK/DEF, +70 all magic, and +50% HP/MP. Pair it with Akatoki Amethyst (+100 all magic, Auto-Quick; Ch. 4 NG+ The Power of Friendship) or Soul of Thamasa (+100 all magic).',
+  },
+  {
+    title: 'Avoid or Cure',
+    text: 'Get Avoid from the Class First Moogle in the Fountain Courtyard at 10 hours of playtime. It helps between actions but won’t save you in the middle of a cast or attack. Fast-cast Cure instead heals nonlethal hits on floors 2–5.',
+  },
+  {
+    title: 'Always keep Reraise active',
+    text: 'Put Anima Lanterns or Phoenix Pinions on the item shortcut and reapply after each revival. Harvest the first-floor Tonberries to stock at least 30 Anima Lanterns before moving on. Rem’s Undying Wish is a short-lived backup; the Reraise spells require Guardian SP Class.',
+  },
+  {
+    title: 'Save before opening chests',
+    text: 'Stairway loot is rolled when the chest opens. Save at the Relic Terminal first, open the chest, and reload to reroll. Stair 4 can give Enchanted Badge; Stair 5 can give Grand Mage’s Badge. The final chest is fixed on the first clear per playthrough, then can roll Super Ribbon or Juggernaut Badge among other rewards.',
+  },
+];
+
+export const TOWER_OF_AGITO_LOADOUTS = [
+  {
+    cadet: 'Rem',
+    build: 'Lv. 90–99 · Fire BOM-II · Avoid or Cure · SP Crystal + Akatoki Amethyst or Soul of Thamasa',
+    tactics: 'Upgrade Fire BOM-II to Power 61+ and Cast Time 82+; Auto-Freecast lets you ignore MP cost. Cancel Rem’s first normal attack into point-blank Firaga BOM-II on Tonberries. A strong cast hits 3–4 times for around 6,000–7,000 damage per hit. Charge normally while moving on floors where cancelling puts you in danger. Use elemental finishing blows for rare Phantoma rather than Meteor or Ultima.',
+  },
+  {
+    cadet: 'Sice',
+    build: 'Dark Nebula or Black Hole · Fire BOM-II · Avoid · SP Crystal',
+    tactics: 'Build Malice and use area attacks when enemies bunch together, but move away before a fresh wave can surround you. Keep charging Fire BOM-II as a ranged option and for the final boss. Carry Reraise items as with Rem.',
+  },
+  {
+    cadet: 'Seven',
+    build: 'Elementalash · Fire BOM-II · Avoid · SP Crystal + Akatoki Amethyst or Soul of Thamasa',
+    tactics: 'Use the whipblade’s mid-range reach and wide swings to hit grouped enemies without hugging them. Back off to charge Fire BOM-II when the next wave spawns; use Firaga BOM-II at range on the last floor. Keep Reraise active even if Avoid is equipped.',
+  },
+  {
+    cadet: 'King',
+    build: 'Fast handgun attacks · Fire BOM-II · Avoid · SP Crystal',
+    tactics: 'Use repeated dodges to keep your distance on floors 2–5 and shoot the Killsight or Breaksight reticles when they open. Use Fire BOM-II for elemental finishes and charged Firaga BOM-II against Cosmic Malboro. Allow more time than with Rem.',
+  },
+];
+
 export interface TowerFloorEntry {
   chamber: number;
   name: string;
@@ -795,17 +840,17 @@ export const TOWER_OF_AGITO_FLOORS: TowerFloorEntry[] = [
     enemyLevel: 128,
     spawnNotes: 'Up to 4 active initially; ramps to 6 simultaneously after 40 kills.',
     safeStrategy:
-      'Keep Reraise active via Anima Lantern or Phoenix Pinion. Magic-cancel high-power elemental BOM-II (such as Firaga BOM-II) point-blank to stunlock and harvest fresh Anima Lanterns.',
-    stairwellChest: 'Ignis, Glacies, Fulgur, or Aegis Divinum',
+      'Cancel Rem’s first attack into Firaga BOM-II at point-blank range to stagger the whole group; this is safer than circling through their ranged attacks. Harvest for Violet Phantoma and stock at least 30 Anima Lanterns before moving on.',
+    stairwellChest: 'Ignis Divinum, Glacies Divinum, Fulgur Divinum, or Aegis Divinum',
   },
   {
     chamber: 2,
     name: 'Second Chamber',
     mandatoryEnemies: '100 Coeurls',
     enemyLevel: 128,
-    spawnNotes: 'Scales from 2 to 3 to 4 active at once.',
+    spawnNotes: '2 active initially, 3 from 30 kills, 4 from 60 kills.',
     safeStrategy:
-      'Never stand close to Coeurls; kite from range and group/synchronize kills so incoming respawns stay predictable.',
+      'Stay clear of the shockwave after they teleport. Circle and charge into the group. Don’t harvest a lone dead Coeurl until the others in its wave are down; harvest together to keep the next wave grouped.',
     stairwellChest: 'Regal Crown or Adamant Armlet',
   },
   {
@@ -815,9 +860,9 @@ export const TOWER_OF_AGITO_FLOORS: TowerFloorEntry[] = [
     enemyLevel: 128,
     spawnNotes: '1 active until 30 kills; 2 until 70 kills; 3 from 70 to 100.',
     safeStrategy:
-      'Charge elemental spells while staying mobile; avoid magic-canceling straight into their fast attacks.',
+      'Do not magic-cancel into their lunges. Run in circles, track their positions on the minimap, and release charged Firaga BOM-II into grouped enemies. Harvest Violet and Celadon Phantoma.',
     stairwellChest: 'Growth Egg or Assault Targe',
-    keyPickup: "Tagisu's Crystal at the staircase save point between Chambers 3 and 4",
+    keyPickup: 'Tagisu’s Crystal beside the Relic Terminal on Staircase 3 (Area 8)',
   },
   {
     chamber: 4,
@@ -826,7 +871,7 @@ export const TOWER_OF_AGITO_FLOORS: TowerFloorEntry[] = [
     enemyLevel: 128,
     spawnNotes: '1 active until 30 kills; 2 until 70 kills; 3 to 100.',
     safeStrategy:
-      'Mushussu spawn asleep—wake them with a charged spell, evade poisonous bubbles, and burst them down before their low-HP frenzy.',
+      'They spawn asleep. Against 1 or 3 Mushussu, release one Firaga BOM-II and immediately run straight back to escape the wake-up poison bubbles, which can one-shot even through damage reduction. Against 2, the longer wake delay allows a second, magic-cancelled cast before retreating. Dodge the next volley, then finish the wave (about three strong casts total).',
     stairwellChest: 'Gold Hairpin or Enchanted Badge',
   },
   {
@@ -836,7 +881,7 @@ export const TOWER_OF_AGITO_FLOORS: TowerFloorEntry[] = [
     enemyLevel: 128,
     spawnNotes: '1 active until 50 kills; 2 active from 50 to 100.',
     safeStrategy:
-      'Finish with elemental magic to preserve high-tier Phantoma drops (Indigo/Ivory). Dodge charges laterally and stay clear of the invulnerable tail spin.',
+      'Charge while circling and watch the minimap instead of trying to magic-cancel. Dodge their two-hit charge sideways and wait out the invulnerable tail spin. Finish with an elemental spell rather than Meteor or Ultima so Behemoth Kings can drop Indigo Phantoma.',
     stairwellChest: "Blessed Armlet or Grand Mage's Badge",
   },
   {
@@ -844,12 +889,12 @@ export const TOWER_OF_AGITO_FLOORS: TowerFloorEntry[] = [
     name: 'Sixth Chamber (Chamber of Ruin)',
     mandatoryEnemies: '1 Cosmic Malboro',
     enemyLevel: 128,
-    spawnNotes: 'Final boss encounter.',
+    spawnNotes: 'One boss after the Chamber of Decision.',
     safeStrategy:
-      'Weak to Fire (2x). Spam charged Firaga BOM-II from safe distance, punish Bad Breath windups with Breaksight, and evade poison bubbles.',
+      'Back away as soon as you warp in. Stay out of tentacle and Bad Breath range and release fully charged Firaga BOM-II (×2 Fire weakness). Fire and Fira BOM-II may not reach. Dodge the poison bubbles between casts.',
     stairwellChest:
-      'First clear per playthrough: fixed Agito Insignia. Repeat clears roll Grand Bangle, Mog\'s Lucky Charm, Soul of Thamasa, Juggernaut Badge, Ribbon, Adamant Armlet, Regal Crown, or Super Ribbon.',
-    keyPickup: 'Agito Insignia (fixed first-clear chest, 1 per playthrough)',
+      'First clear per playthrough: Agito Insignia (half damage taken, 4× EXP, Status Ward, Weatherproof and Auto-Protect/Regen/Aura/Trance/Quick/Freecast). Repeat clears roll Grand Bangle, Mog’s Lucky Charm, Soul of Thamasa, Juggernaut Badge, Ribbon, Adamant Armlet, Regal Crown, or Super Ribbon.',
+    keyPickup: 'Before the boss warp, open the left chest in the Chamber of Decision for Darksoul Swarm (once per playthrough). Turn it in for Slayer’s Spoils VII (Ch. 7 FT2) for Soul of Thamasa.',
   },
 ];
 
@@ -1013,8 +1058,7 @@ export const KNOWING_TAG_GUIDE: KnowingTagGuide = {
     },
   ],
   repeatableFarmRoutes: [
-    'Replay Mission 0 / The Akademeia Liberation: open the first gate, clear the enemies, turn right to the glowing tag beside the fallen body, then finish and replay.',
-    'Replay The Capture of Togoreth Stronghold via Title Screen -> Missions to sweep multiple early glowing tag spawns quickly.',
+    'Replay The Capture of Togoreth Stronghold via Title Screen → Missions to sweep multiple glowing tag spawns quickly.',
   ],
   rewardTiers: [
     { quantity: '1–9', reward: 'Potion' },

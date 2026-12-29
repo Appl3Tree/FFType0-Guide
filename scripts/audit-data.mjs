@@ -350,6 +350,20 @@ for (let i = 0; i < steps.length; i += 1) {
   }
 }
 
+const rankedMissions = steps.filter((s) => ['mission', 'rts', 'code-crimson'].includes(s.kind));
+for (const step of rankedMissions) {
+  const rank = step.sRank;
+  check(
+    rank &&
+      /^(?:\d{2}:[0-5]\d|Fixed)$/.test(rank.clearTime) &&
+      Number.isInteger(rank.target) && rank.target >= 0 &&
+      Number.isInteger(rank.casualties) && rank.casualties >= 0 &&
+      rank.firstClear.length > 0 &&
+      rank.firstClear.every(({ officer, agito, finis }) => officer && agito && finis),
+    `${step.title}: missing S-Rank thresholds or first-clear rewards`,
+  );
+}
+
 // =========================================================================
 // 3. Free Time Breaks (12), Trials (20), Tasks (77), Lectures (60), Recruits (5), Ch. 8 Scenes (4)
 // =========================================================================
@@ -1028,6 +1042,10 @@ const forbiddenJargon = [
 ];
 
 const indexHtmlRaw = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+check(
+  !/\bstyle\s*=/i.test(indexHtmlRaw),
+  "index.html: forbidden inline style attribute violates strict style-src 'self' CSP",
+);
 check(
   !staleCrystal44Pattern.test(indexHtmlRaw),
   'index.html: stale 44-crystal reference detected (verified count is 43)',

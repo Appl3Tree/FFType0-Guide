@@ -78,6 +78,32 @@ export interface ChapterMeta {
   summary: string;
 }
 
+export interface MissionRankProfile {
+  clearTime: string; // MM:SS or Fixed
+  target: number; // Minimum Phantoma, or completed objectives for RTS sorties
+  casualties: number; // Maximum for an A sub-rank
+  firstClear: readonly {
+    condition?: string;
+    officer: string;
+    agito: string;
+    finis: string;
+  }[];
+  commonUnlock?: string;
+  note?: string;
+}
+
+export interface WalkthroughRouteEntry {
+  title: string;
+  instructions?: string;
+  warning?: boolean;
+  orders?: readonly {
+    objective: string;
+    time: string;
+    effect?: string;
+    reward: string;
+  }[];
+}
+
 export interface WalkthroughStep {
   id: string; // step-01..step-32
   chapter: number;
@@ -93,6 +119,8 @@ export interface WalkthroughStep {
   objectives: string[];
   tactics?: string;
   warningBanner?: string;
+  sRank?: MissionRankProfile;
+  route?: readonly WalkthroughRouteEntry[];
   linkedTrialIds?: string[];
   linkedTaskIds?: string[];
   linkedLectureIds?: string[];
@@ -115,6 +143,7 @@ export interface FreeTimeBreakPlan {
   location: string;
   worldMapOpen: boolean;
   trialsAvailable: number;
+  warningBanner?: string;
   pt1Recommendations: string[];
   pt2Recommendations: string[];
   keyEvents: {

@@ -89,13 +89,13 @@ export const FREE_TIME_BREAKS: FreeTimeBreakPlan[] = [
     worldMapOpen: false,
     trialsAvailable: 0,
     pt1Recommendations: [
-      'Only 12h are available for 15 Playthrough 1 events + 2 Moglin lectures — you cannot clear everything on Playthrough 1.',
-      'Prioritize Carla in the Ready Room (Pretty Pelt lets you skip Corsi Cave for Slayer\'s Spoils) and both PT1 Moglin lectures (FGHT-100, DFMG-100).',
-      'Once at 6h remaining or less, trigger Emina on the Terrace and Kazusa twice in the Armory to open both long chains.',
+      '12h → 6h: Take both Moglin lectures (FGHT-100 and DFMG-100) and meet Carla in the Ready Room. Keep her Pretty Pelt for Slayer\'s Spoils.',
+      '6h → 2h: Go to Kazusa in the Armory at exactly 6h, then again at 4h. Answer “Of course!” the second time to unlock his lab behind the left bookshelf in the Crystarium.',
+      '2h → Mission Day: Start Emina’s quest on the Terrace. All six slots are now spoken for; spending 2h on Azuma or any other extra scene first leaves too little time for both quest lines.',
     ],
     pt2Recommendations: [
       'Use Auric Hourglasses (3 awarded on first clear) if needed to grab both NG+ exclusive events: Queen in the Back Garden (Lucid Lenses) and Rem in the Fountain Courtyard.',
-      'Take both upgraded NG+ lectures (ATTK-100 for +3 Attack, DFMG-301 for +2 Defense Magic) and clean up remaining >6h Terrace events.',
+      'Take both upgraded NG+ lectures (ATTK-100 for +3 Attack, DFMG-301 for +2 Defense Magic) and clean up events such as Azuma and Tokito. Tokito needs more than 6h on the clock; exactly 6h is too late.',
     ],
     keyEvents: [
       {
@@ -110,19 +110,19 @@ export const FREE_TIME_BREAKS: FreeTimeBreakPlan[] = [
         location: 'Fountain Courtyard',
         window: 'Any',
         reward: 'Elixir + Azuma support unit in Operation Reconquista',
-        priority: 'PT1',
+        priority: 'PT2',
       },
       {
-        npc: 'Emina & Kazusa (×2)',
-        location: 'Terrace / Armory',
-        window: '2h–6h remaining in day',
-        reward: 'Starts Emina & Kazusa chains (2× Ether from Kazusa)',
+        npc: 'Kazusa (×2), then Emina',
+        location: 'Armory → Terrace',
+        window: 'Kazusa at 6h and 4h; Emina at 2h',
+        reward: 'Starts both chains (2× Ether from Kazusa)',
         priority: 'PT1',
       },
       {
         npc: 'Rem & Machina / Tokito',
         location: 'Terrace',
-        window: '>6h remaining in day',
+        window: 'Tokito: >6h remaining (not at 6h)',
         reward: 'Mega-Potion / Hi-Potion',
         priority: 'PT2',
       },
@@ -295,14 +295,15 @@ export const FREE_TIME_BREAKS: FreeTimeBreakPlan[] = [
     location: 'Ingram (Hotel Armada & Districts 0709–0714)',
     worldMapOpen: false,
     trialsAvailable: 0,
+    warningBanner: 'Watch Trey, Sice and Rem BEFORE speaking to the NPC who lets you leave the VIP Suite. The three scenes are permanently unavailable for this playthrough once you leave the suite.',
     pt1Recommendations: [
-      'Ingram holds 12 exclamation events (24h total) inside a 12h clock — view half in Playthrough 1 and the other half in Playthrough 2.',
-      'Speak with Aria in Hotel Armada while carrying the Glass Pendant from Ch. 3 FT1 to earn Aria\'s Amulet.',
+      'Spend the first 6h on the three VIP Suite scenes. Outside the suite, watch Aria at Hotel Armada, Piett in District 0709 and Cater in District 0711 for the remaining 6h.',
+      'After Aria’s scene, open her shop and speak with her again while carrying the Glass Pendant from Ch. 3 FT1 to earn Aria\'s Amulet.',
       'Skip both District 0714 Ingram Tasks until Playthrough 2 (The Power of Friendship requires all 5 recruits from a prior run; Flex for Her Majesty needs 255 Attack).',
     ],
     pt2Recommendations: [
       'Turn in Lady Celestia\'s Task The Power of Friendship immediately for the unique Akatoki Amethyst (All Magic +100, Auto-Quick).',
-      'Turn in Clemente\'s Flex for Her Majesty (255 Attack on one cadet, e.g., Lv. 99 Jack with Hagakure/SP Crystal) for Draconic Gemstone, and view the remaining 6 Ingram events.',
+      'Turn in Clemente\'s Flex for Her Majesty (255 Attack on one cadet, e.g., Lv. 99 Jack with Hagakure/SP Crystal) for Draconic Gemstone. Check the VIP Suite before leaving, then use the clock for the six unseen city events; repeats cost 0h.',
     ],
     keyEvents: [
       {
@@ -313,11 +314,32 @@ export const FREE_TIME_BREAKS: FreeTimeBreakPlan[] = [
         priority: 'PT1',
       },
       {
-        npc: 'Ingram Hotel & District Events (12 total)',
-        location: 'VIP Suite, Districts 0709 / 0711 / 0714',
-        window: 'Any (split 6 in PT1 + 6 in PT2)',
-        reward: 'Rubicus scenes & consumables',
+        npc: 'Trey / Sice / Rem',
+        location: 'VIP Suite',
+        window: 'Before speaking to the exit NPC (6h total on first viewing)',
+        reward: 'X-Potion / Hi-Potion / Elixir + Rubicus scenes',
         priority: 'PT1',
+      },
+      {
+        npc: 'Piett and two Imperial Troopers',
+        location: 'District 0709',
+        window: 'After leaving the suite',
+        reward: 'Hi-Potion (Piett cutscene) / Ether / Hi-Potion',
+        priority: 'PT2',
+      },
+      {
+        npc: 'Jack / Cater / Imperial Trooper',
+        location: 'District 0711',
+        window: 'After leaving the suite; reach District 0714 and return for Cater',
+        reward: 'Hi-Potion (Jack cutscene) / Hi-Potion (Cater cutscene) / Ether',
+        priority: 'PT2',
+      },
+      {
+        npc: 'Eight / Imperial Trooper',
+        location: 'District 0714',
+        window: 'After leaving the suite',
+        reward: 'Mega-Potion / Hi-Potion',
+        priority: 'PT2',
       },
     ],
   },
@@ -548,7 +570,8 @@ export const FREE_TIME_BREAKS: FreeTimeBreakPlan[] = [
     trialsAvailable: 0,
     pt1Recommendations: [
       'MANDATORY HD PT1 RUBICUS CHECK: After speaking to Celestia at Entrance, view ALL FOUR cadet scenes (Quon & Carla in Crystarium; Ryid & Mutsuki in Central Command) BEFORE departing — they vanish on NG+ once recruited!',
-      'View Orderly in Central Command ("Aria\'s Final Hours") and Sice\'s event (after Classroom Zero scene). All 6 Ch. 8 events cost 0h.',
+      'Collect all 11 Knowing Tags: Main Gate (3), Fountain Courtyard (4: two south, one west, one north), Airship Landing (2), and Entrance (2). Collect the first nine before the Entrance doors lock behind you.',
+      'View Orderly in Central Command ("Aria\'s Final Moment") and Sice\'s event after the Classroom Zero scenes. Talk to Aki & Fuyu by the fountain between the Central Command stairs at the Entrance for up to 40,000 Gil. All six exclamation events cost 0h.',
       'Stock healing items (Potions, X-Potions, Remedies, Phoenix Downs/Pinions) and equip Cure/offensive spells across all cadets: Eidolons and Vermilion Bird are disabled inside the final dungeon and HP does not regenerate.',
     ],
     pt2Recommendations: [
@@ -573,7 +596,7 @@ export const FREE_TIME_BREAKS: FreeTimeBreakPlan[] = [
         npc: 'Orderly',
         location: 'Central Command',
         window: '0h after Celestia chat',
-        reward: 'Elixir + Rubicus "Aria\'s Final Hours"',
+        reward: 'Elixir + Rubicus "Aria\'s Final Moment"',
         priority: 'PT1',
       },
     ],
@@ -1694,7 +1717,7 @@ export const TASKS: TaskEntry[] = [
     name: 'Do unto Others',
     location: 'Roshana',
     client: 'Subaru',
-    objective: 'Defeat 15× Mandragoras in Roshana.',
+    objective: 'Defeat 15× Mandragoras on the Roshana plains (not the forests).',
     reward: 'Gold Anklet',
     notes: 'Available after Operation Dragon Slayer or The Kingdom\'s Final Hours. Required for l\'Cie Augusta\'s Crystal.',
   },
@@ -1894,9 +1917,9 @@ export const MOGLIN_LECTURES: MoglinLectureEntry[] = [
   { id: 'lec-pt1-05', playthrough: 'PT1', chapter: 2, breakLabel: 'Ch 2 FT3', code: 'ICMG-100', reward: 'Ice Magic +1 (all Class Zero)' },
   { id: 'lec-pt1-06', playthrough: 'PT1', chapter: 2, breakLabel: 'Ch 2 FT3', code: 'LTMG-100', reward: 'Lightning Magic +1 (all Class Zero)' },
 
-  { id: 'lec-pt1-07', playthrough: 'PT1', chapter: 3, breakLabel: 'Ch 3 FT1', code: 'FGHT-100', reward: 'EXP +2,000 (all Class Zero)' },
+  { id: 'lec-pt1-07', playthrough: 'PT1', chapter: 3, breakLabel: 'Ch 3 FT1', code: 'FGHT-101', reward: 'Survey of Battle Basics — EXP +10,000 (all Class Zero)' },
   { id: 'lec-pt1-08', playthrough: 'PT1', chapter: 3, breakLabel: 'Ch 3 FT1', code: 'MAGC-101', reward: 'All Magic +1 (all Class Zero)' },
-  { id: 'lec-pt1-09', playthrough: 'PT1', chapter: 3, breakLabel: 'Ch 3 FT1', code: 'DFMG-101', reward: 'Defense Magic +1 (all Class Zero)' },
+  { id: 'lec-pt1-09', playthrough: 'PT1', chapter: 3, breakLabel: 'Ch 3 FT1', code: 'DFMG-101', reward: 'Defense Magic +2 (all Class Zero)' },
   { id: 'lec-pt1-10', playthrough: 'PT1', chapter: 3, breakLabel: 'Ch 3 FT1', code: 'HPUP-100', reward: 'Max HP +20 (all Class Zero)' },
 
   { id: 'lec-pt1-11', playthrough: 'PT1', chapter: 3, breakLabel: 'Ch 3 FT2', code: 'DFMG-102', reward: 'Spell: Esuna', isSpellUnlock: true },
@@ -1904,7 +1927,7 @@ export const MOGLIN_LECTURES: MoglinLectureEntry[] = [
   { id: 'lec-pt1-13', playthrough: 'PT1', chapter: 3, breakLabel: 'Ch 3 FT2', code: 'ICMG-101', reward: 'Spell: Blizzard RF', isSpellUnlock: true },
   { id: 'lec-pt1-14', playthrough: 'PT1', chapter: 3, breakLabel: 'Ch 3 FT2', code: 'LTMG-101', reward: 'Spell: Thunder BOM', isSpellUnlock: true },
 
-  { id: 'lec-pt1-15', playthrough: 'PT1', chapter: 5, breakLabel: 'Ch 5 FT1', code: 'FGHT-101', reward: 'EXP +10,000 (all Class Zero)' },
+  { id: 'lec-pt1-15', playthrough: 'PT1', chapter: 5, breakLabel: 'Ch 5 FT1', code: 'FGHT-201', reward: 'Applied Intro to Battle Basics — EXP +40,000 (all Class Zero)' },
   { id: 'lec-pt1-16', playthrough: 'PT1', chapter: 5, breakLabel: 'Ch 5 FT1', code: 'MAGC-201', reward: 'All Magic +1 (all Class Zero)' },
   { id: 'lec-pt1-17', playthrough: 'PT1', chapter: 5, breakLabel: 'Ch 5 FT1', code: 'HPUP-101', reward: 'Max HP +50 (all Class Zero)' },
   { id: 'lec-pt1-18', playthrough: 'PT1', chapter: 5, breakLabel: 'Ch 5 FT1', code: 'MPUP-101', reward: 'Max MP +10 (all Class Zero)' },
@@ -1914,7 +1937,7 @@ export const MOGLIN_LECTURES: MoglinLectureEntry[] = [
   { id: 'lec-pt1-21', playthrough: 'PT1', chapter: 5, breakLabel: 'Ch 5 FT2', code: 'LTMG-102', reward: 'Lightning Magic +1 (all Class Zero)' },
   { id: 'lec-pt1-22', playthrough: 'PT1', chapter: 5, breakLabel: 'Ch 5 FT2', code: 'DFMG-201', reward: 'Defense Magic +2 (all Class Zero)' },
 
-  { id: 'lec-pt1-23', playthrough: 'PT1', chapter: 7, breakLabel: 'Ch 7 FT1', code: 'FGHT-101', reward: 'EXP +100,000 (all Class Zero)' },
+  { id: 'lec-pt1-23', playthrough: 'PT1', chapter: 7, breakLabel: 'Ch 7 FT1', code: 'FGHT-301', reward: 'Advanced Battle Basics — EXP +100,000 (all Class Zero)' },
   { id: 'lec-pt1-24', playthrough: 'PT1', chapter: 7, breakLabel: 'Ch 7 FT1', code: 'MAGC-301', reward: 'All Magic +1 (all Class Zero)' },
   { id: 'lec-pt1-25', playthrough: 'PT1', chapter: 7, breakLabel: 'Ch 7 FT1', code: 'HPUP-102', reward: 'Max HP +50 (all Class Zero)' },
   { id: 'lec-pt1-26', playthrough: 'PT1', chapter: 7, breakLabel: 'Ch 7 FT1', code: 'MPUP-102', reward: 'Max MP +20 (all Class Zero)' },
@@ -1950,7 +1973,7 @@ export const MOGLIN_LECTURES: MoglinLectureEntry[] = [
 
   { id: 'lec-ng-19', playthrough: 'NG+', chapter: 5, breakLabel: 'Ch 5 FT2', code: 'FRMG-302', reward: 'Fire Magic +3 (all Class Zero)' },
   { id: 'lec-ng-20', playthrough: 'NG+', chapter: 5, breakLabel: 'Ch 5 FT2', code: 'ICMG-302', reward: 'Ice Magic +3 (all Class Zero)' },
-  { id: 'lec-ng-21', playthrough: 'NG+', chapter: 5, breakLabel: 'Ch 5 FT2', code: 'LGMG-302', reward: 'Lightning Magic +3 (all Class Zero)' },
+  { id: 'lec-ng-21', playthrough: 'NG+', chapter: 5, breakLabel: 'Ch 5 FT2', code: 'LTMG-302', reward: 'Lightning Magic +3 (all Class Zero)' },
   { id: 'lec-ng-22', playthrough: 'NG+', chapter: 5, breakLabel: 'Ch 5 FT2', code: 'DFMG-402', reward: 'Defense Magic +3 (all Class Zero)' },
 
   { id: 'lec-ng-23', playthrough: 'NG+', chapter: 7, breakLabel: 'Ch 7 FT1', code: 'ATTK-301', reward: 'Attack +5 (all Class Zero)' },
@@ -2052,7 +2075,7 @@ export const CH8_MISSABLE_SCENES: Ch8MissableScene[] = [
 export const KAZUSA_GUIDE: KazusaGuideData = {
   title: "Kazusa Futahito's Research",
   windowRule:
-    'Kazusa ONLY appears when 2h–6h remain on the current Free Time day (e.g., 6h, 4h, 2h, 1d 6h — never at 12h or 1d 12h). Every exclamation event costs 2h even in New Game+.',
+    'Kazusa only appears when 2h–6h remain on the current Free Time day, including exactly 6h (e.g., 1d 6h also works; 1d 12h does not). In Ch. 2 FT2 start his Armory events at 6h and 4h, leaving 2h for Emina. Every exclamation event costs 2h even in New Game+.',
   ngPlusRule:
     'Incomplete progress carries over into New Game+. Once fully finished, the chain resets on the next cycle (subsequent cycles only need one Ch. 7 Muttering to advance). Naghi\'s recruitment chain is NOT required — his two Kazusa interactions work independently.',
   secretEndingMythNote:
@@ -2105,7 +2128,7 @@ export const EMINA_GUIDE: EminaGuideData = {
   title: "Emina Hanaharu's Investigation",
   location: 'Terrace (Akademeia)',
   windowRule:
-    'Emina ONLY appears on the Terrace when 2h–6h remain on the current Free Time day (never at 12h or 1d 12h). Every exclamation event costs 2h even in New Game+.',
+    'Emina appears on the Terrace when 2h–6h remain on the current Free Time day, including exactly 6h (not at 12h or 1d 12h). In Ch. 2 FT2 use your last 2h for her after Kazusa’s two Armory events. Every exclamation event costs 2h even in New Game+.',
   ngPlusRule:
     'Incomplete progress carries into New Game+; once finished, the quest resets on your next cycle. Recommended split: finish Sheer (3 gifts) in Playthrough 1 and Sheera/Sheerga in Playthrough 2.',
   secretEndingMythNote:

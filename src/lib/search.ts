@@ -13,6 +13,9 @@ import {
   EIDOLONS,
   ENDGAME_MILESTONES,
   LCIE_CRYSTALS,
+  TOWER_OF_AGITO_FLOORS,
+  TOWER_OF_AGITO_LOADOUTS,
+  TOWER_OF_AGITO_PREPARATION,
 } from '../data/collectiblesAndEndgame';
 import {
   CH8_MISSABLE_SCENES,
@@ -191,12 +194,27 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         ? `Free Time (${step.freeTimeLabel})`
         : formatStepKind(step.kind);
     const levelLabel = step.recommendedLevel ? ` · ${step.recommendedLevel}` : '';
+    const rankKeywords = step.sRank
+      ? `s-rank clear time ${step.sRank.clearTime} ${step.sRank.target} ${step.kind === 'rts' ? 'objectives' : 'phantoma'} ${step.sRank.casualties} casualties army of one a lonely battle ${step.sRank.commonUnlock ?? ''} ${step.sRank.firstClear
+          .map((r) => `${r.officer} ${r.agito} ${r.finis}`)
+          .join(' ')} ${step.sRank.note ?? ''}`
+      : '';
+    const routeKeywords = step.route
+      ? step.route
+          .map(
+            (r) =>
+              `${r.title} ${r.instructions ?? ''} ${(r.orders ?? [])
+                .map((o) => `${o.objective} ${o.reward} ${o.time} ${o.effect ?? ''}`)
+                .join(' ')}`,
+          )
+          .join(' ')
+      : '';
     add(
       `search-${step.id}`,
       'Walkthrough Step',
       step.title,
       `Ch. ${step.chapter} · ${kindLabel}${levelLabel}`,
-      `${step.summary} ${step.objectives.join(' ')} ${step.tactics ?? ''} ${step.warningBanner ?? ''} ${step.scopes.join(' ')}`,
+      `${step.summary} ${step.objectives.join(' ')} ${step.tactics ?? ''} ${step.warningBanner ?? ''} ${rankKeywords} ${routeKeywords} ${step.scopes.join(' ')}`,
       'walkthrough',
       step.chapter,
       step.id,
@@ -313,12 +331,21 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
 
   // 10. 8 Endgame Milestones
   for (const end of ENDGAME_MILESTONES) {
+    const towerKeywords = end.id === 'end-02'
+      ? [
+          ...TOWER_OF_AGITO_PREPARATION.map(({ title, text }) => `${title} ${text}`),
+          ...TOWER_OF_AGITO_LOADOUTS.map(({ cadet, build }) => `${cadet} ${build}`),
+          ...TOWER_OF_AGITO_FLOORS.map((floor) =>
+            `${floor.mandatoryEnemies} ${floor.safeStrategy} ${floor.stairwellChest} ${floor.keyPickup ?? ''}`,
+          ),
+        ].join(' ')
+      : '';
     add(
       `search-${end.id}`,
       'Endgame',
       end.title,
       `${end.category} · ${end.unlockWindow} · ${end.reward}`,
-      `endgame ${end.category} ${end.unlockWindow} ${end.reward} ${end.summary} ${end.steps.join(' ')}`,
+      `endgame ${end.category} ${end.unlockWindow} ${end.reward} ${end.summary} ${end.steps.join(' ')} ${towerKeywords}`,
       'collectibles',
       undefined,
       end.id,

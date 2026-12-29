@@ -13,6 +13,11 @@ import {
   Target,
 } from 'lucide-react';
 import type {
+  TOWER_OF_AGITO_FLOORS,
+  TOWER_OF_AGITO_LOADOUTS,
+  TOWER_OF_AGITO_PREPARATION,
+} from '../../data/collectiblesAndEndgame';
+import type {
   AchievementEntry,
   BestiaryEntry,
   EidolonEntry,
@@ -249,7 +254,7 @@ export const CrystalDossierBody = memo(function CrystalDossierBody({
           Crystal #{String(crystal.number).padStart(2, '0')} / 43
         </span>
         <span className="t0-badge-steel px-2 py-0.5 font-semibold">
-          {crystal.area}
+          <SpoilerText text={crystal.area} />
         </span>
         <span className="t0-badge-muted px-2 py-0.5">{crystal.chapterGate}</span>
         {crystal.requiresSetzer && (
@@ -330,7 +335,7 @@ export const EndgameDossierBody = memo(function EndgameDossierBody({
           {milestone.category}
         </span>
         <span className="t0-badge-steel px-2 py-0.5">
-          {milestone.unlockWindow}
+          <SpoilerText text={milestone.unlockWindow} />
         </span>
         <span className="t0-badge-crystal px-2 py-0.5 font-semibold">
           <SpoilerText text={milestone.reward} />
@@ -346,6 +351,133 @@ export const EndgameDossierBody = memo(function EndgameDossierBody({
           </li>
         ))}
       </ol>
+    </div>
+  );
+});
+
+export const TowerPreparationGrid = memo(function TowerPreparationGrid({
+  prep,
+  loadouts,
+}: {
+  prep: typeof TOWER_OF_AGITO_PREPARATION;
+  loadouts: typeof TOWER_OF_AGITO_LOADOUTS;
+}) {
+  return (
+    <div className="space-y-3 text-xs">
+      <div className="grid gap-2 md:grid-cols-2">
+        {prep.map((item) => (
+          <div key={item.title} className="t0-inset space-y-1 p-2.5">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
+              {item.title}
+            </p>
+            <p className="leading-relaxed text-[var(--text-secondary)]">
+              <SpoilerText text={item.text} />
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="space-y-1.5">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
+          Solo Survival Loadouts (Lv. 128 · Agito)
+        </p>
+        <div className="grid gap-2 md:grid-cols-2">
+          {loadouts.map((entry, idx) => (
+            <div
+              key={entry.cadet}
+              className={`space-y-1 p-2.5 ${idx === 0 ? 't0-callout-crimson' : 't0-inset'}`}
+            >
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-codex text-sm font-bold text-[var(--text-primary)]">
+                  {entry.cadet}
+                </span>
+                <span className={idx === 0 ? 't0-badge-crimson px-1.5 py-0.5 font-mono text-[10px]' : 't0-badge-steel px-1.5 py-0.5 font-mono text-[10px]'}>
+                  {idx === 0 ? 'Primary' : 'Alternative'}
+                </span>
+              </div>
+              <p className="font-mono text-[11px] font-semibold text-[var(--text-primary)]">
+                {entry.build}
+              </p>
+              <p className="leading-relaxed text-[var(--text-secondary)]">
+                <SpoilerText text={entry.tactics} />
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+});
+
+export const TowerFloorTable = memo(function TowerFloorTable({
+  floors,
+}: {
+  floors: typeof TOWER_OF_AGITO_FLOORS;
+}) {
+  return (
+    <div
+      tabIndex={0}
+      aria-label="Tower of Agito 6-chamber tactical table"
+      className="overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-inset)]"
+    >
+      <table className="w-full min-w-[720px] border-collapse text-left text-xs">
+        <thead>
+          <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+            <th scope="col" className="px-3 py-2">
+              Chamber
+            </th>
+            <th scope="col" className="px-3 py-2">
+              Enemies (Lv. 128)
+            </th>
+            <th scope="col" className="px-3 py-2">
+              Spawn Ramp
+            </th>
+            <th scope="col" className="px-3 py-2">
+              Safe Strategy
+            </th>
+            <th scope="col" className="px-3 py-2">
+              Stairwell Chest &amp; Key Pickups
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-[var(--border-subtle)]">
+          {floors.map((floor) => (
+            <tr
+              key={floor.chamber}
+              className={floor.keyPickup ? 'bg-[var(--accent-brass-soft)]' : undefined}
+            >
+              <td className="whitespace-nowrap px-3 py-2.5 font-mono font-bold text-[var(--text-primary)]">
+                <div>Chamber {floor.chamber}</div>
+                <div className="font-sans text-[11px] font-medium text-[var(--text-muted)]">
+                  {floor.name}
+                </div>
+              </td>
+              <td className="px-3 py-2.5 font-semibold text-[var(--accent-crimson-strong)]">
+                {floor.mandatoryEnemies}
+                <div className="font-mono text-[10px] text-[var(--text-muted)]">
+                  Lv. {floor.enemyLevel}
+                </div>
+              </td>
+              <td className="px-3 py-2.5 text-[var(--text-secondary)]">
+                {floor.spawnNotes}
+              </td>
+              <td className="px-3 py-2.5 leading-relaxed text-[var(--text-primary)]">
+                <SpoilerText text={floor.safeStrategy} />
+              </td>
+              <td className="space-y-1.5 px-3 py-2.5 text-[var(--text-secondary)]">
+                <div>
+                  <SpoilerText text={floor.stairwellChest} />
+                </div>
+                {floor.keyPickup && (
+                  <span className="t0-badge-crystal inline-block px-2 py-0.5 font-semibold">
+                    Key Pickup: <SpoilerText text={floor.keyPickup} />
+                  </span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 });

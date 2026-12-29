@@ -504,7 +504,7 @@ export const TYPE0_ACHIEVEMENTS: AchievementEntry[] = [
     platforms: ALL_HD_PLATFORMS,
     tag: 'Replay',
     guideTip:
-      'Replay The Capture of Togoreth Stronghold or Mission 0 (The Akademeia Liberation) for fast respawning tags; finish cleanly and grab a few extra if the counter lags.',
+      'Replay The Capture of Togoreth Stronghold for fast respawning tags; the prologue tag in Mission 0 is only available during that story chapter. Grab a few extra if the counter lags.',
     targetView: 'collectibles',
     targetChapter: 7,
     targetAnchorId: 'knowing-tags',
