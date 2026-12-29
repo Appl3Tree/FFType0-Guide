@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" fill="#0a0a0c" stroke="#dc2626" stroke-width="3" />
-  <polygon points="32,8 56,32 32,56 8,32" fill="#131317" stroke="#d97706" stroke-width="2.2" />
-  <path d="M32 15 L47 31 L38 35 L44 47 L32 40 L20 47 L26 35 L17 31 Z" fill="#dc2626" />
-  <polygon points="32,25 36,30 32,35 28,30" fill="#f4f1ea" />
+  <rect x="1.5" y="1.5" width="61" height="61" fill="#08080a" stroke="#c81d25" stroke-width="3" />
+  <polygon points="1.5,1.5 13,1.5 1.5,13" fill="#c81d25" />
+  <polygon points="62.5,62.5 52,62.5 62.5,52" fill="#d97706" />
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#3c3c46" stroke-width="3" stroke-dasharray="4 3.6" />
+  <path d="M46 14 C35 7, 16 10, 10 24 C5 36, 11 52, 26 56 C39 59, 53 51, 56 36 C57 29, 54 22, 51 18 C52.5 25, 52.5 32, 50 38.5 C46 48, 35 52.5, 25 49 C15 45.5, 12 34.5, 16 25 C21 15, 35 12.5, 44 18.5 Z" fill="#dc2626" />
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M32 16 C39.6 16, 44 22.6, 44 32 C44 41.4, 39.6 48, 32 48 C24.4 48, 20 41.4, 20 32 C20 22.6, 24.4 16, 32 16 Z M32 22 C27.8 22, 25.8 26, 25.8 32 C25.8 38, 27.8 42, 32 42 C36.2 42, 38.2 38, 38.2 32 C38.2 26, 36.2 22, 32 22 Z" fill="#f5f2eb" />
+  <path d="M30.8 31.2 L17.5 23.5 L20.8 28 L15.5 29.2 L22 33.2 L19.2 36 L28.5 35.2 Z" fill="#c81d25" />
+  <path d="M33.2 31.2 L46.5 23.5 L43.2 28 L48.5 29.2 L42 33.2 L44.8 36 L35.5 35.2 Z" fill="#c81d25" />
+  <polygon points="32,9.5 34.6,16.8 32,15.4 29.4,16.8" fill="#f5b841" />
+  <polygon points="16,49 46,13.5 50,13.5 20,49" fill="#08080a" />
+  <polygon points="17.2,48.2 46.8,14 49,14 19.4,48.2" fill="#dc2626" />
+  <polygon points="32,29 35,32 32,35 29,32" fill="#f5b841" />
 </svg>

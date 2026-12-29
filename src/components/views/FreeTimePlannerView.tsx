@@ -38,6 +38,7 @@ import type {
   TaskEntry,
 } from '../../types/guide';
 import { FreeTimeClockBudgetSvg } from '../svg/FreeTimeClockBudgetSvg';
+import { AkademeiaClockIcon, OrienceCogWatermark, Type0TargetCursor } from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
@@ -826,14 +827,24 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
   return (
     <div className="space-y-5">
       {/* Dossier Header & Progress Overview */}
-      <header className="t0-dossier t0-brass-rule space-y-4 p-4 sm:p-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <header className="t0-dossier t0-brass-rule relative space-y-4 overflow-hidden p-4 sm:p-5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 -top-10 text-[var(--emblem-cog)] opacity-45"
+        >
+          <OrienceCogWatermark className="h-36 w-36" />
+        </div>
+        <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
-              Dossier 02 · Akademeia Scheduling &amp; Field Orders
+              Dossier 02 // Akademeia Scheduling &amp; Field Orders
             </p>
-            <h1 className="mt-1 font-codex text-3xl font-bold text-[var(--text-primary)]">
-              Free Time, Expert Trials &amp; Tasks
+            <h1 className="mt-1 flex items-center gap-2.5 font-codex text-3xl font-bold text-[var(--text-primary)]">
+              <AkademeiaClockIcon
+                className="h-6 w-6 shrink-0 text-[var(--accent-crimson-strong)]"
+                aria-hidden="true"
+              />
+              <span>Free Time, Expert Trials &amp; Tasks</span>
             </h1>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">
               Plan all 12 Akademeia breaks, clear all 20 Expert Trials and 77 Tasks, track 60
@@ -986,12 +997,17 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
                 aria-controls={`freetime-panel-${tab.id}`}
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveTab(tab.id)}
-                className={`t0-touch scroll-mt-36 flex flex-1 flex-col items-center justify-center px-3 py-2 text-center text-xs transition-colors sm:flex-initial sm:flex-row sm:gap-2 ${
-                  isSelected ? 't0-btn-active' : 't0-btn-ghost'
-                }`}
+                className="t0-tab-bevel t0-touch flex flex-1 scroll-mt-36 flex-col items-center justify-center px-4 py-2 text-center text-xs sm:flex-initial sm:flex-row sm:gap-2"
               >
-                <span className="font-bold">{tab.label}</span>
-                <span className="font-mono text-[10px] opacity-80">{tab.shortMeta}</span>
+                {isSelected && <Type0TargetCursor active className="hidden h-3 w-4 shrink-0 sm:block" />}
+                <span className="text-sm font-bold">{tab.label}</span>
+                <span
+                  className={`font-mono text-[10px] ${
+                    isSelected ? 'text-white/90' : 'text-[var(--text-muted)]'
+                  }`}
+                >
+                  {tab.shortMeta}
+                </span>
               </button>
             );
           })}

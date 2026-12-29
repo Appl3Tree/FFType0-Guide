@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   Award,
   Bookmark,
-  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
@@ -46,6 +45,7 @@ import type {
   TaskEntry,
   WalkthroughStep,
 } from '../../types/guide';
+import { ClassZeroBladeCardIcon, OrienceCogWatermark } from '../ui/GameIcons';
 import { ScopeFilterBar } from '../ui/scopeFilter';
 import { matchesScope } from '../ui/scopeUtils';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
@@ -1241,15 +1241,24 @@ export function CampaignWalkthroughView({
   return (
     <div className="space-y-5">
       {/* Top Chapter 1–8 Tactical Selector Bar */}
-      <section className="t0-dossier t0-brass-rule p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
+      <section className="t0-dossier t0-brass-rule relative overflow-hidden p-4">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 -top-10 text-[var(--emblem-cog)] opacity-45"
+        >
+          <OrienceCogWatermark className="h-36 w-36" />
+        </div>
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-3">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
               Dossier 01 // Orience Operations
             </p>
-            <h1 className="mt-1 flex items-center gap-2 font-codex text-3xl font-bold text-[var(--text-primary)]">
-              <BookOpen className="h-5 w-5 shrink-0 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
-              Campaign Walkthrough
+            <h1 className="mt-1 flex items-center gap-2.5 font-codex text-3xl font-bold text-[var(--text-primary)]">
+              <ClassZeroBladeCardIcon
+                className="h-6 w-6 shrink-0 text-[var(--accent-crimson-strong)]"
+                aria-hidden="true"
+              />
+              <span>Campaign Walkthrough</span>
             </h1>
           </div>
           <span className="font-mono text-xs font-semibold text-[var(--text-muted)]">
@@ -1260,7 +1269,7 @@ export function CampaignWalkthroughView({
         <div
           role="group"
           aria-label="Campaign chapter selector"
-          className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-8"
+          className="relative z-10 grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-8"
         >
           {CHAPTER_META.map((ch) => {
             const isActive = ch.chapter === activeChapter;
@@ -1273,23 +1282,27 @@ export function CampaignWalkthroughView({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveChapter(ch.chapter)}
-                className={`t0-touch flex flex-col items-start justify-center px-2.5 py-2 text-left text-xs ${
-                  isActive ? 't0-btn-active' : 't0-btn-ghost'
-                }`}
+                className="t0-tab-bevel t0-touch flex flex-col items-start justify-center px-3 py-2 text-left text-xs"
               >
                 <div className="flex w-full items-center justify-between gap-1">
                   <span className="font-mono font-bold">{ch.shortLabel}</span>
                   <span
                     className={`font-mono text-[10px] tabular-nums ${
-                      isChDone
-                        ? 'font-bold text-[var(--accent-crystal-strong)]'
-                        : 'text-[var(--text-muted)]'
+                      isActive
+                        ? 'font-bold text-white'
+                        : isChDone
+                          ? 'font-bold text-[var(--accent-crystal-strong)]'
+                          : 'text-[var(--text-muted)]'
                     }`}
                   >
                     {stat.done}/{stat.total}
                   </span>
                 </div>
-                <span className="mt-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+                <span
+                  className={`mt-0.5 font-mono text-[10px] ${
+                    isActive ? 'text-white/90' : 'text-[var(--text-muted)]'
+                  }`}
+                >
                   {ch.freeTimeTotalHours > 0 ? `${ch.freeTimeTotalHours}h FT` : '0h FT'}
                 </span>
               </button>

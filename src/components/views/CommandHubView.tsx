@@ -1,16 +1,11 @@
-import { useId, useMemo, useState } from 'react';
+import { lazy, Suspense, useId, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  Award,
   Bookmark,
-  BookOpen,
   ChevronDown,
   ChevronRight,
-  Clock,
-  Compass,
   GitBranch,
   RotateCcw,
-  Shield,
   ShieldAlert,
   Target,
 } from 'lucide-react';
@@ -19,12 +14,23 @@ import { ALL_STEP_IDS, getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText } from '../../lib/spoiler';
 import type { ActiveView, GuidePlatform } from '../../types/guide';
-import { MultiPlaythroughBranchSvg } from '../svg/MultiPlaythroughBranchSvg';
-import { VermilionCrestSvg } from '../svg/VermilionCrestSvg';
+import { GameEmblem } from '../ui/GameEmblem';
+import {
+  AgitoMedalIcon,
+  AkademeiaClockIcon,
+  ClassZeroBladeCardIcon,
+  VermilionBirdIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
 import { TacticalSortieMeter, type SortieMeterTone } from '../ui/TacticalSortieMeter';
+
+const MultiPlaythroughBranchSvg = lazy(() =>
+  import('../svg/MultiPlaythroughBranchSvg').then((m) => ({
+    default: m.MultiPlaythroughBranchSvg,
+  })),
+);
 
 interface CommandHubViewProps {
   onNavigateView: (view: ActiveView, chapter?: number, anchorId?: string) => void;
@@ -262,44 +268,27 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
 
   return (
     <div className="space-y-6">
-      {/* Hero Command Header */}
-      <section className="t0-dossier t0-brass-rule p-4 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-dashed border-[var(--border-dashed)] pb-4">
-          <div className="flex min-w-0 items-start gap-3.5">
-            <VermilionCrestSvg size={48} className="mt-0.5 hidden shrink-0 sm:block" />
-            <div className="min-w-0 space-y-1">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
-                AKADEMEIA CENTRAL COMMAND // VERMILION PERISTYLIUM
-              </p>
-              <h1 className="font-codex text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl">
-                Class Zero Command Hub
-              </h1>
-              <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
-                Track your single-run Platform 100% trophy sweep alongside a full three-playthrough
-                True 100% Perfect campaign — including Chapter 7 cutoffs, Chapter 8 Playthrough 1
-                farewell scenes, New Game+ Code Crimson sorties, and Playthrough 3 True Gilgamesh.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="t0-stamp-crimson px-2.5 py-1 text-xs">
-              CLASSIFIED // RUBRUM EYES ONLY
-            </span>
-            <span className="t0-stamp-brass px-2.5 py-1 text-xs">
-              {platformInfo.badge}
-            </span>
-          </div>
-        </div>
+      {/* Asymmetric Split-Diagonal Type-0 HD Title-Screen Lockup & Dual-Track Telemetry */}
+      <section aria-label="Final Fantasy Type-0 HD Command Briefing" className="space-y-0">
+        <GameEmblem
+          platformBadge={platformInfo.badge}
+          platformPercent={summary.platformPercent}
+          achievementsDone={summary.achievementsDone}
+          achievementsTotal={summary.achievementsTotal}
+          overallPercent={summary.overallPercent}
+          overallDone={summary.overallDone}
+          overallTotal={summary.overallTotal}
+        />
 
-        {/* Dual-Track Summary Cards */}
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          {/* Card 1: Platform 100% */}
-          <div className="t0-inset flex flex-col justify-between gap-3 border-l-[4px] border-l-[var(--accent-brass)] p-4">
+        {/* Integrated Dual-Track Orience Briefing Telemetry Strip */}
+        <div className="grid border-x border-b border-[var(--border-subtle)] bg-[var(--bg-dossier)] md:grid-cols-2 md:divide-x md:divide-[var(--border-subtle)]">
+          {/* Track 1: Platform 100% */}
+          <div className="flex flex-col justify-between gap-3 border-b border-[var(--border-subtle)] border-l-[4px] border-l-[var(--accent-brass)] p-4 md:border-b-0">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-2">
-                  <Award
-                    className="h-4 w-4 shrink-0 text-[var(--accent-brass-strong)]"
+                  <AgitoMedalIcon
+                    className="h-[18px] w-[18px] shrink-0 text-[var(--accent-brass-strong)]"
                     aria-hidden="true"
                   />
                   <h2 className="font-codex text-lg font-bold text-[var(--text-primary)]">
@@ -358,13 +347,13 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
             </div>
           </div>
 
-          {/* Card 2: True 100% Perfect */}
-          <div className="t0-inset flex flex-col justify-between gap-3 border-l-[4px] border-l-[var(--vermilion)] p-4">
+          {/* Track 2: True 100% Perfect */}
+          <div className="flex flex-col justify-between gap-3 border-l-[4px] border-l-[var(--vermilion)] p-4 md:border-l-0">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-2">
-                  <Shield
-                    className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
+                  <VermilionBirdIcon
+                    className="h-[18px] w-[18px] shrink-0 text-[var(--accent-crimson-strong)]"
                     aria-hidden="true"
                   />
                   <h2 className="font-codex text-lg font-bold text-[var(--text-primary)]">
@@ -480,7 +469,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
             }
             className="t0-btn-primary t0-touch inline-flex items-center gap-2 px-4 py-2 text-xs font-bold"
           >
-            <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <ClassZeroBladeCardIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
               {parsedBookmark
                 ? `Resume Ch. ${parsedBookmark.chapter} · Step ${String(parsedBookmark.stepNumber).padStart(2, '0')}`
@@ -708,7 +697,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--accent-brass-strong)]">
-            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+            <AkademeiaClockIcon className="h-4 w-4" aria-hidden="true" />
             <span>446h Total Free Time</span>
           </span>
         </div>
@@ -738,7 +727,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                         ch.freeTimeTotalHours > 0 ? 't0-badge-brass' : 't0-badge-muted'
                       }`}
                     >
-                      <Clock className="h-3 w-3" aria-hidden="true" />
+                      <AkademeiaClockIcon className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{ch.freeTimeTotalHours}h</span>
                     </span>
                   </div>
@@ -815,7 +804,18 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         >
           {schematicOpen && (
             <div className="space-y-2.5">
-              <MultiPlaythroughBranchSvg />
+              <Suspense
+                fallback={
+                  <p
+                    role="status"
+                    className="py-6 text-center font-mono text-xs text-[var(--text-muted)]"
+                  >
+                    Loading campaign schematic…
+                  </p>
+                }
+              >
+                <MultiPlaythroughBranchSvg />
+              </Suspense>
               <p className="text-xs text-[var(--text-muted)]">
                 Scroll horizontally on smaller screens to inspect all three playthrough milestones
                 and New Game+ carryover rules.

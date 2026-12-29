@@ -39,6 +39,7 @@ import type {
   SpellEntry,
   WeaponEntry,
 } from '../../types/guide';
+import { OrienceCogWatermark, PhantomaShardIcon, Type0TargetCursor } from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
@@ -977,17 +978,26 @@ export function ArsenalAndShopsView({
 
   return (
     <div className="space-y-5">
-      <header className="t0-dossier t0-brass-rule p-4 sm:p-5">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
+      <header className="t0-dossier t0-brass-rule relative overflow-hidden p-4 sm:p-5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 -top-10 text-[var(--emblem-cog)] opacity-45"
+        >
+          <OrienceCogWatermark className="h-36 w-36" />
+        </div>
+        <p className="relative z-10 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
           Dossier 05 // Rubrum Armory &amp; Supply
         </p>
         <h1
           id="arsenal-heading"
           tabIndex={-1}
-          className="mt-1 flex scroll-mt-36 items-center gap-2 font-codex text-3xl font-bold"
+          className="relative z-10 mt-1 flex scroll-mt-36 items-center gap-2.5 font-codex text-3xl font-bold"
         >
-          <Swords className="h-6 w-6 shrink-0 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
-          Arsenal, Magic &amp; Shops
+          <PhantomaShardIcon
+            className="h-6 w-6 shrink-0 text-[var(--accent-crimson-strong)]"
+            aria-hidden="true"
+          />
+          <span>Arsenal, Magic &amp; Shops</span>
         </h1>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">
           Track all 14 Class Zero Ultimate Weapons, search the complete 224-weapon directory and all{' '}
@@ -1032,12 +1042,17 @@ export function ArsenalAndShopsView({
               aria-controls={`arsenal-panel-${tab}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveTab(tab)}
-              className={`t0-touch scroll-mt-36 inline-flex min-w-0 flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-2.5 py-2 text-center text-xs sm:text-sm ${
-                selected ? 't0-btn-active' : 't0-btn-ghost font-semibold'
-              }`}
+              className="t0-tab-bevel t0-touch inline-flex min-w-0 scroll-mt-36 flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-3 py-2 text-center text-xs font-bold sm:text-sm"
             >
+              {selected && <Type0TargetCursor active className="hidden h-3 w-4 shrink-0 sm:block" />}
               <span>{TAB_META[tab].label}</span>
-              <span className="font-mono text-xs opacity-80">{TAB_META[tab].count}</span>
+              <span
+                className={`font-mono text-[11px] ${
+                  selected ? 'text-white/90' : 'text-[var(--text-muted)]'
+                }`}
+              >
+                {TAB_META[tab].count}
+              </span>
             </button>
           );
         })}

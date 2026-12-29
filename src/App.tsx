@@ -10,27 +10,30 @@ import {
 } from 'react';
 import {
   Archive,
-  Award,
-  BookOpen,
-  Clock,
   Cloud,
-  Compass,
   Eye,
   EyeOff,
-  Gem,
   Menu,
   Moon,
   Search,
-  Shield,
-  Skull,
   Sun,
-  Swords,
   X,
 } from 'lucide-react';
 import { CHAPTER_META } from './data/chapterMeta';
 import { getProgressSummary } from './data/progressIds';
 import { useGuideProgress } from './hooks/useGuideProgress';
-import { VermilionCrestSvg } from './components/svg/VermilionCrestSvg';
+import { Type0EmblemMark } from './components/ui/GameEmblem';
+import {
+  AgitoMedalIcon,
+  AkademeiaClockIcon,
+  ClassZeroBladeCardIcon,
+  LcieCrystalBrandIcon,
+  OrienceCogWatermark,
+  PhantomaShardIcon,
+  RubicusCodexIcon,
+  Type0TargetCursor,
+  VermilionBirdIcon,
+} from './components/ui/GameIcons';
 import { lockBodyScroll, ModalShell } from './components/ui/ModalShell';
 import { TacticalSortieMeter } from './components/ui/TacticalSortieMeter';
 import { ModalErrorBoundary, ViewBoundary } from './components/ui/ViewBoundary';
@@ -91,48 +94,54 @@ const NAV_SECTIONS: readonly {
   code: string;
   icon: ComponentType<{ className?: string }>;
 }[] = [
-  { id: 'hub', label: 'Command Hub', shortLabel: 'Command Hub', code: '00', icon: Compass },
+  {
+    id: 'hub',
+    label: 'Command Hub',
+    shortLabel: 'Command Hub',
+    code: '00',
+    icon: VermilionBirdIcon,
+  },
   {
     id: 'walkthrough',
     label: 'Campaign Walkthrough',
     shortLabel: 'Walkthrough',
     code: '01',
-    icon: BookOpen,
+    icon: ClassZeroBladeCardIcon,
   },
   {
     id: 'freetime',
     label: 'Free Time, Trials & Tasks',
     shortLabel: 'Free Time & Trials',
     code: '02',
-    icon: Clock,
+    icon: AkademeiaClockIcon,
   },
   {
     id: 'collectibles',
     label: "l'Cie Crystals & Eidolons",
     shortLabel: 'Crystals & Eidolons',
     code: '03',
-    icon: Gem,
+    icon: LcieCrystalBrandIcon,
   },
   {
     id: 'bestiary',
     label: 'Rubicus Bestiary',
     shortLabel: 'Rubicus Bestiary',
     code: '04',
-    icon: Skull,
+    icon: RubicusCodexIcon,
   },
   {
     id: 'arsenal',
     label: 'Arsenal, Magic & Shops',
     shortLabel: 'Arsenal & Shops',
     code: '05',
-    icon: Swords,
+    icon: PhantomaShardIcon,
   },
   {
     id: 'trophies',
     label: 'Trophies & Editions',
     shortLabel: 'Trophies',
     code: '06',
-    icon: Award,
+    icon: AgitoMedalIcon,
   },
 ];
 
@@ -152,7 +161,7 @@ function ViewLoadingFallback({ label }: { label: string }) {
       aria-live="polite"
       className="t0-dossier flex min-h-[240px] flex-col items-center justify-center gap-2 p-8 text-center"
     >
-      <VermilionCrestSvg size={38} />
+      <Type0EmblemMark size={42} />
       <p className="font-codex text-base font-bold tracking-wide text-[var(--text-primary)]">
         Opening {label}…
       </p>
@@ -457,7 +466,7 @@ export function App() {
       <aside
         aria-label="Akademeia Command Rail"
         inert={effectiveOverlay !== 'none'}
-        className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[260px] lg:shrink-0 lg:flex-col lg:border-r lg:border-t-[3px] lg:border-r-[var(--border-subtle)] lg:border-t-[var(--vermilion)] lg:bg-[var(--bg-rail)]"
+        className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[274px] lg:shrink-0 lg:flex-col lg:border-r lg:border-t-[3px] lg:border-r-[var(--border-subtle)] lg:border-t-[var(--vermilion)] lg:bg-[var(--bg-rail)]"
       >
         {/* Hub Back-Link Bar */}
         <div className="border-b border-dashed border-[var(--border-dashed)] bg-[var(--bg-elevated)] px-3 py-2">
@@ -472,19 +481,25 @@ export function App() {
           </a>
         </div>
 
-        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-dossier)] px-4 py-3">
+        <div className="border-b-2 border-[var(--vermilion)] bg-[var(--emblem-paper)] px-3.5 py-3">
           <button
             type="button"
             onClick={() => navigateTo('hub')}
             className="t0-touch flex w-full items-center gap-2.5 text-left"
           >
-            <VermilionCrestSvg size={36} className="shrink-0" />
+            <Type0EmblemMark size={40} className="shrink-0" />
             <div className="min-w-0">
-              <span className="block font-codex text-lg font-bold leading-none text-[var(--text-primary)]">
-                FF TYPE-0 HD
+              <span className="flex items-center gap-1.5 font-codex text-lg font-bold leading-none text-[var(--text-primary)]">
+                <span>FF TYPE-0 HD</span>
+                <span
+                  aria-hidden="true"
+                  className="bg-[var(--vermilion)] px-1 py-0.5 text-[10px] font-bold leading-none text-white"
+                >
+                  零式
+                </span>
               </span>
-              <span className="mt-1 block font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
-                Class Zero // Crimson Codex
+              <span className="mt-1 block font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
+                Class Zero // Rubicus
               </span>
             </div>
           </button>
@@ -524,10 +539,10 @@ export function App() {
           />
         </div>
 
-        {/* Primary Dossier Navigation */}
+        {/* Primary Dossier Navigation — Slanted Crimson-Wipe Orience Command Strips */}
         <nav
           aria-label="Crimson Codex sections"
-          className="flex-1 space-y-0.5 overflow-y-auto px-2 py-3"
+          className="flex-1 space-y-1 overflow-y-auto px-2 py-3"
         >
           {NAV_SECTIONS.map((sec) => {
             const Icon = sec.icon;
@@ -538,22 +553,23 @@ export function App() {
                 type="button"
                 aria-current={current ? 'page' : undefined}
                 onClick={() => navigateTo(sec.id)}
-                className="t0-rail-item t0-touch flex w-full items-center gap-2.5 px-3 py-2 text-left text-[15px]"
+                className="t0-rail-item t0-touch flex w-full items-center gap-1.5 py-2 pl-2 pr-3.5 text-left text-[14.5px]"
               >
-                <span className="font-mono text-[10px] font-semibold text-[var(--text-muted)]">
-                  {sec.code}
+                <span className="t0-rail-code shrink-0">{sec.code}</span>
+                <Icon className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate">{sec.shortLabel}</span>
+                <span className="t0-cursor-slot shrink-0">
+                  <Type0TargetCursor active={current} className="h-3 w-4" />
                 </span>
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="truncate">{sec.shortLabel}</span>
               </button>
             );
           })}
 
           <div className="mt-4 border-t border-dashed border-[var(--border-dashed)] pt-3">
-            <p className="px-3 pb-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
+            <p className="px-2 pb-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
               Quick Chapter Jump
             </p>
-            <div className="grid grid-cols-2 gap-1 px-2">
+            <div className="grid grid-cols-2 gap-1.5 px-1">
               {CHAPTER_META.map((ch) => {
                 const isCurrentCh =
                   activeView === 'walkthrough' && state.preferences.activeChapter === ch.chapter;
@@ -561,14 +577,17 @@ export function App() {
                 <button
                   key={ch.chapter}
                   type="button"
+                  aria-pressed={isCurrentCh}
                   aria-current={isCurrentCh ? 'true' : undefined}
                   onClick={() => navigateTo('walkthrough', ch.chapter)}
-                  className={`t0-touch flex flex-col items-start justify-center border px-2 py-1 text-left ${
-                    isCurrentCh ? 't0-btn-active' : 't0-btn-ghost'
-                  }`}
+                  className="t0-tab-bevel t0-touch flex flex-col items-start justify-center px-3 py-1 text-left"
                 >
                   <span className="font-mono text-[11px] font-bold">CH. {ch.chapter}</span>
-                  <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                  <span
+                    className={`font-mono text-[10px] ${
+                      isCurrentCh ? 'text-white/90' : 'text-[var(--text-muted)]'
+                    }`}
+                  >
                     {ch.freeTimeTotalHours > 0 ? `${ch.freeTimeTotalHours}h FT` : 'NO FT'}
                   </span>
                 </button>
@@ -578,14 +597,20 @@ export function App() {
           </div>
         </nav>
 
-        <div className="border-t border-dashed border-[var(--border-dashed)] bg-[var(--bg-dossier)] px-4 py-2.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-          <div className="flex items-center justify-between">
+        <div className="relative overflow-hidden border-t border-dashed border-[var(--border-dashed)] bg-[var(--bg-dossier)] px-4 py-2.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-8 -right-8 text-[var(--emblem-cog)] opacity-65"
+          >
+            <OrienceCogWatermark className="h-24 w-24" />
+          </div>
+          <div className="relative z-10 flex items-center justify-between">
             <span>l&apos;Cie Crystals</span>
             <span className="font-bold tabular-nums text-[var(--accent-crystal-strong)]">
               {summary.crystalsDone}/{summary.crystalsTotal}
             </span>
           </div>
-          <div className="mt-0.5 flex items-center justify-between">
+          <div className="relative z-10 mt-0.5 flex items-center justify-between">
             <span>Eidolons · Rubicus</span>
             <span className="font-bold tabular-nums text-[var(--text-secondary)]">
               {summary.eidolonsDone}/{summary.eidolonsTotal} · {summary.bestiaryDone}/
@@ -615,9 +640,8 @@ export function App() {
                   onClick={() => navigateTo('hub')}
                   className="t0-touch inline-flex max-w-full items-center gap-2 text-left"
                 >
-                  <VermilionCrestSvg size={30} className="shrink-0 lg:hidden" />
-                  <span className="truncate sm:hidden">Type-0 HD</span>
-                  <span className="hidden truncate sm:inline lg:hidden">FF Type-0 HD</span>
+                  <Type0EmblemMark size={32} className="shrink-0 lg:hidden" />
+                  <span className="truncate lg:hidden">Type-0 HD</span>
                   <span className="hidden truncate lg:inline">
                     Final Fantasy Type-0 HD // Orience Tactical Dossier
                   </span>
@@ -633,7 +657,7 @@ export function App() {
                 className="t0-btn-ghost t0-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold sm:px-3"
               >
                 <Search className="h-4 w-4 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
-                <span className="hidden font-codex text-sm sm:inline">Search</span>
+                <span className="hidden font-codex text-sm lg:inline">Search</span>
                 <kbd className="hidden border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] xl:inline">
                   Ctrl+K
                 </kbd>
@@ -653,7 +677,10 @@ export function App() {
                 ) : (
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                <span aria-hidden="true" className="font-mono text-[11px] uppercase">
+                <span aria-hidden="true" className="font-mono text-[11px] uppercase lg:hidden">
+                  Safe {spoilerSafe ? 'ON' : 'OFF'}
+                </span>
+                <span aria-hidden="true" className="hidden font-mono text-[11px] uppercase lg:inline">
                   Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}
                 </span>
               </button>
@@ -672,7 +699,7 @@ export function App() {
                   }`}
                   aria-hidden="true"
                 />
-                <span className="hidden font-codex text-sm sm:inline">
+                <span className="hidden font-codex text-sm lg:inline">
                   {getSyncPillLabel(syncStatus, Boolean(user))}
                 </span>
               </button>
@@ -845,7 +872,10 @@ export function App() {
               AKADEMEIA CENTRAL COMMAND // CLASS ZERO CRIMSON CODEX (PC · PS4 · XBOX ONE)
             </p>
             <p className="inline-flex items-center gap-1.5 font-mono font-semibold tabular-nums text-[var(--text-secondary)]">
-              <Shield className="h-3.5 w-3.5 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
+              <VermilionBirdIcon
+                className="h-4 w-4 text-[var(--accent-crimson-strong)]"
+                aria-hidden="true"
+              />
               <span>
                 {summary.overallDone}/{summary.overallTotal} TRUE 100% ({summary.overallPercent}%)
               </span>
@@ -871,9 +901,9 @@ export function App() {
             tabIndex={-1}
             className="flex h-full w-full max-w-xs flex-col border-l-2 border-t-[3px] border-l-[var(--vermilion)] border-t-[var(--vermilion)] bg-[var(--bg-dossier)] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-dashed border-[var(--border-dashed)] bg-[var(--bg-elevated)] px-4 py-3">
-              <div className="flex items-center gap-2">
-                <VermilionCrestSvg size={28} />
+            <div className="flex items-center justify-between border-b-2 border-[var(--vermilion)] bg-[var(--emblem-paper)] px-4 py-3">
+              <div className="flex items-center gap-2.5">
+                <Type0EmblemMark size={30} />
                 <span className="font-codex text-base font-bold text-[var(--text-primary)]">
                   Crimson Codex
                 </span>
@@ -915,15 +945,14 @@ export function App() {
                         navigateTo(sec.id);
                         focusMainContent();
                       }}
-                      className={`t0-touch flex w-full items-center gap-2.5 px-3 py-2.5 text-left font-codex text-sm font-bold ${
-                        current ? 't0-btn-active' : 't0-btn-ghost'
-                      }`}
+                      className="t0-rail-item t0-touch flex w-full items-center gap-2 py-2.5 pl-2.5 pr-4 text-left text-sm"
                     >
-                      <span className="font-mono text-[10px] text-[var(--text-muted)]">
-                        {sec.code}
+                      <span className="t0-rail-code shrink-0">{sec.code}</span>
+                      <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                      <span className="min-w-0 flex-1 truncate">{sec.label}</span>
+                      <span className="t0-cursor-slot shrink-0">
+                        <Type0TargetCursor active={current} className="h-3 w-4" />
                       </span>
-                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>{sec.label}</span>
                     </button>
                   );
                 })}
@@ -941,20 +970,23 @@ export function App() {
                     <button
                       key={ch.chapter}
                       type="button"
+                      aria-pressed={isCurrentCh}
                       aria-current={isCurrentCh ? 'true' : undefined}
                       onClick={() => {
                         closeOverlay({ skipFocusRestore: true });
                         navigateTo('walkthrough', ch.chapter);
                         focusMainContent();
                       }}
-                      className={`t0-touch flex flex-col items-start justify-center px-2.5 py-2 text-left text-xs ${
-                        isCurrentCh ? 't0-btn-active' : 't0-btn-ghost'
-                      }`}
+                      className="t0-tab-bevel t0-touch flex flex-col items-start justify-center px-3 py-2 text-left text-xs"
                     >
-                      <span className="font-mono font-bold text-[var(--text-primary)]">
+                      <span className="font-mono font-bold">
                         {ch.shortLabel}
                       </span>
-                      <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                      <span
+                        className={`font-mono text-[10px] ${
+                          isCurrentCh ? 'text-white/90' : 'text-[var(--text-muted)]'
+                        }`}
+                      >
                         {ch.freeTimeTotalHours > 0 ? `${ch.freeTimeTotalHours}h Free Time` : 'No Free Time'}
                       </span>
                     </button>

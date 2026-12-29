@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ArrowRight, Award, Search } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Search } from 'lucide-react';
 import { CH7_CUTOFF_ACHIEVEMENT_IDS, getProgressSummary } from '../../data/progressIds';
 import {
   PLATFORM_SUMMARY,
@@ -10,6 +10,7 @@ import {
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import type { ActiveView, GuidePlatform } from '../../types/guide';
+import { AgitoMedalIcon, OrienceCogWatermark } from '../ui/GameIcons';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
 import { TacticalSortieMeter } from '../ui/TacticalSortieMeter';
@@ -88,15 +89,21 @@ export function TrophiesView({ pendingNav, onConsumeNav, onNavigateView }: Troph
 
   return (
     <div className="space-y-5">
-      <header className="t0-dossier t0-brass-rule space-y-3 p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      <header className="t0-dossier t0-brass-rule relative space-y-3 overflow-hidden p-4 sm:p-5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 -top-10 text-[var(--emblem-cog)] opacity-45"
+        >
+          <OrienceCogWatermark className="h-36 w-36" />
+        </div>
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-[1_1_20rem]">
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
               Dossier 06 // Platform Awards &amp; Remaster Specs
             </p>
-            <h1 id="trophies-heading" tabIndex={-1} className="mt-1 flex scroll-mt-36 items-center gap-2 font-codex text-3xl font-bold">
-              <Award className="h-6 w-6 shrink-0 text-[var(--accent-brass-strong)]" aria-hidden="true" />
-              Trophies &amp; Editions
+            <h1 id="trophies-heading" tabIndex={-1} className="mt-1 flex scroll-mt-36 items-center gap-2.5 font-codex text-3xl font-bold">
+              <AgitoMedalIcon className="h-6 w-6 shrink-0 text-[var(--accent-brass-strong)]" aria-hidden="true" />
+              <span>Trophies &amp; Editions</span>
             </h1>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">Track your platform awards, then see what a perfect save needs beyond them.</p>
           </div>

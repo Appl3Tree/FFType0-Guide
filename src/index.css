@@ -13,47 +13,46 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Final Fantasy Type-0 HD — Orience Crimson Codex / Class Zero Military Dossier
-   Dark Default: Crimson Codex Night Ops (#0a0a0c carbon, #131317 gunmetal, #dc2626 vermilion)
-   Light Mode:   Akademeia Manila Field Dossier (#ede7d9 manila stock, #f9f6ef sheet, #b91c1c ink)
-   Zero border-radius (0px sharp dossiers), zero backdrop-filter, strict CSP.
+   Final Fantasy Type-0 HD — Orience Military Dossier & Rubicus Codex
+   Dark Mode:  Obsidian Night Ops (#08080a jet-black, #f5f2eb bone-white, #c81d25 vermilion)
+   Light Mode: Akademeia Bone-White Propaganda Dossier (#f1ece2 stock, #fbf9f4 sheet, #c81d25 ink)
+   Zero border-radius (0px sharp dossiers), zero backdrop-filter, zero cyber-grids, strict CSP.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Light Theme — Akademeia Manila Field Dossier */
-  --bg-ground: #ede7d9;
-  --bg-dossier: #f9f6ef;
-  --bg-elevated: #f2ecdf;
-  --bg-inset: #e7e0cf;
-  --bg-rail: #e3dbc7;
-  --scrim: rgba(20, 20, 22, 0.68);
-  --grid-minor: rgba(20, 20, 22, 0.048);
-  --grid-major: rgba(185, 28, 28, 0.075);
+  /* Light Theme — Akademeia Bone-White Propaganda Poster & Field Dossier */
+  --bg-ground: #f1ece2;
+  --bg-dossier: #fbf9f4;
+  --bg-elevated: #ece5d8;
+  --bg-inset: #e7dfd0;
+  --bg-rail: #e9e2d4;
+  --scrim: rgba(12, 12, 15, 0.72);
+  --slash-crimson-tint: rgba(200, 29, 37, 0.065);
   --meter-slot: #d5cbb5;
 
-  --text-primary: #141416;
-  --text-secondary: #34343a;
-  --text-muted: #525158;
+  --text-primary: #0f0f12;
+  --text-secondary: #2d2d33;
+  --text-muted: #504e56;
 
-  --border-subtle: #b4a890;
-  --border-dashed: #85785f;
+  --border-subtle: #b7ac97;
+  --border-dashed: #847862;
   --border-brass: #9a5806;
-  --border-control: #625949; /* >= 5.2:1 non-text border contrast on manila/briefing sheets */
-  --bracket-ink: #756a55;
+  --border-control: #5d5547; /* >= 5.5:1 non-text border contrast on bone-white sheets */
+  --bracket-ink: #6e6351;
 
-  /* Vermilion Bird Crimson Stamp Ink */
-  --vermilion: #b91c1c;
-  --vermilion-hover: #991b1b;
-  --accent-crimson: #b91c1c;
-  --accent-crimson-strong: #991b1b;
-  --accent-crimson-soft: #f6e0df;
+  /* Type-0 Signature Vermilion-Crimson Ink (#c81d25) */
+  --vermilion: #c81d25;
+  --vermilion-hover: #a1161d;
+  --accent-crimson: #c81d25;
+  --accent-crimson-strong: #9f141b;
+  --accent-crimson-soft: #f8e2e2;
   --accent-crimson-ink: #ffffff;
 
-  /* Cadet Command Brass Ink */
+  /* HD Logo Imperial Gold / Cadet Brass Ink */
   --accent-brass: #9a5806;
-  --accent-brass-strong: #7c4404;
+  --accent-brass-strong: #7a4304;
   --accent-brass-soft: #f5e9ce;
   --accent-brass-ink: #ffffff;
 
@@ -67,46 +66,56 @@
   --accent-crystal-strong: #0c4d37;
   --accent-crystal-soft: #d7ede5;
 
-  --focus-ring: #b91c1c;
+  /* Title Emblem & Slanted Rail Tokens */
+  --emblem-paper: #fbf9f4;
+  --emblem-plate: #fbf9f4;
+  --emblem-ink: #0f0f12;
+  --emblem-cog: rgba(15, 15, 18, 0.14);
+  --emblem-zero-ghost: rgba(15, 15, 18, 0.08);
+  --rail-active-bg: #c81d25;
+  --rail-active-ink: #ffffff;
+  --rail-index-bg: #0f0f12;
+  --rail-index-ink: #f5f2eb;
+
+  --focus-ring: #c81d25;
 }
 
 .dark {
   color-scheme: dark;
 
-  /* Dark Default — Crimson Codex Night Ops */
-  --bg-ground: #0a0a0c;
-  --bg-dossier: #131317;
-  --bg-elevated: #1a1a20;
-  --bg-inset: #0e0e12;
-  --bg-rail: #0d0d10;
-  --scrim: rgba(4, 4, 6, 0.84);
-  --grid-minor: rgba(244, 241, 234, 0.028);
-  --grid-major: rgba(220, 38, 38, 0.07);
-  --meter-slot: #22232d;
+  /* Dark Default — Obsidian Night Ops & Glowing Vermilion Title Screen */
+  --bg-ground: #08080a;
+  --bg-dossier: #111115;
+  --bg-elevated: #18181f;
+  --bg-inset: #0c0c10;
+  --bg-rail: #0a0a0d;
+  --scrim: rgba(4, 4, 6, 0.86);
+  --slash-crimson-tint: rgba(200, 29, 37, 0.075);
+  --meter-slot: #23242e;
 
-  --text-primary: #f4f1ea;
-  --text-secondary: #cbc5b8;
+  --text-primary: #f5f2eb;
+  --text-secondary: #cdc7ba;
   --text-muted: #98938a;
 
-  --border-subtle: #383946;
+  --border-subtle: #343542;
   --border-dashed: #57596b;
   --border-brass: #b87a1a;
-  --border-control: #74788b; /* >= 4.0:1 non-text border contrast on dark sheets */
+  --border-control: #74788b; /* >= 4.2:1 non-text border contrast on obsidian sheets */
   --bracket-ink: #64677a;
 
-  /* Vermilion Bird Crimson (opaque soft surface prevents nested alpha compounding; >= 6.2:1 AA) */
-  --vermilion: #dc2626;
-  --vermilion-hover: #b91c1c;
+  /* Type-0 Signature Vermilion-Crimson (#c81d25 fill -> 6.07:1 white contrast) */
+  --vermilion: #c81d25;
+  --vermilion-hover: #df242d;
   --accent-crimson: #dc2626;
-  --accent-crimson-strong: #ff7373;
-  --accent-crimson-soft: #261114;
+  --accent-crimson-strong: #ff7a7a;
+  --accent-crimson-soft: #261013;
   --accent-crimson-ink: #ffffff;
 
-  /* Cadet Command Brass */
+  /* HD Logo Imperial Gold / Cadet Brass */
   --accent-brass: #d97706;
   --accent-brass-strong: #f6b33c;
   --accent-brass-soft: #24190c;
-  --accent-brass-ink: #0a0a0c;
+  --accent-brass-ink: #08080a;
 
   /* Tactical Steel */
   --accent-steel: #5b92cc;
@@ -117,6 +126,17 @@
   --accent-crystal: #2ea87e;
   --accent-crystal-strong: #5ee0b3;
   --accent-crystal-soft: #0e221c;
+
+  /* Title Emblem & Slanted Rail Tokens */
+  --emblem-paper: #08080a;
+  --emblem-plate: #0b0b0f;
+  --emblem-ink: #f5f2eb;
+  --emblem-cog: rgba(245, 242, 235, 0.14);
+  --emblem-zero-ghost: rgba(245, 242, 235, 0.08);
+  --rail-active-bg: #c81d25;
+  --rail-active-ink: #ffffff;
+  --rail-index-bg: #050507;
+  --rail-index-ink: #f5f2eb;
 
   --focus-ring: #f6b33c;
 }
@@ -138,16 +158,15 @@
   body {
     margin: 0;
     background-color: var(--bg-ground);
-    background-image:
-      linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px),
-      linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
-    background-size:
-      24px 24px,
-      24px 24px,
-      96px 96px,
-      96px 96px;
+    /* Stark Orience propaganda poster ground — zero square cyber-grid */
+    background-image: linear-gradient(
+      128deg,
+      var(--slash-crimson-tint) 0%,
+      transparent 26%,
+      transparent 82%,
+      var(--slash-crimson-tint) 100%
+    );
+    background-attachment: fixed;
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
   }
@@ -196,7 +215,94 @@
 
 @layer components {
   /* ==========================================================================
-     Class Zero Sharp 0px Military Dossier Plates, Classification Bars & L-Brackets
+     Type-0 HD Asymmetric Split-Diagonal Propaganda Title-Screen Lockup
+     ========================================================================== */
+  .t0-title-stage {
+    background-color: var(--emblem-paper);
+    border-top: 4px solid var(--vermilion);
+    border-bottom: 3px solid var(--text-primary);
+    border-left: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .t0-title-crimson-wedge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 306px;
+    background-color: var(--vermilion);
+    background-image: repeating-linear-gradient(
+      -52deg,
+      transparent 0 18px,
+      rgba(0, 0, 0, 0.085) 18px 20px
+    );
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+
+  @media (min-width: 1280px) {
+    .t0-title-crimson-wedge {
+      width: 336px;
+    }
+  }
+
+  /* Mobile / Tablet (<lg) Crimson Propaganda Band */
+  .t0-title-wedge-panel {
+    background-color: var(--vermilion);
+    border-top: 3px solid var(--text-primary);
+  }
+
+  @media (min-width: 1024px) {
+    .t0-title-wedge-panel {
+      background-color: transparent;
+      border-top: 0;
+    }
+  }
+
+  /* Authentic Type-0 Logo Text Knock-Out Border (crisp legibility slashing over calligraphy ring) */
+  .t0-title-slash-text {
+    text-shadow:
+      -2px -2px 0 var(--emblem-paper),
+      2px -2px 0 var(--emblem-paper),
+      -2px 2px 0 var(--emblem-paper),
+      2px 2px 0 var(--emblem-paper),
+      0 0 10px var(--emblem-paper);
+  }
+
+  /* Signature Type-0 Razor Horizontal Title Rule Ending in Diagonal Crimson Blade Cut */
+  .t0-title-underline {
+    height: 4px;
+    background-image: linear-gradient(
+      90deg,
+      var(--text-primary) 0%,
+      var(--text-primary) 70%,
+      var(--vermilion) 70%,
+      var(--vermilion) 100%
+    );
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+
+  /* Japanese Calligraphy Hanko Stamp (零式) */
+  .t0-hanko-seal {
+    background-color: var(--vermilion);
+    color: #ffffff;
+    border: 2px solid var(--emblem-paper);
+    box-shadow: 0 0 0 1.5px var(--vermilion);
+    text-shadow: none;
+  }
+
+  /* Slanted Propaganda Subtitle Ribbon */
+  .t0-slash-ribbon {
+    background-color: var(--rail-index-bg);
+    color: var(--rail-index-ink);
+    border-left: 4px solid var(--vermilion);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 0 100%);
+    padding-right: 1.35rem;
+  }
+
+  /* ==========================================================================
+     Class Zero Sharp 0px Military Dossier Plates, Diagonal Slashes & L-Brackets
      ========================================================================== */
   .t0-dossier {
     background-color: var(--bg-dossier);
@@ -210,7 +316,7 @@
       linear-gradient(var(--bracket-ink), var(--bracket-ink)),
       linear-gradient(var(--bracket-ink), var(--bracket-ink));
     background-size:
-      44px 4px,
+      48px 4px,
       9px 1px,
       1px 9px,
       9px 1px,
@@ -224,23 +330,37 @@
     background-repeat: no-repeat;
   }
 
-  /* Command Hero & Modal Dossier Header Rule — Full 3px Vermilion Bar + Brass Sub-Rule */
+  /* Dossier & Modal Header Rule — 3px Vermilion Bar + Diagonal Propaganda Slash Stripe */
   .t0-brass-rule {
     border-top: 3px solid var(--vermilion);
     box-shadow: inset 0 1px 0 var(--border-brass);
     background-image:
+      linear-gradient(
+        122deg,
+        transparent 0%,
+        transparent 87%,
+        var(--vermilion) 87%,
+        var(--vermilion) 89.2%,
+        transparent 89.2%,
+        transparent 91%,
+        var(--accent-brass) 91%,
+        var(--accent-brass) 92.2%,
+        transparent 92.2%
+      ),
       linear-gradient(var(--vermilion), var(--vermilion)),
       linear-gradient(var(--accent-brass), var(--accent-brass)),
       linear-gradient(var(--accent-brass), var(--accent-brass)),
       linear-gradient(var(--vermilion), var(--vermilion)),
       linear-gradient(var(--vermilion), var(--vermilion));
     background-size:
-      68px 4px,
+      100% 10px,
+      72px 4px,
       12px 1px,
       1px 12px,
       12px 1px,
       1px 12px;
     background-position:
+      0 0,
       0 0,
       100% 0,
       100% 0,
@@ -291,7 +411,7 @@
     font-family: 'Barlow Condensed', 'IBM Plex Sans', sans-serif;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.065em;
     transition: background-color 120ms ease, border-color 120ms ease;
   }
 
@@ -336,9 +456,13 @@
   }
 
   .t0-hub-link:hover {
-    background-color: var(--accent-crimson-soft);
+    background-color: var(--vermilion);
     border-color: var(--vermilion);
-    color: var(--accent-crimson-strong);
+    color: var(--accent-crimson-ink);
+  }
+
+  .t0-hub-link:hover span {
+    color: var(--accent-crimson-ink);
   }
 
   .t0-hub-link:focus-visible {
@@ -346,29 +470,158 @@
     outline-offset: 2px;
   }
 
-  /* Left-Docked Akademeia Command Rail Item (Barlow Condensed Military Stencil) */
+  /* ==========================================================================
+     Slanted Crimson-Wipe Military Dossier Navigation (Type-0 In-Game Field Menu)
+     Uses ::before clip-path polygon so button :focus-visible rings NEVER clip.
+     ========================================================================== */
   .t0-rail-item {
-    border-left: 4px solid transparent;
+    position: relative;
+    isolation: isolate;
     border-radius: 0 !important;
     color: var(--text-secondary);
     font-family: 'Barlow Condensed', 'IBM Plex Sans', sans-serif;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.055em;
-    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    letter-spacing: 0.06em;
+    transition: color 120ms ease;
+  }
+
+  .t0-rail-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--bg-dossier);
+    border-left: 3px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+    transition: background-color 120ms ease, border-color 120ms ease;
   }
 
   .t0-rail-item:hover {
-    background-color: var(--bg-elevated);
-    border-left-color: var(--border-brass);
     color: var(--text-primary);
   }
 
+  .t0-rail-item:hover::before {
+    background-color: var(--bg-elevated);
+    border-left: 4px solid var(--vermilion);
+    border-bottom-color: var(--vermilion);
+  }
+
   .t0-rail-item[aria-current='page'] {
-    background-color: var(--accent-crimson-soft);
-    border-left-color: var(--vermilion);
-    color: var(--accent-crimson-strong);
+    color: var(--rail-active-ink);
     font-weight: 700;
+  }
+
+  .t0-rail-item[aria-current='page']::before {
+    background-color: var(--rail-active-bg);
+    background-image: linear-gradient(
+      115deg,
+      transparent 0%,
+      transparent 82%,
+      rgba(0, 0, 0, 0.24) 82%,
+      rgba(0, 0, 0, 0.24) 100%
+    );
+    border-left: 4px solid var(--accent-brass);
+    border-bottom: 1px solid var(--rail-active-bg);
+  }
+
+  /* Class Zero Index Stamp (00..06) inside slanted rail bars */
+  .t0-rail-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.55rem;
+    padding: 0.1rem 0.25rem;
+    background-color: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.1;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .t0-rail-item:hover .t0-rail-code {
+    border-color: var(--vermilion);
+    color: var(--accent-crimson-strong);
+  }
+
+  .t0-rail-item[aria-current='page'] .t0-rail-code {
+    background-color: var(--rail-index-bg);
+    border-color: var(--rail-index-bg);
+    color: var(--rail-index-ink);
+  }
+
+  /* Double-Chevron Military Target Cursor Slot */
+  .t0-cursor-slot {
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 120ms ease, transform 120ms ease;
+  }
+
+  .t0-rail-item:hover .t0-cursor-slot,
+  .t0-rail-item:focus-visible .t0-cursor-slot,
+  .t0-rail-item[aria-current='page'] .t0-cursor-slot {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t0-cursor-slot {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* ==========================================================================
+     Beveled Rubicus Sub-View Tabs & Slanted Chapter Selector (Type-0 Top Tabs)
+     Uses ::before clip-path polygon so :focus-visible outline stays unclipped.
+     ========================================================================== */
+  .t0-tab-bevel {
+    position: relative;
+    isolation: isolate;
+    color: var(--text-primary);
+    font-family: 'Barlow Condensed', 'IBM Plex Sans', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 120ms ease;
+  }
+
+  .t0-tab-bevel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--bg-elevated);
+    border-bottom: 2px solid var(--border-control);
+    border-top: 1px solid var(--border-subtle);
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .t0-tab-bevel:hover:not([aria-selected='true']):not([aria-pressed='true']) {
+    color: var(--accent-crimson-strong);
+  }
+
+  .t0-tab-bevel:hover:not([aria-selected='true']):not([aria-pressed='true'])::before {
+    background-color: var(--accent-crimson-soft);
+    border-bottom-color: var(--vermilion);
+    border-top-color: var(--vermilion);
+  }
+
+  .t0-tab-bevel[aria-selected='true'],
+  .t0-tab-bevel[aria-pressed='true'] {
+    color: var(--rail-active-ink);
+    font-weight: 700;
+  }
+
+  .t0-tab-bevel[aria-selected='true']::before,
+  .t0-tab-bevel[aria-pressed='true']::before {
+    background-color: var(--rail-active-bg);
+    border-top-color: var(--rail-active-bg);
+    border-bottom: 2px solid var(--accent-brass);
   }
 
   /* ==========================================================================

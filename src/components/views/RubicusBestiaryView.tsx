@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Compass, Search, Skull } from 'lucide-react';
+import { Compass, Search } from 'lucide-react';
 import { getProgressSummary } from '../../data/progressIds';
 import {
   BESTIARY_CATEGORY_ORDER,
@@ -8,6 +8,7 @@ import {
 } from '../../data/rubicusBestiary';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
+import { OrienceCogWatermark, RubicusCodexIcon } from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { T0Checkbox } from '../ui/T0Checkbox';
@@ -94,13 +95,19 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
 
   return (
     <div className="space-y-5">
-      <header className="t0-dossier t0-brass-rule p-4 sm:p-5">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-steel-strong)]">
+      <header className="t0-dossier t0-brass-rule relative overflow-hidden p-4 sm:p-5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 -top-10 text-[var(--emblem-cog)] opacity-45"
+        >
+          <OrienceCogWatermark className="h-36 w-36" />
+        </div>
+        <p className="relative z-10 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-steel-strong)]">
           Dossier 04 // Rubicus Enemy Compendium
         </p>
-        <h1 id="bestiary-heading" tabIndex={-1} className="mt-1 flex scroll-mt-36 items-center gap-2 font-codex text-3xl font-bold">
-          <Skull className="h-6 w-6 shrink-0 text-[var(--accent-steel-strong)]" aria-hidden="true" />
-          Rubicus Bestiary
+        <h1 id="bestiary-heading" tabIndex={-1} className="relative z-10 mt-1 flex scroll-mt-36 items-center gap-2.5 font-codex text-3xl font-bold">
+          <RubicusCodexIcon className="h-6 w-6 shrink-0 text-[var(--accent-steel-strong)]" aria-hidden="true" />
+          <span>Rubicus Bestiary</span>
         </h1>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">
           Find enemies by name, location, or drop. Check a foe off once it appears in your Rubicus Enemy Compendium.
