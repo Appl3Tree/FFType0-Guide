@@ -295,7 +295,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
 
   return (
     <div className="space-y-6">
-      {/* Asymmetric Split-Diagonal Type-0 HD Title-Screen Lockup & Dual-Track Telemetry */}
+      {/* Asymmetric Split-Diagonal Type-0 HD Title-Screen Lockup & Progress Summary */}
       <section aria-label="Final Fantasy Type-0 HD Command Briefing" className="space-y-0">
         <GameEmblem
           platformBadge={platformInfo.badge}
@@ -321,7 +321,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
           />
         </div>
 
-        {/* Integrated Dual-Track Orience Briefing Telemetry Strip */}
+        {/* Integrated Dual-Track Orience Progress Summary Strip */}
         <div className="grid border-x border-b border-[var(--border-subtle)] bg-[var(--bg-dossier)] md:grid-cols-2 md:divide-x md:divide-[var(--border-subtle)]">
           {/* Track 1: Platform 100% */}
           <div className="flex flex-col justify-between gap-3 border-b border-[var(--border-subtle)] border-l-[4px] border-l-[var(--accent-brass)] p-4 md:border-b-0">
@@ -651,10 +651,10 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         <div className="flex flex-wrap items-end justify-between gap-2 border-b border-dashed border-[var(--border-dashed)] pb-3.5">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
-              Dual-Track Audit
+              Completion Overview
             </p>
             <h2 className="mt-0.5 font-codex text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
-              Complete Dual-Track Completion Ledger
+              Completion Ledger
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
               Select any category row to jump straight to its dedicated checklist tab.
@@ -709,7 +709,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                                 ? 't0-stamp-steel'
                                 : row.trackLabel === 'Finis' || row.trackLabel === 'Platform 100%'
                                   ? 't0-stamp-brass'
-                                  : 't0-badge-muted text-[10px]'
+                                  : 't0-badge-muted text-[11px]'
                         }`}
                       >
                         {isComplete ? 'Cleared' : row.trackLabel}
@@ -750,14 +750,14 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
         <div className="flex flex-wrap items-end justify-between gap-2 border-b border-dashed border-[var(--border-dashed)] pb-3.5">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
-              Orience Operations Dossier
+              Orience Operations
             </p>
             <h2 className="mt-0.5 font-codex text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
-              8-Chapter Campaign Briefing Grid
+              8-Chapter Campaign Overview
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
               One Free Time day equals 12 usable hours. Select any chapter to open its step-by-step
-              walkthrough and inline dossiers.
+              walkthrough and checklists.
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--accent-brass-strong)]">
@@ -842,8 +842,8 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
               aria-hidden="true"
             />
             <div className="min-w-0">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
-                Playthrough Architecture
+              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
+                Playthrough Overview
               </p>
               <h2 className="font-codex text-base font-bold text-[var(--text-primary)] sm:text-lg">
                 Multi-Playthrough Route &amp; New Game+ Carryover Schematic

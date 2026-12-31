@@ -103,7 +103,7 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
           <OrienceCogWatermark className="h-36 w-36" />
         </div>
         <p className="relative z-10 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-steel-strong)]">
-          Dossier 04 // Rubicus Enemy Compendium
+          04 // Rubicus Enemy Compendium
         </p>
         <h1 id="bestiary-heading" tabIndex={-1} className="relative z-10 mt-1 flex scroll-mt-36 items-center gap-2.5 font-codex text-3xl font-bold">
           <RubicusCodexIcon className="h-6 w-6 shrink-0 text-[var(--accent-steel-strong)]" aria-hidden="true" />

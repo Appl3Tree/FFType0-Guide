@@ -986,7 +986,7 @@ export function ArsenalAndShopsView({
           <OrienceCogWatermark className="h-36 w-36" />
         </div>
         <p className="relative z-10 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
-          Dossier 05 // Rubrum Armory &amp; Supply
+          05 // Rubrum Armory &amp; Supply
         </p>
         <h1
           id="arsenal-heading"

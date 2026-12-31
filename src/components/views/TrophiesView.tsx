@@ -100,7 +100,7 @@ export function TrophiesView({ pendingNav, onConsumeNav, onNavigateView }: Troph
         <div className="relative z-10 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-[1_1_20rem]">
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-brass-strong)]">
-              Dossier 06 // Platform Awards &amp; Remaster Specs
+              06 // Platform Awards &amp; Remaster Specs
             </p>
             <h1 id="trophies-heading" tabIndex={-1} className="mt-1 flex scroll-mt-36 items-center gap-2.5 font-codex text-3xl font-bold">
               <AgitoMedalIcon className="h-6 w-6 shrink-0 text-[var(--accent-brass-strong)]" aria-hidden="true" />

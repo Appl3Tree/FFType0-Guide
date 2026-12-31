@@ -29,7 +29,7 @@
   --bg-inset: #e7dfd0;
   --bg-rail: #e9e2d4;
   --scrim: rgba(12, 12, 15, 0.72);
-  --slash-crimson-tint: rgba(200, 29, 37, 0.065);
+  --slash-crimson-tint: rgba(200, 29, 37, 0.045);
   --meter-slot: #d5cbb5;
 
   --text-primary: #0f0f12;
@@ -66,6 +66,13 @@
   --accent-crystal-strong: #0c4d37;
   --accent-crystal-soft: #d7ede5;
 
+  /* Soft-Tint Chip Borders */
+  --chip-crimson-border: rgba(200, 29, 37, 0.28);
+  --chip-brass-border: rgba(154, 88, 6, 0.26);
+  --chip-steel-border: rgba(30, 75, 122, 0.24);
+  --chip-crystal-border: rgba(17, 100, 72, 0.24);
+  --chip-muted-border: rgba(15, 15, 18, 0.16);
+
   /* Title Emblem & Slanted Rail Tokens */
   --emblem-paper: #fbf9f4;
   --emblem-plate: #fbf9f4;
@@ -90,7 +97,7 @@
   --bg-inset: #0c0c10;
   --bg-rail: #0a0a0d;
   --scrim: rgba(4, 4, 6, 0.86);
-  --slash-crimson-tint: rgba(200, 29, 37, 0.075);
+  --slash-crimson-tint: rgba(200, 29, 37, 0.055);
   --meter-slot: #23242e;
 
   --text-primary: #f5f2eb;
@@ -127,6 +134,13 @@
   --accent-crystal-strong: #5ee0b3;
   --accent-crystal-soft: #0e221c;
 
+  /* Soft-Tint Chip Borders */
+  --chip-crimson-border: rgba(220, 38, 38, 0.36);
+  --chip-brass-border: rgba(217, 119, 6, 0.32);
+  --chip-steel-border: rgba(91, 146, 204, 0.30);
+  --chip-crystal-border: rgba(46, 168, 126, 0.30);
+  --chip-muted-border: rgba(245, 242, 235, 0.14);
+
   /* Title Emblem & Slanted Rail Tokens */
   --emblem-paper: #08080a;
   --emblem-plate: #0b0b0f;
@@ -158,15 +172,13 @@
   body {
     margin: 0;
     background-color: var(--bg-ground);
-    /* Stark Orience propaganda poster ground — zero square cyber-grid */
+    /* Calm vellum/obsidian surface with a single subtle top vermilion tint */
     background-image: linear-gradient(
-      128deg,
+      180deg,
       var(--slash-crimson-tint) 0%,
-      transparent 26%,
-      transparent 82%,
-      var(--slash-crimson-tint) 100%
+      transparent 220px
     );
-    background-attachment: fixed;
+    background-repeat: no-repeat;
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
   }
@@ -232,10 +244,10 @@
     bottom: 0;
     width: 306px;
     background-color: var(--vermilion);
-    background-image: repeating-linear-gradient(
-      -52deg,
-      transparent 0 18px,
-      rgba(0, 0, 0, 0.085) 18px 20px
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(0, 0, 0, 0.1) 100%
     );
     clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
     pointer-events: none;
@@ -302,71 +314,22 @@
   }
 
   /* ==========================================================================
-     Class Zero Sharp 0px Military Dossier Plates, Diagonal Slashes & L-Brackets
+     Class Zero Sharp 0px Reading Cards & Crimson Codex Header Rules
      ========================================================================== */
   .t0-dossier {
     background-color: var(--bg-dossier);
     border: 1px solid var(--border-subtle);
     border-radius: 0 !important;
-    /* Top-left 4px vermilion classification bar + sharp tactical corner L-brackets */
-    background-image:
-      linear-gradient(var(--vermilion), var(--vermilion)),
-      linear-gradient(var(--bracket-ink), var(--bracket-ink)),
-      linear-gradient(var(--bracket-ink), var(--bracket-ink)),
-      linear-gradient(var(--bracket-ink), var(--bracket-ink)),
-      linear-gradient(var(--bracket-ink), var(--bracket-ink));
-    background-size:
-      48px 4px,
-      9px 1px,
-      1px 9px,
-      9px 1px,
-      1px 9px;
-    background-position:
-      0 0,
-      100% 0,
-      100% 0,
-      100% 100%,
-      100% 100%;
-    background-repeat: no-repeat;
   }
 
-  /* Dossier & Modal Header Rule — 3px Vermilion Bar + Diagonal Propaganda Slash Stripe */
+  /* Section Header & Modal Single Top Accent Rule */
   .t0-brass-rule {
-    border-top: 3px solid var(--vermilion);
+    border-top: 2px solid var(--vermilion);
+  }
+
+  /* Reserved Crimson Codex Double-Border Ornament — Active Free-Time & Cutoff Callouts Only */
+  .t0-cutoff-ornament {
     box-shadow: inset 0 1px 0 var(--border-brass);
-    background-image:
-      linear-gradient(
-        122deg,
-        transparent 0%,
-        transparent 87%,
-        var(--vermilion) 87%,
-        var(--vermilion) 89.2%,
-        transparent 89.2%,
-        transparent 91%,
-        var(--accent-brass) 91%,
-        var(--accent-brass) 92.2%,
-        transparent 92.2%
-      ),
-      linear-gradient(var(--vermilion), var(--vermilion)),
-      linear-gradient(var(--accent-brass), var(--accent-brass)),
-      linear-gradient(var(--accent-brass), var(--accent-brass)),
-      linear-gradient(var(--vermilion), var(--vermilion)),
-      linear-gradient(var(--vermilion), var(--vermilion));
-    background-size:
-      100% 10px,
-      72px 4px,
-      12px 1px,
-      1px 12px,
-      12px 1px,
-      1px 12px;
-    background-position:
-      0 0,
-      0 0,
-      100% 0,
-      100% 0,
-      0 100%,
-      0 100%;
-    background-repeat: no-repeat;
   }
 
   .t0-field-ground {
@@ -537,7 +500,7 @@
     border: 1px solid var(--border-subtle);
     color: var(--text-muted);
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     line-height: 1.1;
     transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
@@ -625,7 +588,7 @@
   }
 
   /* ==========================================================================
-     Classified Rubber-Stamp & Stencil Classification Badges (0px, 1.5px border)
+     Calm Soft-Tint Classification Chips & High-Priority Cutoff Stamps
      ========================================================================== */
   .t0-badge-crimson,
   .t0-badge-brass,
@@ -638,14 +601,14 @@
   .t0-stamp-crystal {
     border-radius: 0 !important;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     line-height: 1.2;
   }
 
   .t0-badge-crimson {
     background-color: var(--accent-crimson-soft);
     color: var(--accent-crimson-strong);
-    border: 1.5px solid var(--vermilion);
+    border: 1px solid var(--chip-crimson-border);
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-weight: 600;
   }
@@ -653,7 +616,7 @@
   .t0-badge-brass {
     background-color: var(--accent-brass-soft);
     color: var(--accent-brass-strong);
-    border: 1.5px solid var(--accent-brass);
+    border: 1px solid var(--chip-brass-border);
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-weight: 600;
   }
@@ -661,7 +624,7 @@
   .t0-badge-steel {
     background-color: var(--accent-steel-soft);
     color: var(--accent-steel-strong);
-    border: 1.5px solid var(--accent-steel);
+    border: 1px solid var(--chip-steel-border);
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-weight: 600;
   }
@@ -669,7 +632,7 @@
   .t0-badge-crystal {
     background-color: var(--accent-crystal-soft);
     color: var(--accent-crystal-strong);
-    border: 1.5px solid var(--accent-crystal);
+    border: 1px solid var(--chip-crystal-border);
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-weight: 600;
   }
@@ -677,59 +640,55 @@
   .t0-badge-muted {
     background-color: var(--bg-inset);
     color: var(--text-secondary);
-    border: 1.5px solid var(--border-control);
+    border: 1px solid var(--chip-muted-border);
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-weight: 600;
   }
 
-  /* High-Priority Classified Rubber-Stamp Tags (MISSABLE, FINIS, NG+ CODEX, S-RANK) */
+  /* High-Priority Cutoff & Status Chips */
   .t0-stamp-crimson {
     background-color: var(--accent-crimson-soft);
     color: var(--accent-crimson-strong);
-    border: 1.5px solid var(--vermilion);
-    box-shadow: inset 0 0 0 1px var(--bg-dossier);
+    border: 1px solid var(--vermilion);
     font-family: 'Barlow Condensed', 'IBM Plex Mono', sans-serif;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
   }
 
   .t0-stamp-brass {
     background-color: var(--accent-brass-soft);
     color: var(--accent-brass-strong);
-    border: 1.5px solid var(--accent-brass);
-    box-shadow: inset 0 0 0 1px var(--bg-dossier);
+    border: 1px solid var(--chip-brass-border);
     font-family: 'Barlow Condensed', 'IBM Plex Mono', sans-serif;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
   }
 
   .t0-stamp-steel {
     background-color: var(--accent-steel-soft);
     color: var(--accent-steel-strong);
-    border: 1.5px solid var(--accent-steel);
-    box-shadow: inset 0 0 0 1px var(--bg-dossier);
+    border: 1px solid var(--chip-steel-border);
     font-family: 'Barlow Condensed', 'IBM Plex Mono', sans-serif;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
   }
 
   .t0-stamp-crystal {
     background-color: var(--accent-crystal-soft);
     color: var(--accent-crystal-strong);
-    border: 1.5px solid var(--accent-crystal);
-    box-shadow: inset 0 0 0 1px var(--bg-dossier);
+    border: 1px solid var(--chip-crystal-border);
     font-family: 'Barlow Condensed', 'IBM Plex Mono', sans-serif;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
   }
 
-  /* Tactical Callout Strips — Sharp 0px with 4px Left Classification Bar */
+  /* Crimson Callout Strip — Clean Single Border + 4px Left Bar */
   .t0-callout-crimson {
     background-color: var(--accent-crimson-soft);
     border-left: 4px solid var(--vermilion);
-    border-top: 1px solid var(--border-subtle);
-    border-right: 1px solid var(--border-subtle);
-    border-bottom: 1px solid var(--border-subtle);
+    border-top: 1px solid var(--chip-crimson-border);
+    border-right: 1px solid var(--chip-crimson-border);
+    border-bottom: 1px solid var(--chip-crimson-border);
     border-radius: 0 !important;
   }
 

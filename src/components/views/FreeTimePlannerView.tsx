@@ -305,7 +305,7 @@ const FreeTimeSlotCalculator = memo(function FreeTimeSlotCalculator({
       id="freetime-slot-calculator"
       tabIndex={-1}
       aria-labelledby="freetime-calc-heading"
-      className="t0-dossier t0-brass-rule scroll-mt-36 space-y-4 p-4 focus:outline-none sm:p-5"
+      className="t0-dossier t0-brass-rule t0-cutoff-ornament scroll-mt-36 space-y-4 p-4 focus:outline-none sm:p-5"
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
@@ -838,7 +838,7 @@ export function FreeTimePlannerView({ pendingNav, onConsumeNav }: FreeTimePlanne
         <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
-              Dossier 02 // Akademeia Scheduling &amp; Field Orders
+              02 // Akademeia Scheduling &amp; Field Orders
             </p>
             <h1 className="mt-1 flex items-center gap-2.5 font-codex text-3xl font-bold text-[var(--text-primary)]">
               <AkademeiaClockIcon

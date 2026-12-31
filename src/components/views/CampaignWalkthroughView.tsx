@@ -57,7 +57,7 @@ import type {
   WalkthroughStep,
 } from '../../types/guide';
 import { BossQuickCardPanel } from '../ui/BossQuickCardPanel';
-import { ClassZeroBladeCardIcon, OrienceCogWatermark } from '../ui/GameIcons';
+import { ClassZeroBladeCardIcon } from '../ui/GameIcons';
 import { PlaystyleSelector } from '../ui/PlaystyleSelector';
 import { PreCutoffGate } from '../ui/PreCutoffGate';
 import { RecoveryBadge } from '../ui/RecoveryBadge';
@@ -861,11 +861,11 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
         </div>
       )}
 
-      {/* Zero-Redirect Inline Collapsible Dossiers */}
+      {/* Inline Collapsible Step Checklists */}
       {hasLinkedDossiers && (
         <div className="mt-4 space-y-2 border-t border-dashed border-[var(--border-dashed)] pt-3.5">
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
-            Inline Step Dossiers — Check Off Directly Without Leaving This Chapter
+            Chapter Checklists — Check Off Directly Here
           </p>
 
           {/* 1. Ch. 8 PT1-Mandatory Missable Scenes (Crimson Framed) */}
@@ -1597,18 +1597,12 @@ export function CampaignWalkthroughView({
 
   return (
     <div className="space-y-5">
-      {/* Top Chapter 1–8 Tactical Selector & Side-by-Side Companion Toolbar */}
-      <section className="t0-dossier t0-brass-rule relative overflow-hidden p-4">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-10 -top-10 text-[var(--emblem-cog)] opacity-45"
-        >
-          <OrienceCogWatermark className="h-36 w-36" />
-        </div>
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-3">
+      {/* Top Chapter 1–8 Selector & Companion Toolbar */}
+      <section className="t0-dossier t0-brass-rule p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
-              Dossier 01 // Orience Operations · {playstyleSummary.shortLabel} ({playstyleSummary.percent}%)
+              01 // Orience Operations · {playstyleSummary.shortLabel} ({playstyleSummary.percent}%)
             </p>
             <h1 className="mt-1 flex items-center gap-2.5 font-codex text-3xl font-bold text-[var(--text-primary)]">
               <ClassZeroBladeCardIcon
@@ -1772,8 +1766,8 @@ export function CampaignWalkthroughView({
             className={`flex flex-col justify-between gap-3 p-3.5 sm:flex-row sm:items-center sm:p-4 ${
               nextCutoff
                 ? nextCutoff.recoveryStatus === 'permanent'
-                  ? 't0-callout-crimson'
-                  : 't0-callout-brass'
+                  ? 't0-callout-crimson t0-cutoff-ornament'
+                  : 't0-callout-brass t0-cutoff-ornament'
                 : 't0-callout-crystal'
             }`}
           >

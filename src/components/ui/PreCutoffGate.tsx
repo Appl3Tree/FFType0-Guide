@@ -41,8 +41,8 @@ export const PreCutoffGate = memo(function PreCutoffGate({
           : evaluation.safeToAdvance
             ? 't0-callout-crystal'
             : isPermanent
-              ? 't0-callout-crimson'
-              : 't0-callout-brass'
+              ? 't0-callout-crimson t0-cutoff-ornament'
+              : 't0-callout-brass t0-cutoff-ornament'
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">

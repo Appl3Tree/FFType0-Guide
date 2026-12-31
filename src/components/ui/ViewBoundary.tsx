@@ -35,7 +35,7 @@ export class ViewBoundary extends Component<ViewBoundaryProps, ViewBoundaryState
               Unable to display {this.props.sectionName}
             </h2>
             <p className="text-sm text-[var(--text-secondary)]">
-              Something interrupted loading this dossier section. Your checklist progress and field
+              Something interrupted loading this guide section. Your checklist progress and field
               notes remain safely saved.
             </p>
             <button
@@ -100,7 +100,7 @@ export class ModalErrorBoundary extends Component<
               />
               <p className="text-[var(--text-primary)]">
                 We could not load this dialog right now. Check your connection and try again, or
-                close to return to your dossier.
+                close to return to your guide.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">

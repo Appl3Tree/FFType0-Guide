@@ -359,7 +359,7 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
         <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crystal-strong)]">
-              Dossier 03 // Relics, Covenants &amp; Endgame Mastery
+              03 // Relics, Covenants &amp; Endgame Mastery
             </p>
             <h1 className="mt-1 flex items-center gap-2.5 font-codex text-3xl font-bold text-[var(--text-primary)]">
               <LcieCrystalBrandIcon

@@ -171,7 +171,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       open={open}
       onClose={onClose}
       title="Backup & Restore Progress"
-      subtitle="Export a portable copy of your Crimson Codex dossier or restore from an earlier backup."
+      subtitle="Export a portable copy of your Crimson Codex progress or restore from an earlier backup."
       maxWidthClass="max-w-xl"
     >
       <div className="space-y-4">
