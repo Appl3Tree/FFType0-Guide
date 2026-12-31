@@ -223,9 +223,9 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Defeat Dáinsleif in the final courtyard to clear Chapter 1 and unlock Fire SHG on Officer.',
     ],
     sRank: {
-      clearTime: '07:00', target: 40, casualties: 0,
+      clearTime: '08:00', target: 40, casualties: 0,
       firstClear: [{ officer: 'Fire SHG + Megalixir', agito: 'Power Sash', finis: 'Crystal Gloves' }],
-      note: 'You cannot replay this mission from the title screen. Aim for 07:00 or less for the HD S-Rank (reported; some guides list 08:00) and harvest nearly every enemy (about 45 Phantoma available). Aim for 16 at the first Relic Terminal, 25 after Airship Landing, and 40 by the time you place the magicite. Try to reach the final save point by 5:30.',
+      note: 'You cannot replay this mission from the title screen. Finish in 08:00 or less for the HD S-Rank and harvest nearly every enemy (about 45 Phantoma available). Aim for 16 at the first Relic Terminal, 25 after Airship Landing, and 40 by the time you place the magicite. Try to reach the final save point by 5:30 to keep a comfortable pace.',
     },
     recoveryStatus: 'next-playthrough',
     bossQuickCards: [
@@ -1111,7 +1111,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     objectives: [
       'Take the stealth route for Blizzard ROK and the lab orders for Seven’s, Trey’s, and King’s weapons.',
       'Use a Reraise item or Rem’s Undying Wish before stepping onto the Transport Route MA-2 bridge. The ambush always knocks out your lead; Reraise brings them back.',
-      'Defeat Brionac for Rubicante, then survive about 3 minutes against Nimbus (guide-reported timer). Land 30 hits for Tiz’s Prayer if you accept his order.',
+      'Defeat Brionac for Rubicante, then survive roughly 3 minutes against Nimbus (there is no visible countdown clock on screen). Land 30 hits for Tiz’s Prayer if you accept his order.',
     ],
     recoveryStatus: 'mission-replay',
     bossQuickCards: [
@@ -1128,7 +1128,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       {
         bestiaryId: 'persona-02',
         bossName: 'Nimbus (Scripted Survival)',
-        encounterNote: 'Survive about 3 minutes (guide-reported timer)',
+        encounterNote: 'Survive roughly 3 minutes (no on-screen countdown clock)',
         weakness: 'Cannot be defeated; focus on dodging',
         immuneResist: 'Invulnerable in Playthrough 1',
         keyDropOrReward: '30-Hit SO: Tiz\'s Prayer',
@@ -1180,7 +1180,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       },
       {
         title: 'Nimbus · Unwinnable survival fight',
-        instructions: 'Stay alive until Nimbus withdraws after about 3 minutes (guide-reported timer). Hug the far left or right wall when he sweeps the room with lasers. Move around the edge, tapping lock-on (R1/RB) to reacquire him after teleports. Dodge sideways out of melee combos and off the light-pillar sigils, then use quick ranged hits for the order.',
+        instructions: 'Stay alive until Nimbus withdraws after roughly 3 minutes (there is no visible countdown clock on screen). Hug the far left or right wall when he sweeps the room with lasers. Move around the edge, tapping lock-on (R1/RB) to reacquire him after teleports. Dodge sideways out of melee combos and off the light-pillar sigils, then use quick ranged hits for the order.',
         orders: [{ objective: 'Land 30 hits with the active leader.', time: '3:00', effect: 'Freecast 1:00', reward: 'Tiz’s Prayer' }],
       },
     ],
@@ -1719,7 +1719,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         { condition: 'With the scripted Bahamut ZERO summon', officer: 'Fire MIS', agito: 'Shock Armor (Armory)', finis: 'Turbo Ether (Orderly Shop)' },
         { condition: 'Without an Eidolon', officer: 'Lunar Armlet (Armory)', agito: 'Platinum Bangle (Armory)', finis: 'Mythril Bangle (Armory)' },
       ],
-      note: 'Aim for 22:00 or less on either route (tested in HD; the official guide’s 35:00 allowance with an Eidolon is disputed). Harvest throughout the mission to reach 64 Phantoma by the second stop at Dominion HQ.',
+      note: 'Aim for 22:00 or less on either route for a safe S-Rank (whether clears between 22:00 and 35:00 still qualify is not confirmed). Harvest throughout the mission to reach 64 Phantoma by the second stop at Dominion HQ.',
     },
     route: [
       { title: 'Area 1 · Turret defense', orders: [{ objective: 'Shoot down 15 Wingverns.', time: '1:30', effect: 'Protect 0:30', reward: 'Killer Knuckles (Eight)' }] },

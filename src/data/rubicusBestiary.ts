@@ -1297,7 +1297,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     affinities: 'Scripted survival encounter; logged in Historical Personae rather than the main Rubicus enemy list.',
     statusImmunities: 'Invulnerable to standard defeat in Playthrough 1.',
     sightWindow:
-      'Survive about 3 minutes until Nimbus withdraws (guide-reported timer). Land 30 hits during the Special Order for Tiz’s Prayer.',
+      'Survive roughly 3 minutes until Nimbus withdraws (no countdown clock appears on screen). Land 30 hits during the Special Order for Tiz’s Prayer.',
     dropsAndPhantoma: 'No drops; Special Order awards Tiz’s Prayer.',
     tactics:
       'Deploy a single agile dodger (Ace or Eight), strafe perpendicular to the glowing ground light-pillar sigils, and weave fast hits if chasing the 30-hit Special Order.',
