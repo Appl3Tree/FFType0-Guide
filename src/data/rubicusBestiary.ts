@@ -1294,8 +1294,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     name: 'Nimbus',
     category: 'Historical Personae (Lookup Only)',
     locations: 'Chapter 3 (Operation MA Demolition).',
-    baseHp: 'Scripted (unwinnable in Playthrough 1)',
-    affinities: 'Scripted survival encounter; logged in Historical Personae rather than Enemy Compendium.',
+    affinities: 'Scripted survival encounter; logged in Historical Personae rather than the main Rubicus enemy list.',
     statusImmunities: 'Invulnerable to standard defeat in Playthrough 1.',
     sightWindow:
       'Survive 3–5 minutes until scripted withdrawal; Special Order (land 30 hits) awards Tiz’s Prayer.',
@@ -1316,7 +1315,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     sightWindow: 'Exploit Dáinsleif’s 9–13% Breaksight windows after charge and beam attacks.',
     dropsAndPhantoma: 'Story progression in Chapter 1; collectible crystal later in Old Lorica.',
     tactics:
-      'Logged in Rubicus Historical Personae rather than the 81-entry Enemy Compendium. Refer to Dáinsleif (#22) for the Chapter 1 combat encounter.',
+      'Logged in Rubicus Historical Personae rather than the 81-entry enemy list. Refer to Dáinsleif (#22) for the Chapter 1 combat encounter.',
     isBoss: true,
   },
 ];

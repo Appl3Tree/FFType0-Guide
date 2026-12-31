@@ -526,12 +526,12 @@ export function CrystalsEidolonsView({ pendingNav, onConsumeNav }: CrystalsEidol
               <div className="t0-callout-crystal space-y-1.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
                 <p className="inline-flex items-center gap-1.5 font-bold text-[var(--accent-crystal-strong)]">
                   <Gem className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Verified Total: 43 l&apos;Cie Crystals (Not 44) &amp; Atra&apos;s After-Dark Market</span>
+                  <span>Exact Total: 43 l&apos;Cie Crystals (Not 44) &amp; Atra&apos;s After-Dark Market</span>
                 </p>
                 <p>{LCIE_CRYSTAL_NOTE}</p>
                 <p className="text-[var(--text-secondary)]">
                   Older checklists sometimes miscount 44 crystals by double-listing a dungeon pickup;
-                  43 is the verified complete archive across all regions and Chapter 8. Remember to
+                  43 is the complete total across all regions and Chapter 8. Remember to
                   complete Mayor Aoba&apos;s Chapter 3 Task (<em>The People&apos;s Hero</em>) so
                   Iscah rebuilds into Atra&apos;s Chapter 7 After-Dark Market.
                 </p>

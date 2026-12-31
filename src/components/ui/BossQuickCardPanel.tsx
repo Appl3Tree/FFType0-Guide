@@ -6,6 +6,7 @@ import { SpoilerRevealTitle, SpoilerText } from './SpoilerText';
 interface BossQuickCardPanelProps {
   cards: readonly BossQuickCard[];
   playstyle: PlaystyleMode;
+  showLaterRuns?: boolean;
 }
 
 const MODE_ORDER: Record<PlaystyleMode, number> = {
@@ -17,9 +18,12 @@ const MODE_ORDER: Record<PlaystyleMode, number> = {
 export const BossQuickCardPanel = memo(function BossQuickCardPanel({
   cards,
   playstyle,
+  showLaterRuns = true,
 }: BossQuickCardPanelProps) {
   const visibleCards = cards.filter(
-    (card) => !card.playstyleMin || MODE_ORDER[playstyle] >= MODE_ORDER[card.playstyleMin],
+    (card) =>
+      (!card.afterStoryClear || showLaterRuns) &&
+      (!card.playstyleMin || MODE_ORDER[playstyle] >= MODE_ORDER[card.playstyleMin]),
   );
   if (visibleCards.length === 0) return null;
 
@@ -53,9 +57,11 @@ export const BossQuickCardPanel = memo(function BossQuickCardPanel({
                   />
                 </h4>
               </div>
-              <span className="t0-badge-steel px-2 py-0.5 font-mono text-[11px] font-bold">
-                {card.hp}
-              </span>
+              {(card.hp || card.encounterNote) && (
+                <span className="t0-badge-steel px-2 py-0.5 font-mono text-[11px] font-bold">
+                  {card.hp ?? card.encounterNote}
+                </span>
+              )}
             </div>
 
             <dl className="mt-2.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">

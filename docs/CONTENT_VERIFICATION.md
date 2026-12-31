@@ -117,3 +117,46 @@ Inspected the live GameFAQs *Final Fantasy Type-0 HD* guides index (`https://gam
 | `campaignWalkthrough.ts:step-28` — Mission 11 (*Capturing the Imperial Capital*) | PuppyLand `#74236` Ch. 7 Mission 11; Phillnanas `#71479` Mission 11; ZeoKnight `#74700` *Capturing the Imperial Capital*; Prima & Gamer Guides Mission 11 | Single-room 1v1 Gabriel duel (`01:00`, `0` Phantoma, `0` Casualties) already corrected, but needed a bold UI callout for single chosen duelist + Cater Magicite Pistol invalidating the 5:00 No-Magic SO. | **Verified & Upgraded:** Added bold crimson `tacticalCallout` directly below the Gabriel 1v1 boss card and bolded `BossQuickCardPanel` trap warnings (`font-bold`). | Corroborated across Prima, Gamer Guides, and Phillnanas `#71479` that Cater's Magicite Pistol counts as magic for the `Wildfire Spear` SO. |
 | `campaignWalkthrough.ts:steps-30–31` — Ch. 8 (*Final Preparations* & *Pandæmonium*) | PuppyLand `#74236` Ch. 8 & *Alternative Ending*; Gamer Guides *Invasion of the Rursus*; FF Wiki *Final Fantasy Type-0 story* | `step-31` already warned about `"Become l'Cie"`, and `FINAL_DUNGEON_ROUTE` already required 3× inspections for `crys-42`/`crys-43`; reinforced explicit unwinnable Game Over framing across both `step-30` and `step-31`. | **Verified & Upgraded:** Added explicit `"Become l'Cie"` unwinnable Game Over (`Chapter of Darkness`, cannot be saved, NOT a secret ending) framing to both `step-30.tactics` and `step-31.objectives[0]`, fully protected by `SpoilerText` redaction. | `crys-42`/`crys-43` three-inspection pickup and 4 PT1-mandatory HD Rubicus scenes preserved 100%. |
 | `freeTimeAndTasks.ts` & `collectiblesAndEndgame.ts` | PuppyLand `#74236`; Phillnanas `#71479`; ZeoKnight `#74700`; Prima & Gamer Guides | Exact Free Time budgets, 43-vs-44 crystals, Bethnel Area 12 resolution, Tower of Agito, and HD/PSP differences already at full parity. | **Verified — Preserved Unchanged.** | Zero unverified drop odds added; all canonical progress IDs unchanged. |
+
+---
+
+## Unknown / Unverified Data
+
+Values that vary dynamically at runtime, lack a single corroborated figure across authoritative HD sources, or conflict across guides are omitted from stat chips rather than presented as single fixed facts:
+
+1. **Regular Bestiary Entry Base HP (`64` of `84` Rubicus & Personae entries omitted — `61` Rubicus + `3` Personae):**
+   - **Affected scope:** `best-01`–`best-07`, `best-09`–`best-18`, `best-20`, `best-25`–`best-34`, `best-36`–`best-61`, `best-67`, `best-69`–`best-70`, `best-73`–`best-75`, `best-78`, plus all 3 Historical Personae (`persona-01` *Gilgamesh*, `persona-02` *Nimbus*, `persona-03` *Qun'mi*) in `src/data/rubicusBestiary.ts` (PS4 / Xbox One / Steam HD).
+   - **Why omitted:** *Final Fantasy Type-0 HD* scales regular enemy HP dynamically by encounter level, region, difficulty tier (`Officer`, `Agito` +30 levels, `Finis` +50 levels), and Chapter 8 party-average scaling, and no single universal base-HP figure is published across authoritative HD guides. Only fixed-encounter bosses and apex enemies with corroborated HP (`20` entries) render a `Base HP` chip; all `64` others omit the HP chip cleanly.
+2. **Nimbus (`persona-02`) HP & Withdrawal Timer:**
+   - **Affected scope:** `src/data/rubicusBestiary.ts` (`persona-02`) and `src/data/campaignWalkthrough.ts` (`step-12`, Chapter 3 *Operation MA Demolition* — HD Playthrough 1).
+   - **Why omitted / noted:** Nimbus is invulnerable and unwinnable in Playthrough 1, so `baseHp` and `BossQuickCard.hp` are omitted (replaced by the encounter note `Survive for 3:00`). Authoritative guides describe the withdrawal duration slightly differently (`3:00` matching the 30-hit Special Order in Prima/Gamer Guides vs. `3–5 minutes` in bestiary notes depending on engagement/cutscenes).
+3. **Mission 0 (*The Akademeia Liberation*) S-Rank Clear Time (`07:00` vs. `08:00`):**
+   - **Affected scope:** `src/data/campaignWalkthrough.ts` (`step-01`, HD & PSP).
+   - **Why recorded:** PuppyLand's HD table lists `07:00`, while Prima Games, Gamer Guides, Phillnanas, and ZeoKnight's PSP table list `08:00`. Because Mission 0 cannot be replayed from the Title Screen, the walkthrough keeps `07:00` as the stricter safe target.
+4. **Mission 8 (*The Battle of Judecca*) No-Eidolon S-Rank Clear Time:**
+   - **Affected scope:** `src/data/campaignWalkthrough.ts` (`step-21`, HD vs. older PSP tables).
+   - **Why recorded:** Some older PSP-era tables cite a longer clear-time allowance on the no-Eidolon route that is unreliable in HD; the guide retains `22:00` as the safe target for either route.
+5. **Expert Trial *Covering the Cadets* Recommended Level (`Lv. 38` vs. `Lv. 37`):**
+   - **Affected scope:** `src/data/freeTimeAndTasks.ts` (`trial-05`, Chapter 5 Free Time 1, HD).
+   - **Why recorded:** Final Fantasy Wiki lists `Lv. 38` while PuppyLand prose mentions `Lv. 37`; the guide displays `Lv. 38`.
+6. **Bethnel Caverns `l'Cie Urshanabi's Crystal` Room Number (`Area 12` vs. `Area 10`):**
+   - **Affected scope:** `src/data/collectiblesAndEndgame.ts` (`crys-20`, HD).
+   - **Why recorded:** Prima Games' l'Cie Crystals index mislists `Area 10`, whereas Prima's Optional Dungeons loot table and Gamer Guides confirm `Area 12 (Bed of the Behemoths)` past Winding Beastpath (`Area 10`) and Cavern of Echoes (`Area 11`).
+7. **43 vs. 44 l'Cie Crystals Legacy Checklist Count:**
+   - **Affected scope:** All HD editions (`PS4`, `Xbox One`, `Steam`); `src/data/collectiblesAndEndgame.ts` (`crys-01`–`crys-43`).
+   - **Why recorded:** Older community checklists miscount `44` crystals by double-listing a dungeon pickup. Reconciled across Prima Games, Gamer Guides, TrueAchievements, and GameFAQs to the verified exact total of `43` (`41` pre-final + `2` Chapter 8 pickups).
+8. **Per-Enemy Item & Phantoma Drop-Rate Percentages:**
+   - **Affected scope:** `src/data/rubicusBestiary.ts`, `src/data/arsenalAndShops.ts` (all HD editions).
+   - **Why omitted:** Exact numeric drop fractions are not published across all 81 Rubicus enemies, and Phantoma color/tier depends dynamically on enemy level, difficulty (`Officer`/`Agito`/`Finis`), elemental finishing blow, and harvest speed. Only explicitly verified rates (e.g., `50%` *Soul of Thamasa* on *The Nox Suzaku* S-Rank, `50%` *Sylkis Greens* repeatable chest in *Valley of Monsters* Area 5, `25%` *Gold Hairpin* on Mission 11 Finis S-Rank) are printed.
+9. **Chapter 8 Final Dungeon (`Mission 12`) Dynamic Enemy Level Scaling:**
+   - **Affected scope:** `src/data/campaignWalkthrough.ts` (`step-31`, *Invasion of the Rursus*, all HD editions).
+   - **Why recorded:** Enemy levels scale dynamically to `(average level of all 14 cadets) - 10`, so no single fixed recommended level exists (rendered as `Enemy level follows your party`).
+10. **Ivory Phantoma MP Recovery Amount:**
+    - **Affected scope:** `src/data/arsenalAndShops.ts` (`PHANTOMA_CATALOG`, all HD editions).
+    - **Why recorded:** MP recovery varies by special drop context rather than a single constant number; the catalog notes this explicitly and recommends conserving Ivory Phantoma for penalty-free Altocrystarium upgrades.
+11. **Chocobo Breeding Outcome Probabilities & Clutch Counts:**
+    - **Affected scope:** `src/data/collectiblesAndEndgame.ts` (`CHOCOBO_BREEDING_ROUTES`, `CHOCOBO_GREENS`, all HD editions).
+    - **Why omitted:** Exact internal RNG breed-upgrade percentages and variable clutch-size distributions are not published across authoritative HD guides; the guide lists only verified parent pairs and Greens effects.
+12. **Knowing Tags (`Mortal Validation` 25-Tag Achievement Variance):**
+    - **Affected scope:** `src/data/collectiblesAndEndgame.ts` (`KNOWING_TAG_GUIDE`), `src/data/trophiesAndEditions.ts` (`ach-34`, HD).
+    - **Why recorded:** Knowing Tags respawn infinitely across replays (no finite world total), and HD players occasionally need 1–3 extra pickups past 25 before *Mortal Validation* registers.

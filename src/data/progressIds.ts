@@ -397,6 +397,21 @@ export function isStepVisibleForPlaystyle(stepId: string, mode: PlaystyleMode): 
   return Boolean(STORY_STEP_MAP[stepId]);
 }
 
+export function canShowLaterRuns(
+  checked: Record<string, true>,
+  spoilerSafe: boolean,
+): boolean {
+  if (!spoilerSafe) return true;
+  if (checked['step-32'] || checked['ach-09']) return true;
+  for (const id of CODE_CRIMSON_STEP_IDS) {
+    if (checked[id]) return true;
+  }
+  for (const id of ALL_NG_LECTURE_IDS) {
+    if (checked[id]) return true;
+  }
+  return false;
+}
+
 export function getPlaystyleSummary(
   checked: Record<string, true>,
   mode: PlaystyleMode,

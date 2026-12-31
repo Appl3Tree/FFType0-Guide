@@ -18,10 +18,10 @@ export const CHAPTER_META: ChapterMeta[] = [
     freeTimeBreaks: 'Break 1: 6h · Break 2: 12h · Break 3: 1d 12h (24h)',
     freeTimeTotalHours: 42,
     primaryMissions:
-      "The Cadets' First Deployment (Lv. 12) → Operation Reconquista [RTS] (Lv. 13) → The Capture of Togoreth Stronghold (Lv. 13)",
+      "The Cadets' First Deployment (Lv. 12) → Operation Reconquista (Lv. 13) → The Capture of Togoreth Stronghold (Lv. 13)",
     codeCrimsonMission: 'Operation Breakthrough (NG+, Lv. 34)',
     summary:
-      'Rubrum counterattacks across McTighe, Corsi, Aqvi, and Togoreth Stronghold. Free Time 3 unlocks the overworld, Altocrystarium, Arena, Chocobo Ranch, and Class Eight Moogle — begin Chocobo breeding immediately and start Carla, Naghi, Kazusa, and Emina.',
+      'Rubrum pushes back across McTighe, Corsi, Aqvi, and Togoreth Stronghold. Start Carla, Kazusa, and Emina in Break 2, then use Break 3 to open the world map, upgrade spells, start Chocobo breeding, and unlock Ifrit and Shiva at Togoreth.',
   },
   {
     chapter: 3,
@@ -44,7 +44,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     primaryMissions: 'Escaping the Imperial Capital (Lv. 23)',
     codeCrimsonMission: 'Mission Under Ceasefire (NG+, Lv. 38)',
     summary:
-      'Diplomatic talks in Ingram collapse into an urban pursuit across Militesi districts before retreating to Old Lorica. Trade Glass Pendant for Aria\'s Amulet on Playthrough 1; collect Akatoki Amethyst in New Game+ and open True Gilgamesh\'s first portal in Playthrough 3.',
+      'Ceasefire talks in Ingram collapse into a chase across Militesi districts before retreating to Old Lorica. Watch all three VIP Suite scenes before leaving the suite and trade your Glass Pendant for Aria\'s Amulet at Hotel Armada.',
   },
   {
     chapter: 5,
@@ -52,7 +52,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     title: 'The First Battle of Judecca',
     freeTimeBreaks: 'Break 1: 4d 12h (60h) · Break 2: 4d 12h (60h)',
     freeTimeTotalHours: 120,
-    primaryMissions: 'The Reclamation of Eibon [RTS] (Lv. 23) → The Battle of Judecca (Lv. 29)',
+    primaryMissions: 'The Reclamation of Eibon (Lv. 23) → The Battle of Judecca (Lv. 29)',
     codeCrimsonMission: 'Operation Vulturnus (NG+, Lv. 42)',
     summary:
       'Two generous 60-hour breaks open Meroë, Bethnel Caverns, Toguagh, and Innsmouth Coast before the aerial clash over Judecca. Finish Kazusa Part 1 (Mutterings 1–7) before Chapter 5 ends, protect Secret Agent Agito V and Buzzkill on the Beach, and bank Jeweled Rings from Mother Says II.',
@@ -67,7 +67,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     primaryMissions: 'The Clash on Big Bridge (Lv. 32)',
     codeCrimsonMission: 'The Last Line of Defense (NG+, Lv. 43)',
     summary:
-      'No Free Time intervenes as Class Zero marches directly onto Big Bridge for a high-stakes standoff that yields Odin on Officer and Ignis on Agito. Clearing the New Game+ Code Crimson branch unlocks the world-map Nox Suzaku encounter once 500 Phantoma are harvested.',
+      'With no Free Time break after Chapter 5, Class Zero marches straight onto Big Bridge for a standoff that awards Odin on Officer and Ignis on Agito.',
   },
   {
     chapter: 7,
@@ -75,7 +75,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     title: 'Fate of the Crystal — The Endless Battle',
     freeTimeBreaks: 'Break 1: 7d 12h (96h) · Break 2: 5d 12h (72h)',
     freeTimeTotalHours: 168,
-    primaryMissions: "The Kingdom's Final Hours [RTS] (Lv. 34) → Capturing the Imperial Capital (Lv. 36)",
+    primaryMissions: "The Kingdom's Final Hours (Lv. 34) → Capturing the Imperial Capital (Lv. 36)",
     codeCrimsonMission: "Machina's Struggle (NG+, Lv. 36)",
     summary:
       'The final open campaign phase packs 12 Expert Trials (144h) into 168h total — six expire after Free Time 1. Claim Airship Setzer via Operation Homecoming and Silent Key, complete all five Class Zero recruitments, and clear every overworld trophy before starting Capturing the Imperial Capital.',

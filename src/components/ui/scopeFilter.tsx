@@ -5,6 +5,7 @@ import { SCOPE_OPTIONS } from './scopeUtils';
 
 interface ScopeFilterBarProps {
   activeScopes: readonly GuideScopeTag[];
+  availableScopes?: readonly GuideScopeTag[];
   onToggleScope: (scope: GuideScopeTag) => void;
   onResetScopes: () => void;
   compact?: boolean;
@@ -13,12 +14,15 @@ interface ScopeFilterBarProps {
 
 export function ScopeFilterBar({
   activeScopes,
+  availableScopes = ALL_SCOPES,
   onToggleScope,
   onResetScopes,
   compact = false,
   caption,
 }: ScopeFilterBarProps) {
-  const isNarrowed = activeScopes.length < ALL_SCOPES.length;
+  const visibleOptions = SCOPE_OPTIONS.filter((opt) => availableScopes.includes(opt.id));
+  const visibleActiveCount = visibleOptions.filter((opt) => activeScopes.includes(opt.id)).length;
+  const isNarrowed = visibleActiveCount < visibleOptions.length;
 
   return (
     <div
@@ -32,7 +36,7 @@ export function ScopeFilterBar({
           <span>Scope Filter</span>
           {isNarrowed && (
             <span className="font-mono font-medium normal-case tracking-normal text-[var(--text-muted)]">
-              ({activeScopes.length}/{ALL_SCOPES.length} active)
+              ({visibleActiveCount}/{visibleOptions.length} active)
             </span>
           )}
         </span>
@@ -49,9 +53,9 @@ export function ScopeFilterBar({
       </div>
 
       <div className="flex flex-wrap gap-1.5">
-        {SCOPE_OPTIONS.map((opt) => {
+        {visibleOptions.map((opt) => {
           const active = activeScopes.includes(opt.id);
-          const isOnlyActive = active && activeScopes.length === 1;
+          const isOnlyActive = active && visibleActiveCount === 1;
           return (
             <button
               key={opt.id}

@@ -799,7 +799,7 @@ export const PLATFORM_SUMMARY: PlatformSummaryEntry[] = [
     breakdown: '49 Steam Achievements (identical to Xbox One)',
     completionCurrency: '49 / 49 Steam Achievements',
     exclusivityNote:
-      'Matches Xbox One\'s 49 objectives verbatim with no Platinum auto-award.',
+      'Matches Xbox One\'s 49 objectives exactly, with no Platinum auto-award.',
     platformNotes: [
       'Locked to 30 FPS by default; third-party frame-rate uncap tools can introduce slowdown if frame rate drops below the selected target.',
       'PC-only left-stick click cycles Normal, Fast, and Fastest movement speeds—also speeding up dodge animations for tighter S-Rank runs.',

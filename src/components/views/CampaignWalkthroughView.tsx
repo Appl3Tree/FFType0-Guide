@@ -33,7 +33,11 @@ import {
   TOWER_OF_AGITO_LOADOUTS,
   TOWER_OF_AGITO_PREPARATION,
 } from '../../data/collectiblesAndEndgame';
-import { getPlaystyleSummary, isStepVisibleForPlaystyle } from '../../data/progressIds';
+import {
+  canShowLaterRuns,
+  getPlaystyleSummary,
+  isStepVisibleForPlaystyle,
+} from '../../data/progressIds';
 import { getProgressLabel } from '../../data/progressLabels';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { useWakeLock } from '../../hooks/useWakeLock';
@@ -49,6 +53,7 @@ import type {
   ExpertTrialEntry,
   GuidePlatform,
   GuidePreferences,
+  GuideScopeTag,
   LcieCrystalEntry,
   MoglinLectureEntry,
   PlaystyleMode,
@@ -110,6 +115,18 @@ const CHAPTER_NOTE_KEYS: readonly ValidNoteKey[] = [
 
 const EMPTY_STEPS: readonly WalkthroughStep[] = [];
 
+const EARLY_CHAPTER_SCOPES: readonly GuideScopeTag[] = [
+  'story',
+  'missable',
+  'platform-specific',
+];
+const FIRST_RUN_SCOPES: readonly GuideScopeTag[] = [
+  'story',
+  'missable',
+  'endgame',
+  'platform-specific',
+];
+
 const STEP_BY_ID: ReadonlyMap<string, WalkthroughStep> = (() => {
   const map = new Map<string, WalkthroughStep>();
   for (const step of CAMPAIGN_WALKTHROUGH) {
@@ -146,12 +163,12 @@ const STEP_KIND_META: Record<
     borderClass: 'border-l-[var(--accent-brass)]',
   },
   'code-crimson': {
-    label: 'NG+ Codex · Code Crimson',
+    label: 'New Game+ · Code Crimson',
     badgeClass: 't0-stamp-crimson',
     borderClass: 'border-l-[var(--accent-crimson-strong)]',
   },
   rts: {
-    label: 'RTS Sortie',
+    label: 'Regional Dominance',
     badgeClass: 't0-badge-steel',
     borderClass: 'border-l-[var(--accent-steel)]',
   },
@@ -260,10 +277,12 @@ interface WalkthroughStepCardProps {
   isStepChecked: boolean;
   isBookmarked: boolean;
   spoilerSafe: boolean;
+  showLaterRuns: boolean;
   platform: GuidePlatform;
   playstyle: PlaystyleMode;
   onToggleChecked: (id: string) => void;
   onToggleBookmark: (chapter: number, stepId: string, currentlyBookmarked: boolean) => void;
+  onRevealLaterRuns?: () => void;
 }
 
 const PLATINUM_ENDGAME_MAP: Readonly<Record<string, true>> = {
@@ -277,10 +296,12 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
   isStepChecked,
   isBookmarked,
   spoilerSafe,
+  showLaterRuns,
   platform,
   playstyle,
   onToggleChecked,
   onToggleBookmark,
+  onRevealLaterRuns,
 }: WalkthroughStepCardProps) {
   const kindMeta = STEP_KIND_META[step.kind];
   const safeStepTitle = safeTitle(step.title, step.spoilerSafeTitle, spoilerSafe);
@@ -336,10 +357,10 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
   );
   const ngLectures = useMemo(
     () =>
-      playstyle === '100%'
+      playstyle === '100%' && showLaterRuns
         ? linkedLectures.filter((lec) => lec.playthrough === 'NG+')
         : [],
-    [linkedLectures, playstyle],
+    [linkedLectures, playstyle, showLaterRuns],
   );
 
   const visibleTrials = useMemo(
@@ -347,8 +368,11 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
     [linkedTrials, playstyle],
   );
   const visibleTasks = useMemo(
-    () => (playstyle === 'story' ? [] : linkedTasks),
-    [linkedTasks, playstyle],
+    () =>
+      playstyle === 'story'
+        ? []
+        : linkedTasks.filter((task) => showLaterRuns || task.id !== 'task-32'),
+    [linkedTasks, playstyle, showLaterRuns],
   );
   const visibleLectures = useMemo(
     () => (playstyle === 'story' ? [] : [...pt1Lectures, ...ngLectures]),
@@ -364,11 +388,31 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
   );
   const visibleEidolons = useMemo(
     () =>
-      playstyle === '100%'
+      playstyle === '100%' && showLaterRuns
         ? linkedEidolons
         : linkedEidolons.filter((eid) => !eid.requiresNgPlus),
-    [linkedEidolons, playstyle],
+    [linkedEidolons, playstyle, showLaterRuns],
   );
+
+  const visibleShops = useMemo(() => {
+    if (!step.shopUnlocks || step.shopUnlocks.length === 0) return [];
+    return step.shopUnlocks
+      .filter((shop) => showLaterRuns || !shop.afterStoryClear)
+      .map((shop) => ({
+        ...shop,
+        recommendedBuys: shop.recommendedBuys.filter(
+          (buy) => showLaterRuns || !buy.afterStoryClear,
+        ),
+        notableStock: shop.notableStock?.filter(
+          (row) => showLaterRuns || !row.afterStoryClear,
+        ),
+      }))
+      .filter(
+        (shop) =>
+          shop.recommendedBuys.length > 0 ||
+          (shop.notableStock !== undefined && shop.notableStock.length > 0),
+      );
+  }, [step.shopUnlocks, showLaterRuns]);
   const visibleEndgame = useMemo(
     () =>
       playstyle === '100%'
@@ -504,9 +548,38 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
         <SpoilerText text={step.summary} />
       </p>
 
+      {/* First-Time Mechanic Introductions at Unlock */}
+      {step.mechanicIntroductions && step.mechanicIntroductions.length > 0 && (
+        <section
+          aria-label="New mechanics introduced here"
+          className="t0-callout-crystal mt-3 space-y-2 p-3 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm"
+        >
+          <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-crystal-strong)]">
+            <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>How It Works</span>
+          </p>
+          <dl className="space-y-2">
+            {step.mechanicIntroductions.map((intro) => (
+              <div key={intro.title}>
+                <dt className="font-codex text-sm font-bold text-[var(--text-primary)]">
+                  <SpoilerText text={intro.title} />
+                </dt>
+                <dd className="mt-0.5 text-[var(--text-secondary)]">
+                  <SpoilerText text={intro.text} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       {/* Mid-Combat Boss Quick-Cards (Weakness · Immune · Drop · Sight Trigger · Kill-Move) */}
       {step.bossQuickCards && step.bossQuickCards.length > 0 && (
-        <BossQuickCardPanel cards={step.bossQuickCards} playstyle={playstyle} />
+        <BossQuickCardPanel
+          cards={step.bossQuickCards}
+          playstyle={playstyle}
+          showLaterRuns={showLaterRuns}
+        />
       )}
 
       {/* Visible Tactical / Boss Mechanic Callout */}
@@ -583,7 +656,11 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                     <SpoilerText text={row.condition} />
                   </p>
                 )}
-                <dl className="grid gap-1.5 sm:grid-cols-3">
+                <dl
+                  className={
+                    showLaterRuns ? 'grid gap-1.5 sm:grid-cols-3' : 'grid gap-1.5 sm:grid-cols-2'
+                  }
+                >
                   <div>
                     <dt className="font-mono text-[10px] uppercase text-[var(--text-muted)]">
                       Officer
@@ -600,14 +677,16 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                       <SpoilerText text={row.agito} />
                     </dd>
                   </div>
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase text-[var(--text-muted)]">
-                      Finis
-                    </dt>
-                    <dd className="font-medium text-[var(--text-primary)]">
-                      <SpoilerText text={row.finis} />
-                    </dd>
-                  </div>
+                  {showLaterRuns && (
+                    <div>
+                      <dt className="font-mono text-[10px] uppercase text-[var(--text-muted)]">
+                        Finis
+                      </dt>
+                      <dd className="font-medium text-[var(--text-primary)]">
+                        <SpoilerText text={row.finis} />
+                      </dd>
+                    </div>
+                  )}
                 </dl>
               </div>
             ))}
@@ -622,7 +701,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
             Where small-party bonuses apply, <em>Army of One</em> (1 cadet selected in a 14-slot
             mission) allows two total grades below AAA (e.g., ACA or BAB). <em>A Lonely Battle</em>{' '}
             (1–2 selected) allows one (e.g., BAA). Count the cadets selected at deployment, not
-            the ones you use. Finis has no such bonuses; aim for AAA.
+            the ones you use.{showLaterRuns ? ' Finis has no such bonuses; aim for AAA.' : ''}
           </p>
         </section>
       )}
@@ -660,18 +739,57 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
         </div>
       )}
 
+      {/* Playthrough 2 / New Game+ Notes (Unlocked after Finale or on Chapter 8 Finale) */}
+      {step.replayNotes &&
+        step.replayNotes.length > 0 &&
+        (showLaterRuns || step.id === 'step-32') && (
+          <div className="mt-3.5">
+            <InlineDossierDisclosure
+              title={
+                step.id === 'step-32'
+                  ? 'After You Finish: Playthrough 2 (New Game+), Code Crimson & Finis'
+                  : 'Playthrough 2 & Later Runs'
+              }
+              icon={<Flame className="h-4 w-4 text-[var(--accent-crimson-strong)]" />}
+              badgeText={`${step.replayNotes.length} ${step.replayNotes.length === 1 ? 'note' : 'notes'}`}
+              accent="crimson"
+            >
+              {() => (
+                <div className="space-y-2.5 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
+                  <ul className="space-y-2">
+                    {step.replayNotes!.map((note, idx) => (
+                      <li key={idx} className="t0-inset p-2.5">
+                        <SpoilerText text={note} />
+                      </li>
+                    ))}
+                  </ul>
+                  {step.id === 'step-32' && !showLaterRuns && onRevealLaterRuns && (
+                    <button
+                      type="button"
+                      onClick={onRevealLaterRuns}
+                      className="t0-btn-ghost t0-touch px-3 py-1.5 text-xs font-bold"
+                    >
+                      Show Playthrough 2, Code Crimson &amp; Finis notes on earlier chapters
+                    </button>
+                  )}
+                </div>
+              )}
+            </InlineDossierDisclosure>
+          </div>
+        )}
+
       {/* Inline New Shop Stock & Recommended Buys (Zero Tab Redirects) */}
-      {step.shopUnlocks && step.shopUnlocks.length > 0 && (
+      {visibleShops.length > 0 && (
         <div className="mt-3.5">
           <InlineDossierDisclosure
             title="New Shop Stock & Recommended Buys"
             icon={<Store className="h-4 w-4 text-[var(--accent-brass-strong)]" />}
-            badgeText={`${step.shopUnlocks.length} ${step.shopUnlocks.length === 1 ? 'shop' : 'shops'}`}
+            badgeText={`${visibleShops.length} ${visibleShops.length === 1 ? 'shop' : 'shops'}`}
             accent="brass"
           >
             {() => (
               <div className="space-y-3 text-xs">
-                {step.shopUnlocks!.map((shop) => (
+                {visibleShops.map((shop) => (
                   <div
                     key={`${shop.shopId}-${shop.shopName}`}
                     className="t0-inset space-y-2 border-l-[3px] border-l-[var(--accent-brass)] p-3"
@@ -830,6 +948,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           checkedMap={checkedMap}
           playstyle={playstyle}
           spoilerSafe={spoilerSafe}
+          showLaterRuns={showLaterRuns}
           resolveLabel={getProgressLabel}
           onToggleChecked={onToggleChecked}
         />
@@ -980,7 +1099,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                         <p className="font-codex text-sm font-bold text-[var(--text-primary)]">
                           <SpoilerText text={trial.name} />
                         </p>
-                        <TrialDossierBody trial={trial} />
+                        <TrialDossierBody trial={trial} showFinis={showLaterRuns} />
                       </div>
                     </div>
                   );
@@ -1029,9 +1148,9 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {visibleLectures.length > 0 && (
             <InlineDossierDisclosure
               title={
-                playstyle === '100%'
+                playstyle === '100%' && showLaterRuns
                   ? 'Moglin Lectures (Playthrough 1 & New Game+)'
-                  : 'Moglin Lectures (Playthrough 1)'
+                  : 'Moglin Lectures'
               }
               icon={<GraduationCap className="h-4 w-4 text-[var(--accent-brass-strong)]" />}
               doneCount={countDone(visibleLectures)}
@@ -1260,10 +1379,10 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
             </InlineDossierDisclosure>
           )}
 
-          {/* 8. Endgame Milestones */}
+          {/* 8. Endgame & Side Activities */}
           {visibleEndgame.length > 0 && (
             <InlineDossierDisclosure
-              title="Endgame Milestones"
+              title={showLaterRuns ? 'Endgame & Side Activities' : 'Side Activities'}
               icon={<Sparkles className="h-4 w-4 text-[var(--accent-brass-strong)]" />}
               doneCount={countDone(visibleEndgame)}
               totalCount={visibleEndgame.length}
@@ -1425,6 +1544,7 @@ export function CampaignWalkthroughView({
 
   const wakeLock = useWakeLock();
   const [focusedStepId, setFocusedStepId] = useState<string | null>(null);
+  const [revealLaterRuns, setRevealLaterRuns] = useState(false);
 
   const {
     activeChapter,
@@ -1435,14 +1555,28 @@ export function CampaignWalkthroughView({
     platform,
   } = state.preferences;
 
+  const showLaterRuns = useMemo(
+    () => revealLaterRuns || canShowLaterRuns(state.checked, spoilerSafe),
+    [revealLaterRuns, state.checked, spoilerSafe],
+  );
+
+  const handleRevealLaterRuns = useCallback(() => {
+    setRevealLaterRuns(true);
+  }, []);
+
   const playstyleSummary = useMemo(
     () => getPlaystyleSummary(state.checked, playstyle, platform),
     [state.checked, playstyle, platform],
   );
 
   const allPlaystyleSteps = useMemo(
-    () => CAMPAIGN_WALKTHROUGH.filter((step) => isStepVisibleForPlaystyle(step.id, playstyle)),
-    [playstyle],
+    () =>
+      CAMPAIGN_WALKTHROUGH.filter(
+        (step) =>
+          isStepVisibleForPlaystyle(step.id, playstyle) &&
+          (showLaterRuns || step.kind !== 'code-crimson'),
+      ),
+    [playstyle, showLaterRuns],
   );
 
   const nextUncheckedPlaystyleStep = useMemo(
@@ -1482,6 +1616,11 @@ export function CampaignWalkthroughView({
       (pendingNav.chapter !== undefined && pendingNav.chapter >= 1 && pendingNav.chapter <= 8
         ? pendingNav.chapter
         : undefined);
+
+    if (targetStep && targetStep.kind === 'code-crimson' && !showLaterRuns) {
+      setRevealLaterRuns(true);
+      return;
+    }
 
     if (targetStep && !isStepVisibleForPlaystyle(targetStep.id, playstyle)) {
       setPlaystyle('100%');
@@ -1524,6 +1663,7 @@ export function CampaignWalkthroughView({
     hideCompleted,
     activeScopes,
     playstyle,
+    showLaterRuns,
     focusMode,
     state.checked,
     setPlaystyle,
@@ -1533,16 +1673,20 @@ export function CampaignWalkthroughView({
 
   const chapterMeta = CHAPTER_META[activeChapter - 1] ?? CHAPTER_META[0];
   const allChapterSteps = STEPS_BY_CHAPTER.get(activeChapter) ?? EMPTY_STEPS;
+  const availableChapterSteps = useMemo(
+    () => allChapterSteps.filter((step) => showLaterRuns || step.kind !== 'code-crimson'),
+    [allChapterSteps, showLaterRuns],
+  );
   const chapterSteps = useMemo(
-    () => allChapterSteps.filter((step) => isStepVisibleForPlaystyle(step.id, playstyle)),
-    [allChapterSteps, playstyle],
+    () => availableChapterSteps.filter((step) => isStepVisibleForPlaystyle(step.id, playstyle)),
+    [availableChapterSteps, playstyle],
   );
 
   const chapterStatsByNumber = useMemo(() => {
     const stats = new Map<number, { done: number; total: number }>();
     for (const ch of CHAPTER_META) {
-      const steps = (STEPS_BY_CHAPTER.get(ch.chapter) ?? EMPTY_STEPS).filter((s) =>
-        isStepVisibleForPlaystyle(s.id, playstyle),
+      const steps = (STEPS_BY_CHAPTER.get(ch.chapter) ?? EMPTY_STEPS).filter(
+        (s) => isStepVisibleForPlaystyle(s.id, playstyle) && (showLaterRuns || s.kind !== 'code-crimson'),
       );
       let done = 0;
       for (const s of steps) {
@@ -1551,16 +1695,27 @@ export function CampaignWalkthroughView({
       stats.set(ch.chapter, { done, total: steps.length });
     }
     return stats;
-  }, [state.checked, playstyle]);
+  }, [state.checked, playstyle, showLaterRuns]);
 
   const currentChapterStats = chapterStatsByNumber.get(activeChapter) ?? {
     done: 0,
     total: chapterSteps.length,
   };
 
+  const availableScopes: readonly GuideScopeTag[] = showLaterRuns
+    ? ALL_SCOPES
+    : activeChapter <= 2
+      ? EARLY_CHAPTER_SCOPES
+      : FIRST_RUN_SCOPES;
+
+  const effectiveActiveScopes = useMemo<readonly GuideScopeTag[]>(() => {
+    const visible = activeScopes.filter((s) => availableScopes.includes(s));
+    return visible.length > 0 ? visible : availableScopes;
+  }, [activeScopes, availableScopes]);
+
   const scopeMatchedSteps = useMemo(
-    () => chapterSteps.filter((step) => matchesScope(step.scopes, activeScopes)),
-    [chapterSteps, activeScopes],
+    () => chapterSteps.filter((step) => matchesScope(step.scopes, effectiveActiveScopes)),
+    [chapterSteps, effectiveActiveScopes],
   );
 
   const visibleSteps = useMemo(() => {
@@ -1570,7 +1725,27 @@ export function CampaignWalkthroughView({
 
   const hiddenClearedCount = scopeMatchedSteps.length - visibleSteps.length;
   const hiddenScopeCount = chapterSteps.length - scopeMatchedSteps.length;
-  const hiddenPlaystyleCount = allChapterSteps.length - chapterSteps.length;
+  const hiddenPlaystyleCount = availableChapterSteps.length - chapterSteps.length;
+
+  const handleToggleScope = useCallback(
+    (scope: GuideScopeTag) => {
+      if (availableScopes.length >= ALL_SCOPES.length) {
+        toggleScope(scope);
+        return;
+      }
+      const visibleSelected = activeScopes.filter((s) => availableScopes.includes(s));
+      const effectiveSelected =
+        visibleSelected.length > 0 ? visibleSelected : [...availableScopes];
+      const isSelected = effectiveSelected.includes(scope);
+      if (isSelected && effectiveSelected.length <= 1) return;
+      const nextVisible = isSelected
+        ? effectiveSelected.filter((s) => s !== scope)
+        : [...effectiveSelected, scope];
+      const hiddenPreserved = activeScopes.filter((s) => !availableScopes.includes(s));
+      updatePreferences({ activeScopes: [...nextVisible, ...hiddenPreserved] });
+    },
+    [availableScopes, activeScopes, toggleScope, updatePreferences],
+  );
 
   const handleResetScopes = useCallback(() => {
     updatePreferences({ activeScopes: [...ALL_SCOPES] });
@@ -1753,8 +1928,9 @@ export function CampaignWalkthroughView({
           <div className="mt-4 flex flex-col gap-3 border-t border-dashed border-[var(--border-dashed)] pt-3.5 lg:flex-row lg:items-end lg:justify-between">
             <div className="min-w-0 flex-1">
               <ScopeFilterBar
-                activeScopes={activeScopes}
-                onToggleScope={toggleScope}
+                activeScopes={effectiveActiveScopes}
+                availableScopes={availableScopes}
+                onToggleScope={handleToggleScope}
                 onResetScopes={handleResetScopes}
                 compact
               />
@@ -1881,10 +2057,12 @@ export function CampaignWalkthroughView({
             isStepChecked={Boolean(state.checked[currentFocusStep.id])}
             isBookmarked={routeBookmark === `ch-${currentFocusStep.chapter}:${currentFocusStep.id}`}
             spoilerSafe={spoilerSafe}
+            showLaterRuns={showLaterRuns}
             platform={platform}
             playstyle={playstyle}
             onToggleChecked={toggleChecked}
             onToggleBookmark={handleToggleBookmark}
+            onRevealLaterRuns={handleRevealLaterRuns}
           />
 
           {/* Bottom Thumb-Friendly Prev / Complete & Advance Bar */}
@@ -1935,9 +2113,9 @@ export function CampaignWalkthroughView({
         <div className="t0-callout-steel flex flex-wrap items-center justify-between gap-2 p-3 text-xs">
           <p className="text-[var(--text-primary)]">
             <strong>{playstyleSummary.shortLabel}</strong> hides {hiddenPlaystyleCount} optional{' '}
-            {hiddenPlaystyleCount === 1 ? 'step' : 'steps'} in Chapter {activeChapter} (NG+ Code
-            Crimson / optional Free Time). All permanent missables &amp; Points of No Return stay
-            visible.
+            {hiddenPlaystyleCount === 1 ? 'step' : 'steps'} in Chapter {activeChapter} (
+            {showLaterRuns ? 'New Game+ Code Crimson / optional Free Time' : 'optional Free Time'}).
+            All permanent missables &amp; Points of No Return stay visible.
           </p>
           <button
             type="button"
@@ -1989,16 +2167,26 @@ export function CampaignWalkthroughView({
             <SpoilerText text={chapterMeta.summary} />
           </p>
 
-          <div className="mt-3.5 grid gap-2.5 md:grid-cols-3">
-            <div className="t0-inset p-3 text-xs">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Free Time Budget ({chapterMeta.freeTimeTotalHours}h)</span>
-              </p>
-              <p className="mt-1 font-mono leading-relaxed text-[var(--text-primary)]">
-                {chapterMeta.freeTimeBreaks}
-              </p>
-            </div>
+          <div
+            className={`mt-3.5 grid gap-2.5 ${
+              chapterMeta.chapter > 1 && showLaterRuns && chapterMeta.codeCrimsonMission
+                ? 'md:grid-cols-3'
+                : chapterMeta.chapter > 1 || (showLaterRuns && chapterMeta.codeCrimsonMission)
+                  ? 'md:grid-cols-2'
+                  : 'md:grid-cols-1'
+            }`}
+          >
+            {chapterMeta.chapter > 1 && (
+              <div className="t0-inset p-3 text-xs">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Free Time Budget ({chapterMeta.freeTimeTotalHours}h)</span>
+                </p>
+                <p className="mt-1 font-mono leading-relaxed text-[var(--text-primary)]">
+                  {chapterMeta.freeTimeBreaks}
+                </p>
+              </div>
+            )}
 
             <div className="t0-inset p-3 text-xs">
               <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-steel-strong)]">
@@ -2010,21 +2198,17 @@ export function CampaignWalkthroughView({
               </p>
             </div>
 
-            <div className="t0-inset p-3 text-xs">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
-                <Flame className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>NG+ Code Crimson</span>
-              </p>
-              <p className="mt-1 leading-relaxed text-[var(--text-primary)]">
-                {chapterMeta.codeCrimsonMission ? (
+            {showLaterRuns && chapterMeta.codeCrimsonMission && (
+              <div className="t0-inset p-3 text-xs">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
+                  <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>New Game+ · Code Crimson</span>
+                </p>
+                <p className="mt-1 leading-relaxed text-[var(--text-primary)]">
                   <SpoilerText text={chapterMeta.codeCrimsonMission} />
-                ) : (
-                  <span className="text-[var(--text-muted)]">
-                    No Code Crimson alternate mission in {chapterMeta.shortLabel}.
-                  </span>
-                )}
-              </p>
-            </div>
+                </p>
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -2114,10 +2298,12 @@ export function CampaignWalkthroughView({
                 isStepChecked={Boolean(state.checked[step.id])}
                 isBookmarked={routeBookmark === `ch-${step.chapter}:${step.id}`}
                 spoilerSafe={spoilerSafe}
+                showLaterRuns={showLaterRuns}
                 platform={platform}
                 playstyle={playstyle}
                 onToggleChecked={toggleChecked}
                 onToggleBookmark={handleToggleBookmark}
+                onRevealLaterRuns={handleRevealLaterRuns}
               />
             ))
           ) : (
@@ -2157,7 +2343,13 @@ export function CampaignWalkthroughView({
           <ScratchpadBox
             noteKey={chapterNoteKey}
             label={`Chapter ${activeChapter} Field Notes`}
-            placeholder={`Jot Chapter ${activeChapter} Free Time plans, trial loadouts, task reminders, or crystal pickups…`}
+            placeholder={
+              activeChapter === 1
+                ? 'Jot Chapter 1 combat notes, Phantoma pacing, or boss reminders…'
+                : activeChapter === 2
+                  ? 'Jot Chapter 2 Free Time plans, event times, or Chocobo breeding reminders…'
+                  : `Jot Chapter ${activeChapter} Free Time plans, trial loadouts, task reminders, or crystal pickups…`
+            }
           />
         </div>
       </div>

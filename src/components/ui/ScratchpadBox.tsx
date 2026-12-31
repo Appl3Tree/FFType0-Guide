@@ -12,7 +12,7 @@ interface ScratchpadBoxProps {
 export function ScratchpadBox({
   noteKey,
   label,
-  placeholder = "Field notes: jot Free Time hour budgets, pending Akademeia tasks, missing l'Cie Crystals, or Finis loadout plans…",
+  placeholder = 'Field notes: jot Free Time plans, squad loadouts, or item reminders…',
 }: ScratchpadBoxProps) {
   const { state, setNote, authGeneration, getAuthGeneration } = useGuideProgress();
   const savedText = state.notes[noteKey] ?? '';

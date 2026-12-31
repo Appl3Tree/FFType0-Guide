@@ -11,6 +11,7 @@ interface PreCutoffGateProps {
   checkedMap: Record<string, true>;
   playstyle: PlaystyleMode;
   spoilerSafe: boolean;
+  showLaterRuns?: boolean;
   resolveLabel: (id: string, spoilerSafe: boolean) => string;
   onToggleChecked: (id: string) => void;
 }
@@ -20,12 +21,13 @@ export const PreCutoffGate = memo(function PreCutoffGate({
   checkedMap,
   playstyle,
   spoilerSafe,
+  showLaterRuns = true,
   resolveLabel,
   onToggleChecked,
 }: PreCutoffGateProps) {
   const evaluation = useMemo(
-    () => evaluatePreCutoffGate(gate, checkedMap, playstyle),
-    [gate, checkedMap, playstyle],
+    () => evaluatePreCutoffGate(gate, checkedMap, playstyle, { showLaterRuns }),
+    [gate, checkedMap, playstyle, showLaterRuns],
   );
 
   const isPermanent = evaluation.recoveryStatus === 'permanent';

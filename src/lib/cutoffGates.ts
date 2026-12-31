@@ -29,7 +29,9 @@ const EMPTY_GATE_IDS: readonly string[] = [];
 export function getGateTrackableIdsForMode(
   gate: PreCutoffGateConfig,
   playstyle: PlaystyleMode,
+  options?: { showLaterRuns?: boolean },
 ): readonly string[] {
+  const showLaterRuns = options?.showLaterRuns ?? true;
   const base =
     playstyle === 'story'
       ? (gate.storyTrackableIds ?? EMPTY_GATE_IDS)
@@ -39,6 +41,13 @@ export function getGateTrackableIdsForMode(
 
   // Never drop permanent missable IDs from any gate regardless of playstyle.
   const out = new Set<string>(base);
+  if (!showLaterRuns && gate.replayOnlyTrackableIds) {
+    for (const id of gate.replayOnlyTrackableIds) {
+      if (!PERMANENT_MISSABLE_MAP[id]) {
+        out.delete(id);
+      }
+    }
+  }
   for (const id of gate.trackableIds) {
     if (PERMANENT_MISSABLE_MAP[id]) {
       out.add(id);
@@ -51,8 +60,9 @@ export function evaluatePreCutoffGate(
   gate: PreCutoffGateConfig,
   checked: Record<string, true>,
   playstyle: PlaystyleMode,
+  options?: { showLaterRuns?: boolean },
 ): PreCutoffGateEvaluation {
-  const ids = getGateTrackableIdsForMode(gate, playstyle);
+  const ids = getGateTrackableIdsForMode(gate, playstyle, options);
   const remainingItems: PreCutoffGateItem[] = [];
   let completedCount = 0;
 

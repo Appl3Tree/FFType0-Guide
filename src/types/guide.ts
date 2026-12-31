@@ -114,11 +114,17 @@ export interface WalkthroughRouteEntry {
   }[];
 }
 
+export interface WalkthroughMechanicIntro {
+  title: string;
+  text: string;
+}
+
 export interface ShopRecommendedBuy {
   item: string;
   cost: string;
   reason: string;
   condition?: string;
+  afterStoryClear?: boolean;
 }
 
 export interface WalkthroughShopUnlock {
@@ -127,21 +133,24 @@ export interface WalkthroughShopUnlock {
   region: string;
   unlockCondition: string;
   recoveryStatus?: RecoveryStatus;
+  afterStoryClear?: boolean;
   recommendedBuys: readonly ShopRecommendedBuy[];
-  notableStock?: readonly { item: string; price: string; notes?: string }[];
+  notableStock?: readonly { item: string; price: string; notes?: string; afterStoryClear?: boolean }[];
 }
 
 export interface BossQuickCard {
   bestiaryId: string;
   bossName: string;
   spoilerSafeName?: string;
-  hp: string;
+  hp?: string;
+  encounterNote?: string;
   weakness: string;
   immuneResist: string;
   keyDropOrReward: string;
   sightTrigger: string;
   killMoveWarning: string;
   playstyleMin?: PlaystyleMode;
+  afterStoryClear?: boolean;
 }
 
 export interface WalkthroughFieldNote {
@@ -160,6 +169,7 @@ export interface PreCutoffGateConfig {
   recoveryStatus: RecoveryStatus;
   summary: string;
   trackableIds: readonly string[];
+  replayOnlyTrackableIds?: readonly string[];
   platinumTrackableIds?: readonly string[];
   storyTrackableIds?: readonly string[];
   manualReminders?: readonly string[];
@@ -178,8 +188,10 @@ export interface WalkthroughStep {
   scopes: GuideScopeTag[];
   recoveryStatus?: RecoveryStatus;
   summary: string;
+  mechanicIntroductions?: readonly WalkthroughMechanicIntro[];
   objectives: string[];
   tactics?: string;
+  replayNotes?: readonly string[];
   warningBanner?: string;
   tacticalCallout?: {
     label: string;

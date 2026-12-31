@@ -1,10 +1,14 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
+import { CampaignWalkthroughView } from '../src/components/views/CampaignWalkthroughView';
 import { ORIENCE_SHOPS } from '../src/data/arsenalAndShops';
 import { CAMPAIGN_WALKTHROUGH } from '../src/data/campaignWalkthrough';
 import { CRITICAL_WATCHPOINTS } from '../src/data/chapterMeta';
 import {
   ALL_CH8_SCENE_IDS,
   ALL_TRACKABLE_IDS,
+  canShowLaterRuns,
   CH7_CUTOFF_ACHIEVEMENT_IDS,
   CODE_CRIMSON_STEP_IDS,
   CORE_ACHIEVEMENT_IDS,
@@ -13,6 +17,7 @@ import {
   getPlaystyleTrackableIds,
   isStepVisibleForPlaystyle,
 } from '../src/data/progressIds';
+import { GuideProgressProvider } from '../src/hooks/useGuideProgress';
 import { RUBICUS_BESTIARY } from '../src/data/rubicusBestiary';
 import {
   buildCompanionSummary,
@@ -26,6 +31,7 @@ import { evaluatePreCutoffGate } from '../src/lib/cutoffGates';
 import { getSearchIndex, runSearchWithTotal } from '../src/lib/search';
 import {
   createDefaultState,
+  getLocalStorageKey,
   hashPersistedState,
   mergeStates,
   parsePersistedState,
@@ -389,7 +395,7 @@ describe('Phase 5 Playstyle Modes, Pre-Cutoff Gates, Companion Mirror & Cloud Sy
       }
     }
 
-    // Newly indexed inline GameFAQs text is searchable in Spoiler-Safe mode
+    // Newly indexed inline walkthrough notes & mechanic intros are searchable in Spoiler-Safe mode
     const safeIndex = getSearchIndex(true);
     for (const [query, expectedStepId] of [
       ['Aki Fuyu 40,000 Gil', 'step-30'],
@@ -397,6 +403,8 @@ describe('Phase 5 Playstyle Modes, Pre-Cutoff Gates, Companion Mirror & Cloud Sy
       ['VIP Suite Trey Sice Rem', 'step-14'],
       ['Amiter Mythril Weapon Tier', 'step-27'],
       ['Cactuar Blossom', 'step-18'],
+      ['Killsight Breaksight Mystery of Magic', 'step-01'],
+      ['Support Points Backup from Akademeia', 'step-02'],
     ] as const) {
       const res = runSearchWithTotal(safeIndex, query, 15);
       expect(
@@ -404,5 +412,74 @@ describe('Phase 5 Playstyle Modes, Pre-Cutoff Gates, Companion Mirror & Cloud Sy
         `Expected query "${query}" to match ${expectedStepId}`,
       ).toBe(true);
     }
+  });
+
+  it('renders earned mechanic introductions and hides future-system UI cards on early chapters until unlocked', () => {
+    expect(canShowLaterRuns({}, true)).toBe(false);
+    expect(canShowLaterRuns({}, false)).toBe(true);
+    expect(canShowLaterRuns({ 'step-32': true }, true)).toBe(true);
+    expect(canShowLaterRuns({ 'ach-09': true }, true)).toBe(true);
+    expect(canShowLaterRuns({ 'step-08': true }, true)).toBe(true);
+    expect(canShowLaterRuns({ 'lec-ng-01': true }, true)).toBe(true);
+
+    const renderWalkthroughAt = (
+      activeChapter: number,
+      checked: Record<string, true> = {},
+      spoilerSafe = true,
+    ): string => {
+      const mem = createMemoryStorage();
+      mem.setItem(
+        getLocalStorageKey(null),
+        JSON.stringify(
+          parsePersistedState({
+            checked,
+            preferences: { activeChapter, spoilerSafe },
+          }),
+        ),
+      );
+      vi.stubGlobal('window', { localStorage: mem });
+      try {
+        return renderToStaticMarkup(
+          createElement(
+            GuideProgressProvider,
+            null,
+            createElement(CampaignWalkthroughView, {
+              pendingNav: null,
+              onConsumeNav: () => {},
+            }),
+          ),
+        );
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    };
+
+    // Chapter 1 blind first run: introduces Killsight/Breaksight & Phantoma; hides Free Time Budget, Code Crimson, Finis, Tower
+    const ch1Html = renderWalkthroughAt(1);
+    expect(ch1Html).toContain('Killsight and Breaksight');
+    expect(ch1Html).toContain('Phantoma');
+    expect(ch1Html).not.toContain('Free Time Budget');
+    expect(ch1Html).not.toMatch(/\b(Code\s+Crimson|Tower\s+of\s+Agito|Finis)\b/i);
+
+    // Chapter 2 blind first run: introduces Free Time, SPP, Altocrystarium, Tasks, Chocobo breeding, Eidolons; hides Code Crimson step & Finis column
+    const ch2FirstRunHtml = renderWalkthroughAt(2);
+    expect(ch2FirstRunHtml).toContain('Free Time Budget');
+    expect(ch2FirstRunHtml).toContain('Support Points (SPP)');
+    expect(ch2FirstRunHtml).toContain('Altocrystarium');
+    expect(ch2FirstRunHtml).toContain('Chocobo breeding');
+    expect(ch2FirstRunHtml).toContain('Unlocking and using Eidolons');
+    expect(ch2FirstRunHtml).not.toContain('Operation Breakthrough');
+    expect(ch2FirstRunHtml).not.toMatch(/\b(Code\s+Crimson|Tower\s+of\s+Agito|Finis)\b/i);
+
+    // Chapter 4 blind first run: hides NG+-only task-32 (The Power of Friendship) from Pre-Cutoff Gate
+    const ch4FirstRunHtml = renderWalkthroughAt(4);
+    expect(ch4FirstRunHtml).not.toContain('The Power of Friendship');
+
+    // After finishing the finale (step-32 checked): Code Crimson, Finis & Playthrough 2 notes render on Chapter 2
+    const ch2LaterRunHtml = renderWalkthroughAt(2, { 'step-32': true }, true);
+    expect(ch2LaterRunHtml).toContain('Operation Breakthrough');
+    expect(ch2LaterRunHtml).toContain('Code Crimson');
+    expect(ch2LaterRunHtml).toContain('Finis');
+    expect(ch2LaterRunHtml).toContain('Playthrough 2 &amp; Later Runs');
   });
 });

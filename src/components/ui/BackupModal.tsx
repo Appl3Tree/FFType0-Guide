@@ -87,9 +87,14 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      setStatusMessage('Backup file downloaded cleanly.');
+      setStatusMessage('Backup file saved.');
     } catch (err) {
-      setErrorMessage(toFriendlyImportError(err));
+      const raw = err instanceof Error ? err.message.toLowerCase() : '';
+      setErrorMessage(
+        raw.includes('1 mb')
+          ? 'Your saved notes exceed the 1 MB backup limit. Shorten your notes before saving a backup.'
+          : 'Could not save the backup file right now. Try Copy Backup Text instead.',
+      );
     }
   };
 
@@ -106,7 +111,12 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
         setStatusMessage('Backup text placed in the box below so you can copy it manually.');
       }
     } catch (err) {
-      setErrorMessage(toFriendlyImportError(err));
+      const raw = err instanceof Error ? err.message.toLowerCase() : '';
+      setErrorMessage(
+        raw.includes('1 mb')
+          ? 'Your saved notes exceed the 1 MB backup limit. Shorten your notes before copying a backup.'
+          : 'Could not copy backup text automatically. Try Download Backup File instead.',
+      );
     }
   };
 

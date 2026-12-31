@@ -118,8 +118,10 @@ export const BestiaryDossierBody = memo(function BestiaryDossierBody({
 
 export const TrialDossierBody = memo(function TrialDossierBody({
   trial,
+  showFinis = true,
 }: {
   trial: ExpertTrialEntry;
+  showFinis?: boolean;
 }) {
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
@@ -164,17 +166,23 @@ export const TrialDossierBody = memo(function TrialDossierBody({
           </dd>
         </div>
         <div>
-          <dt className="font-semibold text-[var(--text-primary)]">Agito / Finis Rewards</dt>
+          <dt className="font-semibold text-[var(--text-primary)]">
+            {showFinis ? 'Agito / Finis Rewards' : 'Agito Reward'}
+          </dt>
           <dd className="space-x-1">
-            <span className="font-semibold text-[var(--text-primary)]">Agito:</span>
+            {showFinis && <span className="font-semibold text-[var(--text-primary)]">Agito:</span>}
             <span>
               <SpoilerText text={trial.agitoReward} />
             </span>
-            <span>·</span>
-            <span className="t0-stamp-crimson px-1.5 py-0.5 text-[11px]">Finis</span>
-            <span>
-              <SpoilerText text={trial.finisReward} />
-            </span>
+            {showFinis && (
+              <>
+                <span>·</span>
+                <span className="t0-stamp-crimson px-1.5 py-0.5 text-[11px]">Finis</span>
+                <span>
+                  <SpoilerText text={trial.finisReward} />
+                </span>
+              </>
+            )}
           </dd>
         </div>
       </dl>

@@ -103,19 +103,19 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
           <OrienceCogWatermark className="h-36 w-36" />
         </div>
         <p className="relative z-10 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-steel-strong)]">
-          04 // Rubicus Enemy Compendium
+          04 // Rubicus Bestiary
         </p>
         <h1 id="bestiary-heading" tabIndex={-1} className="relative z-10 mt-1 flex scroll-mt-36 items-center gap-2.5 font-codex text-3xl font-bold">
           <RubicusCodexIcon className="h-6 w-6 shrink-0 text-[var(--accent-steel-strong)]" aria-hidden="true" />
           <span>Rubicus Bestiary</span>
         </h1>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">
-          Find enemies by name, location, or drop. Check a foe off once it appears in your Rubicus Enemy Compendium.
-          Historical Personae are included for reference and do not count toward the compendium.
+          Find enemies by name, location, or drop. Check a foe off once it appears in your Rubicus enemy list.
+          Historical Personae are included for reference and do not count toward the 81-entry total.
         </p>
         <div className="mt-4 space-y-2 border-t border-dashed border-[var(--border-dashed)] pt-3">
           <p className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold">
-            <span>Enemy Compendium</span>
+            <span>Rubicus Enemy List</span>
             <span className="font-mono text-xs tabular-nums text-[var(--accent-crimson-strong)]" aria-live="polite">
               {summary.bestiaryDone} / {summary.bestiaryTotal} logged
             </span>
@@ -126,7 +126,7 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
             tone="crimson"
             size="md"
             segments={20}
-            ariaLabel="Rubicus Enemy Compendium progress"
+            ariaLabel="Rubicus enemy list progress"
           />
         </div>
       </header>

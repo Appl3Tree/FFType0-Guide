@@ -10,7 +10,12 @@ import {
   Target,
 } from 'lucide-react';
 import { CHAPTER_META, CRITICAL_WATCHPOINTS } from '../../data/chapterMeta';
-import { ALL_STEP_IDS, getPlaystyleSummary, getProgressSummary } from '../../data/progressIds';
+import {
+  ALL_STEP_IDS,
+  canShowLaterRuns,
+  getPlaystyleSummary,
+  getProgressSummary,
+} from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText } from '../../lib/spoiler';
 import type { ActiveView, GuidePlatform, PlaystyleMode } from '../../types/guide';
@@ -112,6 +117,11 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
     }
     return window.matchMedia('(min-width: 1024px)').matches;
   });
+
+  const showLaterRuns = useMemo(
+    () => canShowLaterRuns(state.checked, spoilerSafe),
+    [state.checked, spoilerSafe],
+  );
 
   const summary = useMemo(
     () => getProgressSummary(state.checked, platform),
@@ -281,7 +291,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
       {
         id: 'ledger-bestiary',
         label: 'Rubicus Bestiary',
-        sublabel: '81 tracked Rubicus Enemy Compendium entries + 3 lookup-only personae',
+        sublabel: '81 tracked Rubicus enemy entries + 3 reference-only Historical Personae',
         done: summary.bestiaryDone,
         total: summary.bestiaryTotal,
         trackLabel: 'True 100%',
@@ -654,7 +664,7 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
               Completion Overview
             </p>
             <h2 className="mt-0.5 font-codex text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
-              Completion Ledger
+              Completion Checklist
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
               Select any category row to jump straight to its dedicated checklist tab.
@@ -810,9 +820,9 @@ export function CommandHubView({ onNavigateView }: CommandHubViewProps) {
                     <span className="font-semibold text-[var(--text-primary)]">Breaks: </span>
                     {ch.freeTimeBreaks}
                   </p>
-                  {ch.codeCrimsonMission && (
+                  {showLaterRuns && ch.codeCrimsonMission && (
                     <p className="text-[var(--accent-crimson-strong)]">
-                      <span className="font-mono font-bold uppercase">NG+ Codex: </span>
+                      <span className="font-mono font-bold uppercase">New Game+: </span>
                       <SpoilerText text={ch.codeCrimsonMission} />
                     </p>
                   )}
