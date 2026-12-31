@@ -104,7 +104,7 @@ export const BossQuickCardPanel = memo(function BossQuickCardPanel({
                   <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
                   <span>Kill-Move / Trap Warning</span>
                 </dt>
-                <dd className="mt-1 font-medium text-[var(--text-primary)]">
+                <dd className="mt-1 font-bold text-[var(--text-primary)]">
                   <SpoilerText text={card.killMoveWarning} />
                 </dd>
               </div>

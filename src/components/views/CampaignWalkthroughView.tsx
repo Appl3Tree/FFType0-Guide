@@ -509,6 +509,40 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
         <BossQuickCardPanel cards={step.bossQuickCards} playstyle={playstyle} />
       )}
 
+      {/* Visible Tactical / Boss Mechanic Callout */}
+      {step.tacticalCallout && (
+        <div
+          className={`${
+            step.tacticalCallout.tone === 'crimson'
+              ? 't0-callout-crimson'
+              : 't0-callout-brass'
+          } mt-3 flex items-start gap-2.5 p-3 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm`}
+        >
+          <ShieldAlert
+            className={`mt-0.5 h-4 w-4 shrink-0 ${
+              step.tacticalCallout.tone === 'crimson'
+                ? 'text-[var(--accent-crimson-strong)]'
+                : 'text-[var(--accent-brass-strong)]'
+            }`}
+            aria-hidden="true"
+          />
+          <div className="space-y-1">
+            <span
+              className={`${
+                step.tacticalCallout.tone === 'crimson'
+                  ? 't0-stamp-crimson'
+                  : 't0-stamp-brass'
+              } inline-block px-2 py-0.5 font-mono text-[11px] font-bold uppercase`}
+            >
+              <SpoilerText text={step.tacticalCallout.label} />
+            </span>
+            <p className="font-bold">
+              <SpoilerText text={step.tacticalCallout.text} />
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Inline S-Rank Thresholds & First-Clear Rewards */}
       {step.sRank && (
         <section className="t0-inset mt-3.5 space-y-2.5 p-3 text-xs">

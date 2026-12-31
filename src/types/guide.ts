@@ -181,6 +181,11 @@ export interface WalkthroughStep {
   objectives: string[];
   tactics?: string;
   warningBanner?: string;
+  tacticalCallout?: {
+    label: string;
+    tone: 'crimson' | 'brass';
+    text: string;
+  };
   sRank?: MissionRankProfile;
   route?: readonly WalkthroughRouteEntry[];
   bossQuickCards?: readonly BossQuickCard[];

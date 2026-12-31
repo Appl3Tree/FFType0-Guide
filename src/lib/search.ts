@@ -247,7 +247,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       'Walkthrough Step',
       step.title,
       `Ch. ${step.chapter} · ${kindLabel}${levelLabel}`,
-      `${step.summary} ${step.objectives.join(' ')} ${step.tactics ?? ''} ${step.warningBanner ?? ''} ${rankKeywords} ${routeKeywords} ${bossCardKeywords} ${shopUnlockKeywords} ${fieldNoteKeywords} ${gateKeywords} ${step.scopes.join(' ')}`,
+      `${step.summary} ${step.objectives.join(' ')} ${step.tactics ?? ''} ${step.warningBanner ?? ''} ${step.tacticalCallout ? `${step.tacticalCallout.label} ${step.tacticalCallout.text}` : ''} ${rankKeywords} ${routeKeywords} ${bossCardKeywords} ${shopUnlockKeywords} ${fieldNoteKeywords} ${gateKeywords} ${step.scopes.join(' ')}`,
       'walkthrough',
       step.chapter,
       step.id,

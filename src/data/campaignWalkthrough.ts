@@ -247,6 +247,18 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       },
     ],
     route: [
+      {
+        title: 'Entrance → Terrace Square → Tasuki Bridge → Rubrum Square (Terminal 1 · ~16 Phantoma)',
+        instructions: 'Harvest nearly every trooper through Vermilion Bird Gate (Area 1; 6–7 Phantoma) and Terrace Square (Area 2). In Terrace Square, defeat the first two troopers and use R1 + RS-Up lock-switch to grab the Knowing Tag beside the fallen cadet BEFORE killing the third trooper; evade the aerial target until it leaves, then pick up the upper-landing Knowing Tag before hitting the door switch. Clear Tasuki Bridge (Area 3) with Ace to reach ~16 Phantoma at Rubrum Square (Area 4), save at Terminal 1, and grab the northeast Knowing Tag beside the fallen Dominion Legionary.',
+      },
+      {
+        title: 'Airship Landing → Imperial Flagship → Main Deck (25 → 40 Phantoma · Magicite)',
+        instructions: 'In Airship Landing (Area 5), clear troopers, hit the eastern switch to raise the bridge, and punish CO Nymurod’s rocket-stance Breaksight with Ace/Queen to reach ~25 Phantoma. Clear the two lift troopers and three cargo-room troopers in Imperial Flagship (Area 6; Blizzard BOM breaks barricades). On Main Deck (Area 7), clear ground troopers, the balcony RPG-155 Gunner, and CO Supersoldier Vandamme before planting the magicite, then defeat CO Warrior Xulian by the south exit with Queen’s Thunder SHG (aim for ~40 Phantoma before/just after placing the magicite).',
+      },
+      {
+        title: 'Return to Rubrum Square → Fountain Courtyard (Knowing Tag · Final Phantoma)',
+        instructions: 'Your Life Armlets shatter at Rubrum Square (Reraise ends). Save at Terminal 1 (target ≤ 5:30), then head north to Fountain Courtyard (Area 8). Clear the two Nymurods with Thunder SHG/Blizzard BOM to lock in 40+ Phantoma, grab the Knowing Tag beside the fallen cadet near the entrance and the north-stair pickup, and head west to the Arena.',
+      },
       { title: 'Dáinsleif · Odin phase', instructions: 'Dodge the charges and use Zantetsuken. Releasing the charge early gives roughly a 20% chance of an instant finish if you need to save time; hold it longer for better odds.' },
       { title: 'Dáinsleif · Class Zero phase', instructions: 'The armor has 4,500 HP, takes ×1.5 Lightning damage and is immune to Killsight and statuses. Dodge sideways through the sweeping laser and charge, then hit the yellow Breaksight as the attack recovers. Ace’s cards or Lightning magic let you punish it from range.' },
     ],
@@ -379,11 +391,23 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       },
     ],
     route: [
-      { title: 'Area 4 · Ambush', orders: [{ objective: 'Fight through the ambush.', time: '5:00', effect: 'Protect 0:30', reward: 'Elixir' }] },
-      { title: 'Defense Line', orders: [{ objective: 'Crush the defense point.', time: '5:00', effect: 'Haste 0:15', reward: 'Ferric Ring' }] },
       {
-        title: 'Final street · Imperial Command',
-        instructions: 'Shoot the tank from a distance while the soldiers are next to it. Against Major Massena, dodge the opening machine-gun fire and strike Breaksight when he stomps.',
+        title: 'Areas 1–4 · McTighe Midtown & East Detour (Knowing Tag · Ambush SO)',
+        instructions: 'Clear Imperial Troopers through Areas 1–2 (optional south dead-end ration in Area 1). From Area 2, take the east detour into Area 3 (grab the Knowing Tag beside the fallen cadet in the southeast corner) and continue north into Area 4 for the Ambush SO (optional south dead-end pickup). Defeat the two troopers before the CO Supersoldier if harvesting Phantoma, then backtrack to Area 2 and head north into Area 5.',
+        orders: [{ objective: 'Fight through the ambush.', time: '5:00', effect: 'Protect 0:30', reward: 'Elixir' }],
+      },
+      {
+        title: 'Areas 5–6 · Imperial Line Barricaded Stairs & West Side Room',
+        instructions: 'At the barricaded stairs in Area 5, push up the front with Blizzard BOM / heavy melee to break both barricades, destroy all three Autoturrets (two at the top, one on the left ledge), and defeat the Supersoldier CO for the Ferric Ring SO. Afterwards, still go downstairs and west into Area 6 (west side room) for three extra Phantoma and the dead-end ration pickup, then loop up its ramp back to Area 5’s upper exit. (Only the two Area 5 SOs are mutually exclusive: skipping the frontal SO to flank through Area 6 first triggers the alternate Iron Bangle SO instead.) Do not force surrenders on a Phantoma S-Rank run.',
+        orders: [{ objective: 'Crush the defense point.', time: '5:00', effect: 'Haste 0:15', reward: 'Ferric Ring' }],
+      },
+      {
+        title: 'Areas 7–9 · Balcony Streets → Demolished Square',
+        instructions: 'Use a ranged cadet in Area 7 to snipe the two elevated balcony troopers (Recovery Portal available). In Area 8, focus the ground CO Supersoldier to open the exit (or harvest a few respawning balcony Snipers if behind on Phantoma), then hug the left wall in Area 9 (Safe Zone) for a recovery pickup before Area 10.',
+      },
+      {
+        title: 'Area 10 · Imperial Command (Fuel Tank & Major Massena)',
+        instructions: 'Target Major Massena’s Nymurod, flick RS to lock onto the fuel tank positioned on the ground behind him, and shoot it from range while Imperial soldiers cluster beside it (Collateral Damage trophy + Megalixir SO). For the 48-Phantoma S-Rank, leave Massena alive and harvest respawning soldiers until 47, then dodge his machine-gun fire, punish his stomp/rocket Breaksight, and harvest him.',
         orders: [{ objective: 'Destroy the fuel tank.', time: '5:00', effect: 'Endure', reward: 'Megalixir' }],
       },
     ],
@@ -459,8 +483,8 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Your first Regional Dominance (RTS) campaign across Rubrum. Capture Militesi domains, defend friendly legions, and liberate Aqvi and Corsi on the world map.',
     objectives: [
       'Deploy a long-range lead (Trey or Ace) for the overworld map; town invasions automatically bring your lead plus the first two reserve cadets.',
-      'Follow Mog\'s objective markers closely, neutralize enemy troop streams, and invade Aqvi and Corsi as soon as their barriers drop.',
-      'Finish within 20 minutes with 9 objectives cleared and zero casualties for Perfect Marks.',
+      'Domain-priority order: capture Domain 1 → destroy the southeast forest Autoturret → task Domain 1 Blaze Units onto Aqvi and invade immediately when its barrier drops → task both Aqvi and Domain 1 Blaze Units onto Domain 2 while defending McTighe from Corsi’s Warriors → invade Corsi immediately once its barrier drops.',
+      'Preserve friendly legions by clearing incoming enemy troop streams (Chocobo Kick infantry diagonally) and finish within 20 minutes with 9 objectives cleared and zero casualties for Perfect Marks.',
     ],
     tactics:
       'In HD, story RTS sorties can be skipped and replayed from the Title Screen; clearing now liberates Aqvi and Corsi immediately. Early SPP farming spot: replay on Cadet in Aqvi Invasion Area 2 and leave 5 dropped Phantoma unharvested so Support Personnel farm endlessly.',
@@ -496,6 +520,24 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       firstClear: [{ officer: 'Auric Ring', agito: 'Hypno Crown', finis: 'Regal Crown' }],
       note: 'Follow Mog’s orders as they appear and protect your units. The second grade counts completed objectives, not Phantoma.',
     },
+    route: [
+      {
+        title: '1. Domain 1 & Forest Autoturret',
+        instructions: 'Mount a Chocobo from McTighe and clear incoming Militesi infantry from a diagonal angle with Chocobo Kick so your friendly legions survive and drain Domain 1 (only friendly legions can damage Domains). Once Domain 1 flips, ride southeast into the woods toward Aqvi and destroy the Lv. 14 Autoturret yourself to unlock direct unit orders at Domain 1.',
+      },
+      {
+        title: '2. Aqvi Barrier Drop & Invasion (5:00 Timer)',
+        instructions: 'Return to Domain 1 and task Blaze Units onto Aqvi (Blaze excels against towns; Spark against machines). Keep enemy troop streams off your legions, then invade Aqvi immediately once its yellow barrier drops. Inside: clear 3 Troopers in Area 1, rush CO Major Herriot in Area 2 before he buffs allies with Rage, clear the Nymurod, and harvest 5 Phantoma from respawning Troopers.',
+      },
+      {
+        title: '3. Domain 2 Priority & McTighe Counterattack Defense',
+        instructions: 'Order Blaze Units from BOTH Aqvi and Domain 1 onto Domain 2 (do not skip straight to Corsi). While your legions push Domain 2, intercept Corsi’s Warrior counterattack waves marching on McTighe (losing McTighe is an instant Game Over). Once Domain 2 flips, Warrior spawns halt and all friendly legions converge on Corsi.',
+      },
+      {
+        title: '4. Corsi Barrier Drop & Invasion',
+        instructions: 'Clear any straggling Warriors and invade Corsi immediately as its barrier falls. Inside: break Main Street barricades with Blizzard BOM (Area 1), clear ground Troopers and two shield-bearing Shock Troopers in Angular Alley (Area 2 — strike from behind or Breaksight/Killsight when shields lift), and defeat CO Lt. Hamilton’s Warrior in Town Square (Area 3 — dodge ram charges and punish recovery Breaksights).',
+      },
+    ],
     linkedBestiaryIds: ['best-01', 'best-02', 'best-13'],
     linkedAchievementIds: ['ach-13', 'ach-30'],
   },
@@ -677,9 +719,25 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       note: 'Take the long route: pass the first Golem and continue to North Gate rather than using the shortcut upstairs through the first Channelgate. Let waves finish spawning. Farm West Stairwell if short, and defeat the final Leader last so the other soldiers can be harvested.',
     },
     route: [
-      { title: 'Endurance Test', orders: [{ objective: 'Allow no casualties.', time: '1:00', effect: 'Protect 0:15', reward: 'Fire ROK-II' }] },
-      { title: 'Cover Practice', orders: [{ objective: 'Keep the Dominion legionary alive.', time: '1:00', effect: 'Protect 0:30', reward: 'Lustrous Deck (Ace)' }] },
-      { title: 'First Channelgate · Golem', orders: [{ objective: 'Take down Golem with the active leader.', time: '1:00', effect: 'Invincible', reward: 'Mythril Gloves' }] },
+      {
+        title: 'Areas 1–3 · Perimeter Gates → Central Stairwell → West Stairwell (Endurance Test)',
+        instructions: 'Clear Perimeter Gates (Area 1) and Central Stairwell (Area 2; lower west path). In West Stairwell (Area 3), immediately sprint to the northern exit without attacking the one-hit-kill Golem to clear the 1:00 Endurance Test SO. Take the north exit to North Gate (Area 4) — do NOT take the eastern upstairs Channelgate shortcut.',
+        orders: [{ objective: 'Allow no casualties.', time: '1:00', effect: 'Protect 0:15', reward: 'Fire ROK-II' }],
+      },
+      {
+        title: 'Areas 4–7 · North Gate → Second Laboratory → Materiel Storage → Inner Corridor',
+        instructions: 'Clear North Gate (Area 4) and collect the Knowing Tags in Second Laboratory (Area 5 Safe Zone; Relic Terminal + Recovery Portal). In Materiel Storage (Area 6), rush the CO to keep the Dominion legionary alive for Cover Practice (grab the corner Knowing Tag), then clear the Warriors in Inner Corridor (Area 7).',
+        orders: [{ objective: 'Keep the Dominion legionary alive.', time: '1:00', effect: 'Protect 0:30', reward: 'Lustrous Deck (Ace)' }],
+      },
+      {
+        title: 'Areas 8–10 · Sample Depository (Koharu / Ifrit) → Dynamo Access → Central Dynamo',
+        instructions: 'Speak with Koharu in Sample Depository (Area 8) to unlock the permanent Ifrit covenant (do NOT summon on an S-Rank run — summoning counts as a casualty). In Dynamo Access (Area 9), destroy the north Channelgate from range while evading the Golem (skip the Golem-kill SO until overleveled; optional First Laboratory holds Knowing Tags), then shut down Central Dynamo to disable all Channelgates and Golems.',
+        orders: [{ objective: 'Take down Golem with the active leader.', time: '1:00', effect: 'Invincible', reward: 'Mythril Gloves' }],
+      },
+      {
+        title: 'Areas 12–19 · Stronghold Core → Upper Stairwells → Imperial Command → Outskirts (Gabriel)',
+        instructions: 'Loop back through Stronghold Core, Central/West Stairwells (farm West Stairwell if short on 90 Phantoma), South Concourse, East/North Stairwells, and Imperial Command (kill the final Leader last to harvest surrounding Troopers), then defeat General Qator Bashtar’s Gabriel in Area 19 Outskirts (rain boosts Lightning; unlocks Shiva).',
+      },
     ],
     linkedEidolonIds: ['eid-01', 'eid-07'],
     linkedBestiaryIds: ['best-02', 'best-14', 'best-16', 'best-19'],
@@ -1583,9 +1641,14 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         immuneResist: 'Ballistic ×0.5 · Melee ×0.7 · Killsight Immune',
         keyDropOrReward: 'No-Eidolon: Lunar Armlet (Officer) + Venom Bow SO · Scripted Bahamut ZERO: Fire MIS (Officer) / Shock Armor (Agito) / Turbo Ether (Finis)',
         sightTrigger: 'Pre-lock BEFORE touchdown and strike Breaksight immediately upon landing, then chain follow-up Breaksights with Thunder SHG',
-        killMoveWarning: 'Instant lethal burst moments after landing if touchdown Breaksight is missed; full-party wipe triggers scripted Bahamut ZERO (not permanent)',
+        killMoveWarning: 'Instant lethal burst moments after landing if touchdown Breaksight is missed; full-party wipe triggers scripted Bahamut ZERO (NOT a permanent Eidolon)',
       },
     ],
+    tacticalCallout: {
+      label: 'Scripted Summon Only — Not a Permanent Eidolon',
+      tone: 'brass',
+      text: 'Bahamut ZERO is NOT a permanent Eidolon covenant. It triggers only as a scripted emergency summon after a full-party wipe against Shinryu Celestia (clearing on Officer unlocks Fire MIS); permanent Bahamut unlocks in NG+ Code Crimson — Operation Vulturnus (Step 22).',
+    },
     shopUnlocks: [
       {
         shopId: 'shop-armory',
@@ -1638,6 +1701,11 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Area 11 SO: Deal 3,500 damage to Diepvern to permanently unlock the Baalberith (Diabolos-class) Eidolon.',
     ],
     recoveryStatus: 'new-game-plus',
+    tacticalCallout: {
+      label: 'Permanent Bahamut vs. Scripted-Only Bahamut ZERO',
+      tone: 'brass',
+      text: 'Clearing Operation Vulturnus on Officer permanently unlocks the Bahamut covenant (one of 22 permanent Eidolons). Bahamut ZERO from The Battle of Judecca (Step 21) is scripted-only and is NOT a permanent Eidolon.',
+    },
     tactics:
       "Bring a heavy burst damage dealer (Trey’s Concentrate, Jack’s Tranquility, or a charged BOM-II caster) for the 3,500-damage Diepvern order.",
     sRank: {
@@ -2213,9 +2281,14 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         immuneResist: 'Earth Immune · Status & Killsight Immune · Magic Barrier',
         keyDropOrReward: 'Officer: Fire BOM-II + Luminous Robe · 30-Hit SO: Ribbon · No-Magic SO: Wildfire Spear (Nine)',
         sightTrigger: 'Dodge left/right on attack pause → tag brief yellow Breaksight after swoop → chain ground follow-ups before recovery',
-        killMoveWarning: 'Solo 1v1 duel with 01:00 S-Rank timer; Cater\'s Magicite Pistol counts as magic for the No-Magic SO',
+        killMoveWarning: 'Single-room duel using ONE chosen duelist (01:00 S-Rank timer, 0 Phantoma); Cater\'s Magicite Pistol counts as magic and invalidates the 5:00 No-Magic SO!',
       },
     ],
+    tacticalCallout: {
+      label: 'Single Duelist & Cater Magicite Pistol Trap',
+      tone: 'crimson',
+      text: 'This entire mission is a single-room 1v1 Gabriel duel using ONE chosen duelist (no street route, 0 Phantoma, 01:00 S-Rank). WARNING: Cater’s Magicite Pistol counts as magic and immediately invalidates the 5:00 No-Magic Special Order (Wildfire Spear) — deploy another ranged duelist such as King, Trey, or Ace for that SO.',
+    },
     shopUnlocks: [
       {
         shopId: 'shop-armory',
@@ -2373,7 +2446,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       ],
     },
     tactics:
-      'Unlike normal chapters, HP does not regenerate automatically inside Pandaemonium and Eidolons/Vermilion Bird are unavailable. Distribute strong accessories and healing spells across multiple cadets rather than stacking only one lead.',
+      'Unlike normal chapters, HP does not regenerate automatically inside Pandaemonium and Eidolons/Vermilion Bird are unavailable. Distribute strong accessories and healing spells across multiple cadets rather than stacking only one lead. When prompted in the Chamber of All during Mission 12, choose "Remain Mortal" — "Become l\'Cie" is an unwinnable Game Over branch ("Chapter of Darkness") that cannot be saved, not a secret ending.',
     linkedCh8SceneIds: ['ch8-01', 'ch8-02', 'ch8-03', 'ch8-04'],
   },
   {
@@ -2390,7 +2463,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     summary:
       'Descend through Pandaemonium\'s shifting gauntlets and Crucibles, neutralize reviving Rursan Reavers by harvesting their Phantoma, and collect the final two l\'Cie Crystals in Area 34.',
     objectives: [
-      'When presented with the fateful choice, select "Remain Mortal" to advance toward the true ending.',
+      'When presented with the fateful choice in the Chamber of All, select "Remain Mortal" to advance toward the true ending ("Become l\'Cie" diverts into the unwinnable Game Over branch "Chapter of Darkness" and cannot be saved — it is NOT a secret ending).',
       'Battle through the shifting chambers and Crucibles (also counts as Story Gilgamesh encounter #2 along the path).',
       'ALWAYS harvest Phantoma immediately after defeating a Rursan Reaver (1 or 2), or it revives within roughly a minute.',
       'In the Sanctuary of Descension (Area 34), inspect the crystals on the left three times to reveal the final two l\'Cie Crystal pickups (#42 and #43). Collect both before leaving.',
