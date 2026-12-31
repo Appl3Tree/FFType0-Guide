@@ -195,9 +195,8 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     area: 'Bethnel Caverns (Meroë Region)',
     chapterGate: 'Ch. 5+ (High-Level Dungeon)',
     acquisition:
-      'Do not stop at the Area 7 Waterfall Grotto weapon chests or Area 10 (Winding Beastpath). Push past the Lv. 55+ Behemoths and Behemoth Kings through Winding Beastpath and Cavern of Echoes (Area 11) into Bed of the Behemoths (Area 12), guarded by two Behemoth Kings, to collect the crystal.',
-    notes:
-      'Source discrepancy: Prima’s crystal index mislists this pickup as Area 10, whereas Prima’s own Optional Dungeons loot table and Gamer Guides place it in Area 12 (Bed of the Behemoths) past Winding Beastpath (Area 10) and Cavern of Echoes (Area 11).',
+      'Go past Area 10 (Winding Beastpath) and Area 11 (Cavern of Echoes) to Area 12 (Bed of the Behemoths). Find the crystal on the ground in the room guarded by two Behemoth Kings.',
+    notes: 'Area 10 has a random chest, not the crystal.',
   },
   {
     id: 'crys-21',
@@ -731,10 +730,10 @@ export const ENDGAME_MILESTONES: EndgameMilestoneEntry[] = [
       'Climb to the top of the Akademeia Chocobo Ranch breeding tree using high-tier greens. Every breeding cycle requires 6 Free Time hours to elapse (4h to hatch + 2h to mature)—story missions and skipping to Mission Day do not tick the clock.',
     steps: [
       'Visit the Chocobo Ranch starting in Chapter 2 Free Time 3 to receive 10 male and 10 female ordinary Chocobos plus 3 Gysahl Greens, and begin breeding early toward 100 hatchlings.',
-      'Capture a male and female Evasive Chocobo on the world map to start the cleanest Master Chocobo chain.',
-      'Breed Evasive + Evasive with Reagan Greens to produce a Stealth Chocobo pair (parents and greens are consumed; outcomes are determined at confirmation).',
-      'Obtain Sylkis Greens (such as the repeatable 50% chest in Area 5 of Valley of Monsters) and breed Stealth + Stealth + Sylkis Greens for a Ninja Chocobo pair.',
-      'Breed Ninja + Ninja (or Knight + Ninja) with Sylkis Greens and let 6 Free Time hours pass via events or a world-map sortie to hatch your Master Chocobo.',
+      'Catch male and female Evasive Chocobos in the Innsmouth Region. Catch extras if you need more breeding pairs.',
+      'Breed Evasive + Evasive with Reagan Greens for Stealth Chocobos. Keep a male and female Stealth for the next step. Each pair and its greens are used up when you breed them.',
+      'Breed Stealth + Stealth with Sylkis Greens until you have a male and female Ninja. You can get Sylkis Greens from the repeatable 50% chest in Area 5 of Valley of Monsters.',
+      'Breed Ninja + Ninja (or Knight + Ninja) with Sylkis Greens for a Master Chocobo. Spend 6 Free Time hours on events or a world-map sortie to finish the breeding cycle.',
     ],
   },
   {
@@ -929,7 +928,7 @@ export const CHOCOBO_BREEDING_ROUTES: ChocoboBreedingRoute[] = [
     parents: 'Evasive + Evasive',
     requiredGreen: 'Reagan',
     recommendedForMaster: true,
-    notes: 'Step 1 of the cleanest Master Chocobo chain.',
+    notes: 'Step 1 toward Master: catch both sexes of Evasive Chocobo in Innsmouth.',
   },
   {
     result: 'Stealth (Alternative)',

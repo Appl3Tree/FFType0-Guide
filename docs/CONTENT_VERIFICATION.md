@@ -1,6 +1,6 @@
 # Final Fantasy Type-0 HD — Multi-Source Content Verification Log
 
-Every count, cutoff, mission structure, Free Time hour budget, Expert Trial reward, Task requirement, l'Cie Crystal location, Eidolon unlock, Bestiary entry, Weapon stat, SPP threshold, and Trophy/Achievement condition in `FFType0-Guide` was cross-verified across at least two independent authoritative sources.
+This log records the sources for counts, cutoffs, missions, Free Time budgets, Expert Trials, Tasks, l'Cie Crystals, Eidolons, Bestiary entries, gear, SPP thresholds, and Trophies/Achievements in `FFType0-Guide`, alongside guide-reported targets and disagreements.
 
 ---
 
@@ -39,7 +39,7 @@ Every count, cutoff, mission structure, Free Time hour budget, Expert Trial rewa
 6. **20 Expert Trials & 77 Tasks (`58 Akademeia + 2 Ingram + 17 Town`):**
    - *Airship Setzer* unlocks via Ch. 7 Expert Trial **Operation Homecoming** (not *The Clash on Big Bridge*) → Bazz (*Rumble in the Ruins* before activating Setzer!) → Veill Desolands → **Silent Key** (4 Dynamo switches + `Satori's Crystal`).
    - *Commander SP Rank* (`The Chancellor's Challenge`): confirmed **20,000 total SPP** across Gamer Guides & PuppyLand's SP table (correcting PuppyLand's Ch. 7 prose typo of 50,000+).
-   - *Covering the Cadets* level: `Lv. 38` (FF Wiki) vs `Lv. 37` (PuppyLand prose) — noted cleanly.
+   - *Covering the Cadets* is **Lv. 38** in HD, as listed by [Phillnanas’s trial walkthrough](https://gamefaqs.gamespot.com/ps4/805874-final-fantasy-type-0-hd/faqs/71479/expert-trial-covering-the-cadets-level-38) and the [Final Fantasy Wiki](https://finalfantasy.fandom.com/wiki/Covering_the_Cadets). The `Lv. 37` in PuppyLand’s prose is not used.
 7. **Kazusa & Emina Questlines — Secret Ending Myth Resolved:** Neither Kazusa nor Emina unlocks a secret ending (Ch. 8 *Remain Mortal* unlocks `Chapter of Truth` in Rubicus; *Become l'Cie* is an alternate unwinnable Game Over branch). Both only spawn when `2h–6h` remain in the day and always cost `2h` even in NG+. Cheapest 8-gift Emina set = `42,000 Gil`.
 8. **True First-Playthrough Rubicus Missables (Ch. 8, HD vs. PSP):** HD allows watching all 4 scenes in Playthrough 1 even if Quon, Carla, Ryid, and Mutsuki were recruited — **however**, once recruited, they disappear on NG+, so all 4 (`Tempus Finis Hat Come`, `The Melancholy of Carla Ayatsugi`, `A Test of Our Mettle`, `Kablooey!`) MUST be viewed before leaving Akademeia in Ch. 8 of Playthrough 1.
 9. **True Gilgamesh Ultimate Weapons = Playthrough 3 (NG++) Minimum:** Requires clearing all 6 Code Crimson missions in PT2, and Ch. 7's *Machina's Struggle* occurs past the Ch. 7 overworld cutoff; the black Rift portal first opens in **Playthrough 3 Ch. 4 Free Time 2** (Old Lorica) and rotates through Azurr, Rilochy, and Innsmouth.
@@ -122,26 +122,26 @@ Inspected the live GameFAQs *Final Fantasy Type-0 HD* guides index (`https://gam
 
 ## Unknown / Unverified Data
 
-Values that vary dynamically at runtime, lack a single corroborated figure across authoritative HD sources, or conflict across guides are omitted from stat chips rather than presented as single fixed facts:
+The guide gives practical targets where a published value helps and notes when guides disagree. Values with no useful fixed figure are not presented as exact stats:
 
 1. **Regular Bestiary Entry Base HP (`64` of `84` Rubicus & Personae entries omitted — `61` Rubicus + `3` Personae):**
    - **Affected scope:** `best-01`–`best-07`, `best-09`–`best-18`, `best-20`, `best-25`–`best-34`, `best-36`–`best-61`, `best-67`, `best-69`–`best-70`, `best-73`–`best-75`, `best-78`, plus all 3 Historical Personae (`persona-01` *Gilgamesh*, `persona-02` *Nimbus*, `persona-03` *Qun'mi*) in `src/data/rubicusBestiary.ts` (PS4 / Xbox One / Steam HD).
    - **Why omitted:** *Final Fantasy Type-0 HD* scales regular enemy HP dynamically by encounter level, region, difficulty tier (`Officer`, `Agito` +30 levels, `Finis` +50 levels), and Chapter 8 party-average scaling, and no single universal base-HP figure is published across authoritative HD guides. Only fixed-encounter bosses and apex enemies with corroborated HP (`20` entries) render a `Base HP` chip; all `64` others omit the HP chip cleanly.
 2. **Nimbus (`persona-02`) HP & Withdrawal Timer:**
    - **Affected scope:** `src/data/rubicusBestiary.ts` (`persona-02`) and `src/data/campaignWalkthrough.ts` (`step-12`, Chapter 3 *Operation MA Demolition* — HD Playthrough 1).
-   - **Why omitted / noted:** Nimbus is invulnerable and unwinnable in Playthrough 1, so `baseHp` and `BossQuickCard.hp` are omitted (replaced by the encounter note `Survive for 3:00`). Authoritative guides describe the withdrawal duration slightly differently (`3:00` matching the 30-hit Special Order in Prima/Gamer Guides vs. `3–5 minutes` in bestiary notes depending on engagement/cutscenes).
+   - **Player guidance:** Nimbus is invulnerable in Playthrough 1, so there is no HP target. [PuppyLand’s HD Chapter 3 route](https://gamefaqs.gamespot.com/ps4/805874-final-fantasy-type-0-hd/faqs/74236/chapter-3-weapons-of-mass-destruction) reports about **3 minutes** until withdrawal. The 30-hit Special Order has its own fixed `3:00` limit.
 3. **Mission 0 (*The Akademeia Liberation*) S-Rank Clear Time (`07:00` vs. `08:00`):**
    - **Affected scope:** `src/data/campaignWalkthrough.ts` (`step-01`, HD & PSP).
-   - **Why recorded:** PuppyLand's HD table lists `07:00`, while Prima Games, Gamer Guides, Phillnanas, and ZeoKnight's PSP table list `08:00`. Because Mission 0 cannot be replayed from the Title Screen, the walkthrough keeps `07:00` as the stricter safe target.
-4. **Mission 8 (*The Battle of Judecca*) No-Eidolon S-Rank Clear Time:**
-   - **Affected scope:** `src/data/campaignWalkthrough.ts` (`step-21`, HD vs. older PSP tables).
-   - **Why recorded:** Some older PSP-era tables cite a longer clear-time allowance on the no-Eidolon route that is unreliable in HD; the guide retains `22:00` as the safe target for either route.
+   - **HD target (reported):** [PuppyLand’s HD S-Rank table](https://gamefaqs.gamespot.com/ps4/805874-final-fantasy-type-0-hd/faqs/74236/mission-rewards-and-s-ranks-requirements) and route report **`07:00` / 40 Phantoma / 0 casualties**, whereas Prima, Gamer Guides, Phillnanas, and ZeoKnight list `08:00`. Because Mission 0 cannot be replayed from the title screen, the guide keeps `07:00` as the safer HD target.
+4. **Mission 8 (*The Battle of Judecca*) S-Rank Clear Time:**
+   - **Affected scope:** `src/data/campaignWalkthrough.ts` (`step-21`, HD).
+   - **Player guidance:** **`22:00` / 64 Phantoma / 0 casualties**. [PuppyLand’s HD test notes](https://gamefaqs.gamespot.com/ps4/805874-final-fantasy-type-0-hd/faqs/74236/mission-rewards-and-s-ranks-requirements) report getting a B for Clear Time after going over `22:00` on Finis, and recommend `22:00` with or without the scripted Eidolon. Do not rely on the official guide’s disputed `35:00` allowance with an Eidolon.
 5. **Expert Trial *Covering the Cadets* Recommended Level (`Lv. 38` vs. `Lv. 37`):**
    - **Affected scope:** `src/data/freeTimeAndTasks.ts` (`trial-05`, Chapter 5 Free Time 1, HD).
-   - **Why recorded:** Final Fantasy Wiki lists `Lv. 38` while PuppyLand prose mentions `Lv. 37`; the guide displays `Lv. 38`.
+   - **HD level:** The trial is **Lv. 38**. See the trial links in *Verified Counts & Discrepancy Resolutions* above.
 6. **Bethnel Caverns `l'Cie Urshanabi's Crystal` Room Number (`Area 12` vs. `Area 10`):**
    - **Affected scope:** `src/data/collectiblesAndEndgame.ts` (`crys-20`, HD).
-   - **Why recorded:** Prima Games' l'Cie Crystals index mislists `Area 10`, whereas Prima's Optional Dungeons loot table and Gamer Guides confirm `Area 12 (Bed of the Behemoths)` past Winding Beastpath (`Area 10`) and Cavern of Echoes (`Area 11`).
+   - **Confirmed room:** **Area 12 (Bed of the Behemoths)**, past Winding Beastpath (`Area 10`) and Cavern of Echoes (`Area 11`), agrees with Prima’s Optional Dungeons loot table, Gamer Guides, and [Phillnanas’s HD dungeon walkthrough](https://gamefaqs.gamespot.com/ps4/805874-final-fantasy-type-0-hd/faqs/71479/optional-dungeon-bethnel-caverns). Area 10 has a random chest, not the crystal.
 7. **43 vs. 44 l'Cie Crystals Legacy Checklist Count:**
    - **Affected scope:** All HD editions (`PS4`, `Xbox One`, `Steam`); `src/data/collectiblesAndEndgame.ts` (`crys-01`–`crys-43`).
    - **Why recorded:** Older community checklists miscount `44` crystals by double-listing a dungeon pickup. Reconciled across Prima Games, Gamer Guides, TrueAchievements, and GameFAQs to the verified exact total of `43` (`41` pre-final + `2` Chapter 8 pickups).
@@ -156,7 +156,7 @@ Values that vary dynamically at runtime, lack a single corroborated figure acros
     - **Why recorded:** MP recovery varies by special drop context rather than a single constant number; the catalog notes this explicitly and recommends conserving Ivory Phantoma for penalty-free Altocrystarium upgrades.
 11. **Chocobo Breeding Outcome Probabilities & Clutch Counts:**
     - **Affected scope:** `src/data/collectiblesAndEndgame.ts` (`CHOCOBO_BREEDING_ROUTES`, `CHOCOBO_GREENS`, all HD editions).
-    - **Why omitted:** Exact internal RNG breed-upgrade percentages and variable clutch-size distributions are not published across authoritative HD guides; the guide lists only verified parent pairs and Greens effects.
+    - **Player route:** [Phillnanas’s HD breeding guide](https://gamefaqs.gamespot.com/ps4/805874-final-fantasy-type-0-hd/faqs/71479/chocobo-breeding) recommends catching both sexes of Evasive Chocobo in Innsmouth, then breeding Evasive → Stealth with Reagan Greens → Ninja with Sylkis Greens → Master with Sylkis Greens. Knight + Ninja and Sylkis Greens also works. The route does not promise a mixed-sex clutch or a fixed success rate.
 12. **Knowing Tags (`Mortal Validation` 25-Tag Achievement Variance):**
     - **Affected scope:** `src/data/collectiblesAndEndgame.ts` (`KNOWING_TAG_GUIDE`), `src/data/trophiesAndEditions.ts` (`ach-34`, HD).
     - **Why recorded:** Knowing Tags respawn infinitely across replays (no finite world total), and HD players occasionally need 1–3 extra pickups past 25 before *Mortal Validation* registers.

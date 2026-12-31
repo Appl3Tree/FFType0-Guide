@@ -1297,7 +1297,7 @@ export const RUBICUS_BESTIARY: BestiaryEntry[] = [
     affinities: 'Scripted survival encounter; logged in Historical Personae rather than the main Rubicus enemy list.',
     statusImmunities: 'Invulnerable to standard defeat in Playthrough 1.',
     sightWindow:
-      'Survive 3–5 minutes until scripted withdrawal; Special Order (land 30 hits) awards Tiz’s Prayer.',
+      'Survive about 3 minutes until Nimbus withdraws (guide-reported timer). Land 30 hits during the Special Order for Tiz’s Prayer.',
     dropsAndPhantoma: 'No drops; Special Order awards Tiz’s Prayer.',
     tactics:
       'Deploy a single agile dodger (Ace or Eight), strafe perpendicular to the glowing ground light-pillar sigils, and weave fast hits if chasing the 30-hit Special Order.',
@@ -1354,7 +1354,7 @@ export const OPTIONAL_DUNGEONS_SUMMARY: OptionalDungeonSummary[] = [
       'Accessible on foot in Meroë Region after Chapter 5 Expert Trial Covering the Cadets (or Chapter 7).',
     notableEnemies: 'Behemoths and Behemoth Kings (capable of one-hit KOs).',
     keyRewards:
-      'Akane’s DEF Enhancer trade (40× Smalt Phantoma), Area 7 Diamond Ore + 5 repeatable chests (Tier-12 ATK 46–54 weapons for all 14 cadets including Nine’s Voltaic Spear + weather gear), and l’Cie Urshanabi’s Crystal deep in the caves.',
+      'Akane’s DEF Enhancer trade (40× Smalt Phantoma), Area 7 Diamond Ore + 5 repeatable chests (Tier-12 ATK 46–54 weapons for all 14 cadets including Nine’s Voltaic Spear + weather gear), and l’Cie Urshanabi’s Crystal in Area 12 (Bed of the Behemoths).',
     tactics:
       'Play defensively around Behemoth tail spins and double-claw finishers; Area 7 chests respawn for easy Tier-12 weapon farming across the roster.',
   },

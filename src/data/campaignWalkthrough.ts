@@ -225,7 +225,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     sRank: {
       clearTime: '07:00', target: 40, casualties: 0,
       firstClear: [{ officer: 'Fire SHG + Megalixir', agito: 'Power Sash', finis: 'Crystal Gloves' }],
-      note: 'You cannot replay this mission from the title screen. Aim for 7:00 or less and harvest nearly every enemy (about 45 Phantoma available). Aim for 16 at the first Relic Terminal, 25 after Airship Landing, and 40 by the time you place the magicite. Try to reach the final save point by 5:30.',
+      note: 'You cannot replay this mission from the title screen. Aim for 07:00 or less for the HD S-Rank (reported; some guides list 08:00) and harvest nearly every enemy (about 45 Phantoma available). Aim for 16 at the first Relic Terminal, 25 after Airship Landing, and 40 by the time you place the magicite. Try to reach the final save point by 5:30.',
     },
     recoveryStatus: 'next-playthrough',
     bossQuickCards: [
@@ -1111,7 +1111,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     objectives: [
       'Take the stealth route for Blizzard ROK and the lab orders for Seven’s, Trey’s, and King’s weapons.',
       'Use a Reraise item or Rem’s Undying Wish before stepping onto the Transport Route MA-2 bridge. The ambush always knocks out your lead; Reraise brings them back.',
-      'Defeat Brionac for Rubicante, then survive three minutes against Nimbus. Land 30 hits for Tiz’s Prayer if you accept his order.',
+      'Defeat Brionac for Rubicante, then survive about 3 minutes against Nimbus (guide-reported timer). Land 30 hits for Tiz’s Prayer if you accept his order.',
     ],
     recoveryStatus: 'mission-replay',
     bossQuickCards: [
@@ -1128,8 +1128,8 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       {
         bestiaryId: 'persona-02',
         bossName: 'Nimbus (Scripted Survival)',
-        encounterNote: 'Survive for 3:00',
-        weakness: 'Survive 3:00 until withdrawal',
+        encounterNote: 'Survive about 3 minutes (guide-reported timer)',
+        weakness: 'Cannot be defeated; focus on dodging',
         immuneResist: 'Invulnerable in Playthrough 1',
         keyDropOrReward: '30-Hit SO: Tiz\'s Prayer',
         sightTrigger: 'Tap lock-on after teleports and weave fast ranged hits for 30-hit SO',
@@ -1180,7 +1180,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       },
       {
         title: 'Nimbus · Unwinnable survival fight',
-        instructions: 'The encounter ends after three minutes. Hug the far left or right wall when he sweeps the room with lasers. Move around the edge, tapping lock-on (R1/RB) to reacquire him after teleports. Dodge sideways out of melee combos and off the light-pillar sigils, then use quick ranged hits for the order.',
+        instructions: 'Stay alive until Nimbus withdraws after about 3 minutes (guide-reported timer). Hug the far left or right wall when he sweeps the room with lasers. Move around the edge, tapping lock-on (R1/RB) to reacquire him after teleports. Dodge sideways out of melee combos and off the light-pillar sigils, then use quick ranged hits for the order.',
         orders: [{ objective: 'Land 30 hits with the active leader.', time: '3:00', effect: 'Freecast 1:00', reward: 'Tiz’s Prayer' }],
       },
     ],
@@ -1409,10 +1409,10 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     summary:
       'A spacious 60-hour break opening Meroë, Bethnel Caverns, and Jubanla Region. Lock in Enra\'s S-Rank Task before Covering the Cadets, stockpile Jeweled Rings from Mother Says II for Quon, advance four recruit chains, and push Kazusa Part 1 close to completion.',
     objectives: [
-      'Accept Enra\'s Mad about Ms. Tokimiya III (Fountain Courtyard) BEFORE launching Covering the Cadets (12h) and include Rem in the squad to claim Fire RF-II (Officer), Petite Shiva (Agito), Meroë, and Bethnel Caverns.',
+      'Accept Enra\'s Mad about Ms. Tokimiya III (Fountain Courtyard) BEFORE launching Covering the Cadets (Lv. 38, 12h) and include Rem in the squad to claim Fire RF-II (Officer), Petite Shiva (Agito), Meroë, and Bethnel Caverns.',
       'Complete Mother Says II (30 Blizzard BOM kills in Arena = 0h) for 12× Jeweled Rings — keep at least one for Quon\'s Ch. 7 Task An Innocent Favor!',
       'Deliver a Cactuar Blossom to Naghi (Secret Agent Agito IV — Naghi Step 2), and watch recruit scenes for Quon (Crystarium), Carla (Ready Room), and Ryid (Airship Landing), plus Orderly on Terrace ("What Happened to Aria") and Cadetmaster with Machina as leader.',
-      'Take all 4 Moglin lectures (8h) and collect overworld/dungeon crystals: Suzusu (Meroë alley), Caetuna (cliff west of Meroë), Urshanabi (deep Bethnel Caverns), Ziusudra (Jubanla past Northern Corridor), and Kaimanu (Mount Jubanla Area 10).',
+      'Take all 4 Moglin lectures (8h) and collect overworld/dungeon crystals: Suzusu (Meroë alley), Caetuna (cliff west of Meroë), Urshanabi (Bethnel Caverns Area 12, Bed of the Behemoths), Ziusudra (Jubanla past Northern Corridor), and Kaimanu (Mount Jubanla Area 10).',
       'Visit Rokol (Challenged by a Child → MP Enhancer) and Meroë (The Dungeon Master\'s Dare → Ignis Magnum; buy Krakka Greens & Emina gifts).',
     ],
     recoveryStatus: 'next-playthrough',
@@ -1719,7 +1719,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         { condition: 'With the scripted Bahamut ZERO summon', officer: 'Fire MIS', agito: 'Shock Armor (Armory)', finis: 'Turbo Ether (Orderly Shop)' },
         { condition: 'Without an Eidolon', officer: 'Lunar Armlet (Armory)', agito: 'Platinum Bangle (Armory)', finis: 'Mythril Bangle (Armory)' },
       ],
-      note: 'Aim for 22:00 or less on either route. Harvest throughout the mission to reach 64 Phantoma by the second stop at Dominion HQ.',
+      note: 'Aim for 22:00 or less on either route (tested in HD; the official guide’s 35:00 allowance with an Eidolon is disputed). Harvest throughout the mission to reach 64 Phantoma by the second stop at Dominion HQ.',
     },
     route: [
       { title: 'Area 1 · Turret defense', orders: [{ objective: 'Shoot down 15 Wingverns.', time: '1:30', effect: 'Protect 0:30', reward: 'Killer Knuckles (Eight)' }] },
