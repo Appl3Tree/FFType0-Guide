@@ -182,7 +182,7 @@ const FINAL_DUNGEON_ROUTE: readonly WalkthroughRouteEntry[] = [
   },
   {
     title: 'Northwest chapel · Milites (10:00)',
-    instructions: 'Defeat the Reavers, then the two Overclocked Helldivers. Circle beneath their aerial machine-gun attack; fire Thunder SHG at the Breaksight as it ends.',
+    instructions: 'Defeat the Reavers, then the two Unidentified MAs (Blackburn and Gabriel Omega Model). Circle beneath their aerial machine-gun attack; fire Thunder SHG at the Breaksight as it ends.',
   },
   {
     title: 'Northeast chapel · Lorica',
@@ -358,16 +358,17 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     recommendedLevel: 'Lv. 12',
     scopes: ['story'],
     summary:
-      'Take back McTighe. Bring a ranged cadet to hit soldiers on balconies and shoot fuel tanks. For surrender trophies, defeat the orange-marked commander first and search the soldiers who give up. For an S-Rank attempt, defeat and harvest those soldiers before their commander.',
+      'Take back McTighe. Bring a ranged cadet (Ace, Trey, King, or Cater) to hit balcony soldiers and shoot fuel tanks. For surrender trophies, defeat the orange-marked leader first and search the soldiers who give up. For an S-Rank attempt, defeat and harvest those soldiers before their leader.',
     objectives: [
       'Search surrendered troopers for Forced Charity and Imperial Investigation.',
-      'Shoot the fuel tank beside Imperial soldiers in the final encounter to earn Collateral Damage.',
-      'Finish with no casualties for Miraculous Mission and clear on Officer to unlock Remedy in the Orderly Shop.',
+      'Shoot the fuel tank beside Imperial soldiers in the final street to earn Collateral Damage.',
+      'Finish with no casualties for Miraculous Mission and clear on Officer to unlock 50-Gil Remedy in the Orderly Shop.',
+      'Right after the mission ends on the World Map, step straight into McTighe before walking back to Akademeia (no Free Time cost) to visit the Town Shop and complete the Mayor’s request for Mizu’a’s Crystal (a collectible keepsake explained in Free Time 3).',
     ],
     sRank: {
       clearTime: '06:00', target: 48, casualties: 0,
       firstClear: [{ officer: 'Tactical Vest + Remedy (Orderly Shop)', agito: 'Mythril Ring (Armory)', finis: 'Diamond Ring (Armory)' }],
-      note: 'Take the early east detour and the west side room by the barricaded stairs. In the final area, leave the boss alive and harvest respawning soldiers to reach 47 before finishing and harvesting him. Do not force surrenders on a Phantoma run.',
+      note: 'Take the early east detour (Areas 3–4) and the west side room (Area 6) by the barricaded stairs. In Area 10, leave Major Massena alive and harvest respawning soldiers to 47 before finishing and harvesting him. Do not force surrenders on a Phantoma S-Rank run.',
     },
     recoveryStatus: 'mission-replay',
     shopUnlocks: [
@@ -377,7 +378,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         region: 'Akademeia',
         unlockCondition: "After Officer clear of The Cadets' First Deployment",
         recommendedBuys: [
-          { item: 'Remedy', cost: '50 Gil', reason: 'Dirt-cheap status cure; stock 10–20 immediately', condition: 'Officer Clear' },
+          { item: 'Remedy', cost: '50 Gil', reason: 'Cheap status cure; stock 10–20 immediately', condition: 'Officer Clear' },
           { item: 'Tactical Vest (Free First-Clear Reward)', cost: '0 Gil (Mission Reward)', reason: 'Ballistic Damage -10%; equip on your active ranged lead', condition: 'Officer Clear' },
         ],
         notableStock: [
@@ -389,44 +390,51 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         shopId: 'shop-mctighe',
         shopName: 'McTighe Town Shop',
         region: 'Rubrum Region',
-        unlockCondition: 'Clear this mission, then return when you can freely leave Akademeia in the third break.',
+        unlockCondition: 'Unlocks immediately on the World Map right after Mission 1 ends (visit now before walking back to Akademeia for 0 hours spent, or return during the third break).',
         recommendedBuys: [
-          { item: 'Teleport Stone', cost: '2,000 Gil', reason: 'Instant escape from overworld/dungeon traps once overworld opens' },
+          { item: 'Teleport Stone', cost: '2,000 Gil', reason: 'Instant escape from overworld/dungeon traps once exploration opens' },
           { item: 'Bronze Bangle / Cupric Ring / Gauntlets', cost: '500 Gil each', reason: 'Half the price of Akademeia Armory starter accessories' },
         ],
       },
     ],
     fieldNotes: [
       {
-        title: 'Surrendered Trooper Intel, Fuel Tank Trophy & Remedy Unlock',
+        title: 'Surrendered Trooper Intel, Fuel Tank Trophy, Remedy & Immediate McTighe Visit',
         category: 'Field Pickup',
         recoveryStatus: 'mission-replay',
         summary:
-          'Snipe orange-marked commanders first to make troopers surrender for Forced Charity / Imperial Investigation documents (skip surrenders on Phantoma S-Rank attempts). Shoot the final-street fuel tank beside soldiers for Collateral Damage. Officer clear unlocks 50-Gil Remedy at Orderly.',
+          'Defeat orange-marked leaders first to make troopers surrender for Forced Charity and Imperial Investigation (skip surrenders on Phantoma S-Rank runs). Shoot the Area 10 fuel tank beside clustered soldiers for Collateral Damage. Officer clear unlocks 50-Gil Remedy at the Orderly Shop. When the mission drops you onto the World Map afterward, you can enter McTighe right away without spending Free Time.',
       },
     ],
     route: [
       {
         title: 'Areas 1–4 · McTighe Midtown & East Detour (Knowing Tag · Ambush SO)',
-        instructions: 'Clear Imperial Troopers through Areas 1–2 (optional south dead-end ration in Area 1). From Area 2, take the east detour into Area 3 (grab the Knowing Tag beside the fallen cadet in the southeast corner) and continue north into Area 4 for the Ambush SO (optional south dead-end pickup). Defeat the two troopers before the CO Supersoldier if harvesting Phantoma, then backtrack to Area 2 and head north into Area 5.',
+        instructions: 'Clear 3 Imperial Troopers in Area 1 (optional Combat Ration in the south dead end) and 3 more in Area 2. From Area 2, turn east into Area 3, defeat all 4 Troopers, and pick up the Knowing Tag beside the fallen cadet in the southeast corner. Continue north into Area 4 for the Ambush Special Order (2 Troopers + Supersoldier leader; optional pickup in the south dead end)—defeat the two Troopers before the leader if collecting Phantoma, then return through Area 3 → Area 2 and head north into Area 5.',
         orders: [{ objective: 'Fight through the ambush.', time: '5:00', effect: 'Protect 0:30', reward: 'Elixir' }],
       },
       {
-        title: 'Areas 5–6 · Imperial Line Barricaded Stairs & West Side Room',
-        instructions: 'At the barricaded stairs in Area 5, push up the front with Blizzard BOM / heavy melee to break both barricades, destroy all three Autoturrets (two at the top, one on the left ledge), and defeat the Supersoldier CO for the Ferric Ring SO. Afterwards, still go downstairs and west into Area 6 (west side room) for three extra Phantoma and the dead-end ration pickup, then loop up its ramp back to Area 5’s upper exit. (Only the two Area 5 SOs are mutually exclusive: skipping the frontal SO to flank through Area 6 first triggers the alternate Iron Bangle SO instead.) Do not force surrenders on a Phantoma S-Rank run.',
-        orders: [{ objective: 'Crush the defense point.', time: '5:00', effect: 'Haste 0:15', reward: 'Ferric Ring' }],
+        title: 'Areas 5–6 · Imperial Line Barricaded Stairs & West Side Room (Two Mutually Exclusive SOs)',
+        instructions: 'Area 5 has two mutually exclusive Special Orders. Recommended frontal route: accept the order, smash both stair barricades with Blizzard BOM (Nine’s starting spell) or heavy melee, destroy all 3 Autoturrets (2 at the top, 1 on the left ledge), and defeat the Supersoldier leader for the Ferric Ring—then still walk downstairs and west into Area 6 for 3 extra Phantoma and the dead-end Combat Ration before looping up its ramp to Area 5’s upper exit. Alternate flanking route (replay): skip the frontal order, go straight west into Area 6 to climb behind the guns, and complete the alternate Iron Bangle order instead. Do not force surrenders on a Phantoma S-Rank run.',
+        orders: [
+          { objective: 'Frontal route: Crush the defense point (smash barricades, 3 Autoturrets & leader).', time: '5:00', effect: 'Haste 0:15', reward: 'Ferric Ring' },
+          { objective: 'Alternate flank route (mutually exclusive): Skip frontal order and flank through Area 6.', time: '5:00', effect: 'Aura 0:15', reward: 'Iron Bangle' },
+        ],
       },
       {
-        title: 'Areas 7–9 · Balcony Streets → Demolished Square',
-        instructions: 'Use a ranged cadet in Area 7 to snipe the two elevated balcony troopers (Recovery Portal available). In Area 8, focus the ground CO Supersoldier to open the exit (or harvest a few respawning balcony Snipers if behind on Phantoma), then hug the left wall in Area 9 (Safe Zone) for a recovery pickup before Area 10.',
+        title: 'Areas 7–9 · Balcony Streets → Demolished Square (Safe Zone)',
+        instructions: 'In Area 7, clear the street Troopers and switch to a ranged cadet to shoot both elevated balcony Troopers; top off HP/MP at the Recovery Portal. In Area 8, defeat the ground squad and Supersoldier leader to open the exit while dodging balcony riflemen (these regular Imperial Troopers respawn until the leader falls, so harvest a few if you are short on Phantoma). In Area 9 (Safe Zone), hug the left wall for a hidden recovery item and use the Recovery Portal before stepping into Area 10.',
       },
       {
-        title: 'Area 10 · Imperial Command (Fuel Tank & Major Massena)',
-        instructions: 'Target Major Massena’s Nymurod, flick RS to lock onto the fuel tank positioned on the ground behind him, and shoot it from range while Imperial soldiers cluster beside it (Collateral Damage trophy + Megalixir SO). For the 48-Phantoma S-Rank, leave Massena alive and harvest respawning soldiers until 47, then dodge his machine-gun fire, punish his stomp/rocket Breaksight, and harvest him.',
-        orders: [{ objective: 'Destroy the fuel tank.', time: '5:00', effect: 'Endure', reward: 'Megalixir' }],
+        title: 'Area 10 · Imperial Command (Fuel Tank SO & Major Massena’s Nymurod)',
+        instructions: 'Lock onto Major Massena’s Nymurod, flick the Right Stick to target the red fuel tank on the ground behind him, and shoot it from range while Troopers stand beside it (earns the Collateral Damage trophy and the Megalixir order). For the 48-Phantoma S-Rank, keep Massena alive and harvest respawning Troopers until you reach 47 Phantoma (watch the 06:00 clock), then dodge his machine-gun burst, punish his stomp or rocket Breaksight with Thunder magic or ranged shots, and harvest him for #48.',
+        orders: [{ objective: 'Destroy the fuel tank.', time: '5:00', effect: 'Endure 0:15', reward: 'Megalixir' }],
+      },
+      {
+        title: 'Post-Mission · McTighe World Map Visit (0 Hours Spent)',
+        instructions: 'Mission 1 ends with you standing outside McTighe on the World Map before returning to Akademeia. Step inside right now without spending Free Time to buy half-price 500-Gil starter accessories or Teleport Stones at McTighe Town Shop, and talk to every resident and knock on every door for the Mayor’s request to claim Mizu’a’s Crystal early (hold onto these collectible l’Cie Crystals for a collector later). If you walk straight back to Akademeia, you can still grab it in the third break.',
       },
     ],
-    linkedBestiaryIds: ['best-01', 'best-02', 'best-12'],
+    linkedBestiaryIds: ['best-01', 'best-02', 'best-11'],
     linkedAchievementIds: ['ach-14', 'ach-48', 'ach-49'],
   },
   {
@@ -511,14 +519,14 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Protect friendly troops by riding diagonally into incoming infantry with Chocobo Kick. For Perfect Marks, finish all nine objectives in 20 minutes or less without a casualty.',
     ],
     tactics:
-      'You can skip these missions and replay them under Missions on the HD title screen. Clearing this one now lets you visit Aqvi and Corsi in the next break. To earn Support Points, replay on Cadet and leave five Phantoma on the ground in Area 2 of Aqvi so enemies keep returning for your helpers.',
+      'You can skip Regional Dominance missions and replay them anytime under Missions on the HD title screen, but clearing this one now opens Corsi and Aqvi immediately on the World Map before you return to Akademeia. You can cast wide spells like Blizzard BOM (Nine’s starter) or Thunder SHG (Queen’s starter) directly on the World Map to wipe enemy squads fast. To earn Support Points, replay on Cadet and leave the five Phantoma on the ground in Area 2 of Aqvi so enemies keep returning for your Support Personnel.',
     recoveryStatus: 'mission-replay',
     shopUnlocks: [
       {
         shopId: 'shop-aqvi',
         shopName: 'Aqvi Town Shop',
         region: 'Rubrum Region',
-        unlockCondition: 'Clear Operation Reconquista.',
+        unlockCondition: 'Unlocks immediately on the World Map after Operation Reconquista (visit now for 0 hours spent, or during the third break).',
         recommendedBuys: [
           { item: 'Ignis / Glacies / Fulgur / Aegis Primus Vol. I', cost: '800 Gil each', reason: 'First-tier +2 Magic tomes; skip unless actively pushing a spellcaster' },
           { item: 'Teleport Stone', cost: '2,000 Gil', reason: 'Handy overworld escape reserve' },
@@ -528,7 +536,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         shopId: 'shop-corsi',
         shopName: 'Corsi Town Shop & Unmarked Phantomist',
         region: 'Rubrum Region',
-        unlockCondition: 'Liberated by clearing Operation Reconquista (Phantomist stands at the far end of the path)',
+        unlockCondition: 'Unlocks immediately on the World Map after Operation Reconquista (Phantomist stands at the far end of the path)',
         recommendedBuys: [
           { item: '"\'Til Finis Comes, With You"', cost: '1,000 Gil', reason: 'Cheapest Emina Gift #5 (42,000-Gil route)' },
           { item: 'Hydrangea Bouquet', cost: '1,000 Gil', reason: 'Cheapest Emina Gift #4 (42,000-Gil route)' },
@@ -542,27 +550,31 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     sRank: {
       clearTime: '20:00', target: 9, casualties: 0,
       firstClear: [{ officer: 'Auric Ring', agito: 'Hypno Crown', finis: 'Regal Crown' }],
-      note: 'Follow Mog’s orders as they appear and protect your units. The second grade counts completed objectives, not Phantoma.',
+      note: 'Follow Mog’s orders as they appear (including destroying the SE forest Autoturret and taking Domain 2) and protect your units. The second grade counts completed objectives, not Phantoma.',
     },
     route: [
       {
-        title: '1. Domain 1 & Forest Autoturret',
-        instructions: 'Mount a Chocobo from McTighe and clear incoming Militesi infantry from a diagonal angle with Chocobo Kick so your friendly legions survive and drain Domain 1 (only friendly legions can damage Domains). Once Domain 1 flips, ride southeast into the woods toward Aqvi and destroy the Lv. 14 Autoturret yourself to unlock direct unit orders at Domain 1.',
+        title: '1. Domain 1 & Southeast Forest Autoturret',
+        instructions: 'Mount a Chocobo outside McTighe and sweep incoming Militesi infantry from a diagonal angle with Chocobo Kick (or dismount briefly to cast wide spells) so your friendly legions survive and drain Domain 1—only friendly legions can damage Domains. Once Domain 1 flips blue, ride southeast into the woods toward Aqvi and destroy the Lv. 14 Autoturret yourself to unlock direct unit orders at Domain 1.',
       },
       {
-        title: '2. Aqvi Barrier Drop & Invasion (5:00 Timer)',
-        instructions: 'Return to Domain 1 and task Blaze Units onto Aqvi (Blaze excels against towns; Spark against machines). Keep enemy troop streams off your legions, then invade Aqvi immediately once its yellow barrier drops. Inside: clear 3 Troopers in Area 1, rush CO Major Herriot in Area 2 before he buffs allies with Rage, clear the Nymurod, and harvest 5 Phantoma from respawning Troopers.',
+        title: '2. Aqvi Barrier Drop & Town Invasion (5:00 Timer · Support Points Spot)',
+        instructions: 'Return to Domain 1 and send Blaze Units onto Aqvi (Blaze beats towns and infantry; Spark beats machines). Keep enemy troop streams off your legions, then enter Aqvi the moment its yellow barrier drops (a 5:00 timer starts inside, bringing your active lead and first two reserves). Inside: clear 3 Troopers in Area 1; in Area 2, rush leader Major Herriot first before he boosts allies with Rage, take down the Nymurod (Lightning ×1.5, clear stomp Breaksight), and harvest 5 Phantoma from respawning Troopers to free the town.',
       },
       {
-        title: '3. Domain 2 Priority & McTighe Counterattack Defense',
-        instructions: 'Order Blaze Units from BOTH Aqvi and Domain 1 onto Domain 2 (do not skip straight to Corsi). While your legions push Domain 2, intercept Corsi’s Warrior counterattack waves marching on McTighe (losing McTighe is an instant Game Over). Once Domain 2 flips, Warrior spawns halt and all friendly legions converge on Corsi.',
+        title: '3. Domain 2 Priority & Defending McTighe from Corsi’s Warriors',
+        instructions: 'Order Blaze Units from BOTH Aqvi and Domain 1 onto Domain 2—do not skip straight to Corsi. While your legions wear down Domain 2, watch the northern road and personally intercept Corsi’s Warrior Magitek Armor counterattacks marching toward McTighe (losing McTighe is an instant Game Over; use Spark Units or Lightning magic). Once Domain 2 flips blue, Warrior spawns stop and every friendly legion marches on Corsi.',
       },
       {
-        title: '4. Corsi Barrier Drop & Invasion',
-        instructions: 'Clear any straggling Warriors and invade Corsi immediately as its barrier falls. Inside: break Main Street barricades with Blizzard BOM (Area 1), clear ground Troopers and two shield-bearing Shock Troopers in Angular Alley (Area 2 — strike from behind or Breaksight/Killsight when shields lift), and defeat CO Lt. Hamilton’s Warrior in Town Square (Area 3 — dodge ram charges and punish recovery Breaksights).',
+        title: '4. Corsi Barrier Drop & Town Invasion (Shields & Lt. Hamilton)',
+        instructions: 'Clear any straggling Warriors and enter Corsi immediately once its barrier drops. Inside: smash Main Street barricades with Blizzard BOM or heavy melee (Area 1); clear ground Troopers, elevated riflemen, and the 2 shield-bearing Shock Troopers in Angular Alley (Area 2 — flank behind riot shields, use Blizzard BOM or Fire RF/SHG, or hit Breaksight/Killsight when shields lift); then defeat leader Lt. Hamilton’s Warrior in Town Square (Area 3 — dodge his double shoulder-ram charge sideways and punish his recovery Breaksight with Lightning magic).',
+      },
+      {
+        title: '5. Post-Mission · Immediate World Map Visit to Corsi & Aqvi (0 Hours Spent)',
+        instructions: 'After victory, you stand outside Corsi on the World Map before walking back to Akademeia—visit both towns right now with zero Free Time spent (or grab anything missed during Free Time 3). In Corsi: pick up Kayahara’s Crystal (collectible keepsake) from the ground in town center and buy the Sexy Swimsuit (1,500 Gil) plus both 1,000-Gil Emina gifts ("\'Til Finis Comes, With You" and Hydrangea Bouquet). In Aqvi: finish Nazuna’s letter quest for Yu’u’s Crystal (talk to the girl by the tree twice until the kids gather → talk to a nearby kid → talk to Nazuna again, follow her southwest and talk to her once more → speak to the Dominion Tribune by the entrance and choose "Of course I know her!" for Letter to Nazuna → return it to Nazuna and choose "Yes").',
       },
     ],
-    linkedBestiaryIds: ['best-01', 'best-02', 'best-13'],
+    linkedBestiaryIds: ['best-01', 'best-02', 'best-06', 'best-11', 'best-13'],
     linkedAchievementIds: ['ach-13', 'ach-30'],
   },
   {
@@ -587,7 +599,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Speak with Naghi in the Lounge to start recruiting him, then watch Dr. Al-Rashia in Sorcery with Ace as your active cadet.',
       'Take all four Moglin lectures in Classroom Zero (8h total; MAGC-100, FRMG-100, ICMG-100, LTMG-100 on your first run).',
       'Allow Special Orders in Sorcery if you haven’t yet. Visit the Altocrystarium for Thunder RF and try both Arena options: Combat Simulation for Practice Makes Perfect and Secret Training for Hard Work’s Reward. Greet the Class Eight Moogle at the Entrance to start trading in Knowing Tags.',
-      'Use one six-hour trip to visit McTighe (Mizu’a’s Crystal and A Vogue Dilemma), Corsi (Kayahara’s Crystal, Bragging Rights, a Sexy Swimsuit for Tokito, and the two cheap gifts for Emina), and Aqvi (Yu’u’s Crystal and Spelunk and Search). Visit Corsi Cave and catch your first wild Chocobos on the same trip.',
+      'Use one six-hour trip to handle the three town Tasks—McTighe (A Vogue Dilemma), Corsi (Bragging Rights), and Aqvi (Spelunk and Search)—plus any town crystals, Corsi Emina gifts, or Tokito’s Sexy Swimsuit you didn’t already grab right after Missions 1–2. Visit Corsi Cave and catch your first wild Chocobos on the same trip.',
     ],
     replayNotes: [
       'On later runs, take MAGC-110 and the three lectures that add +2 to Fire, Ice, and Lightning Magic. You can catch the Cactuar for a Tactical Vest again on each new run.',
@@ -598,10 +610,10 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         shopId: 'shop-mctighe',
         shopName: 'First Overworld Town Circuit (McTighe · Corsi · Aqvi)',
         region: 'Rubrum Region',
-        unlockCondition: 'World Map opens for the first time — bundle all 3 towns into one 6-hour exit',
+        unlockCondition: 'Free-roam World Map & Town Tasks open — bundle all 3 towns into one 6-hour exit (skip anything already bought after Missions 1–2)',
         recommendedBuys: [
-          { item: '"\'Til Finis Comes, With You" + Hydrangea Bouquet (Corsi)', cost: '1,000 Gil each', reason: 'Cheapest Emina Gifts #4 & #5 while collecting Kayahara\'s Crystal' },
-          { item: 'Sexy Swimsuit (Corsi)', cost: '1,500 Gil', reason: 'Immediate turn-in for Tokito\'s An Education in Love' },
+          { item: '"\'Til Finis Comes, With You" + Hydrangea Bouquet (Corsi)', cost: '1,000 Gil each', reason: 'Cheapest Emina Gifts #4 & #5 (skip if already bought after Mission 2)' },
+          { item: 'Sexy Swimsuit (Corsi)', cost: '1,500 Gil', reason: 'Immediate turn-in for Tokito\'s An Education in Love (skip if already bought after Mission 2)' },
           { item: 'Teleport Stone (McTighe / Aqvi)', cost: '2,000 Gil', reason: 'Carry 1–2 before entering Corsi Cave' },
         ],
       },
@@ -1733,7 +1745,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       },
     ],
     linkedEidolonIds: ['eid-04'],
-    linkedBestiaryIds: ['best-30', 'best-31', 'best-32', 'best-35'],
+    linkedBestiaryIds: ['best-30', 'best-31', 'best-32', 'best-35', 'best-36'],
     linkedAchievementIds: ['ach-06'],
   },
   {
@@ -2082,7 +2094,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       firstClear: [{ officer: 'Growth Egg', agito: 'Battery Barrier', finis: 'Master’s Mail' }],
       note: 'Follow Mog’s orders for the nine objectives instead of rushing the final stronghold. There is no Phantoma requirement.',
     },
-    linkedBestiaryIds: ['best-29', 'best-34', 'best-36'],
+    linkedBestiaryIds: ['best-29', 'best-32', 'best-33', 'best-34'],
   },
   {
     id: 'step-27',
@@ -2300,7 +2312,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     ],
     linkedEidolonIds: ['eid-15', 'eid-18'],
     linkedEndgameIds: ['end-01', 'end-02'],
-    linkedBestiaryIds: ['best-18', 'best-36', 'best-57', 'best-63', 'best-66', 'best-71', 'best-72', 'best-76'],
+    linkedBestiaryIds: ['best-18', 'best-36', 'best-56', 'best-57', 'best-63', 'best-66', 'best-71', 'best-72', 'best-76'],
     linkedAchievementIds: [
       'ach-10',
       'ach-11',
@@ -2563,7 +2575,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     },
     route: FINAL_DUNGEON_ROUTE,
     linkedCrystalIds: ['crys-42', 'crys-43'],
-    linkedBestiaryIds: ['best-72', 'best-78', 'best-79', 'best-80'],
+    linkedBestiaryIds: ['best-18', 'best-20', 'best-36', 'best-72', 'best-78', 'best-79', 'best-80'],
   },
   {
     id: 'step-32',

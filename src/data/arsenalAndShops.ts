@@ -5246,8 +5246,8 @@ export const CONSUMABLES_AND_SPOILS: ConsumableOrSpoilEntry[] = [
     name: 'Light Feather',
     category: 'Monster Spoil',
     effect: 'Grants Freecast in battle.',
-    sources: "Dropped by Evil Eye, Bat Eye, Dark Eye, Marduk, and Mushussu (5× needed for Ch. 3 Slayer's Spoils III).",
-    droppedBy: ['Evil Eye', 'Bat Eye', 'Dark Eye', 'Marduk', 'Mushussu'],
+    sources: "Dropped by Evil Eye, Bat Eye (100% Vertigo), Dark Eye, Floating Eye (100% Plague), Marduk, and Mushussu (5× needed for Ch. 3 Slayer's Spoils III).",
+    droppedBy: ['Evil Eye', 'Bat Eye', 'Dark Eye', 'Floating Eye', 'Marduk', 'Mushussu'],
   },
   {
     id: 'spoil-07',
@@ -5278,7 +5278,7 @@ export const CONSUMABLES_AND_SPOILS: ConsumableOrSpoilEntry[] = [
     name: 'Pretty Pelt',
     category: 'Monster Spoil',
     effect: 'Grants Aura and Protect in battle.',
-    sources: 'Dropped by Lesser Coeurl (Corsi Cave) or gifted by Carla in Ch. 2 Free Time 2.',
+    sources: '100% surrender reward from regular Lesser Coeurls in Corsi Cave after defeating the room Leader first (Areas 6 & 8), or gifted by Carla in Ch. 2 Free Time 2.',
     droppedBy: ['Lesser Coeurl'],
   },
   {
@@ -5334,16 +5334,16 @@ export const CONSUMABLES_AND_SPOILS: ConsumableOrSpoilEntry[] = [
     name: 'Beast Flesh',
     category: 'Monster Spoil',
     effect: 'Restores 100% HP and MP and grants Trance. (Sell: 700 Gil)',
-    sources: '50% drop from Behemoth, Behemoth King, and Skyvern (Lesser Lopros); 25% drop from Snow Giant and Wendigo; 100% drop from Malboro, Great Malboro, and Cosmic Malboro.',
-    droppedBy: ['Behemoth', 'Behemoth King', 'Malboro', 'Great Malboro', 'Cosmic Malboro', 'Skyvern', 'Snow Giant', 'Wendigo'],
+    sources: '100% drop from Sandworm, Landworm, Malboro, Great Malboro, and Cosmic Malboro; 50% from Behemoth, Behemoth King, and Skyvern (Lesser Lopros); 25% from Snow Giant and Wendigo (Glasya Labolas).',
+    droppedBy: ['Behemoth', 'Behemoth King', 'Malboro', 'Great Malboro', 'Cosmic Malboro', 'Sandworm', 'Landworm', 'Skyvern', 'Snow Giant', 'Wendigo'],
   },
   {
     id: 'spoil-18',
     name: 'Beast Horn',
     category: 'Monster Spoil',
     effect: 'Restores 100% HP and MP and grants Freecast. (Sell: 1,000 Gil)',
-    sources: '50% drop from Behemoth, Behemoth King, Skyvern (Lesser Lopros), and Mushussu; also dropped by Marduk.',
-    droppedBy: ['Behemoth', 'Behemoth King', 'Marduk', 'Skyvern', 'Mushussu'],
+    sources: '50% drop from Behemoth, Behemoth King, Skyvern (Lesser Lopros), Doublicorn (Great Tauricorn), Diceratops (Juggernaut), Marduk, and Mushussu.',
+    droppedBy: ['Behemoth', 'Behemoth King', 'Doublicorn', 'Diceratops', 'Marduk', 'Skyvern', 'Mushussu'],
   },
   // --- Resale & Collector (9) ---
   {

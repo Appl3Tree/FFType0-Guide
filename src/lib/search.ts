@@ -221,6 +221,12 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       ? step.mechanicIntroductions.map((m) => `${m.title} ${m.text}`).join(' ')
       : '';
     const replayKeywords = step.replayNotes ? step.replayNotes.join(' ') : '';
+    const extraEncounterKeywords =
+      step.id === 'step-21'
+        ? ' Five-Star Dragon airship cannon turret'
+        : step.id === 'step-29'
+          ? ' Dominion Legionary Agito Cadet'
+          : '';
     const shopUnlockKeywords = step.shopUnlocks
       ? step.shopUnlocks
           .map(
@@ -251,7 +257,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       'Walkthrough Step',
       step.title,
       `Ch. ${step.chapter} · ${kindLabel}${levelLabel}`,
-      `${step.summary} ${mechanicKeywords} ${step.objectives.join(' ')} ${step.tactics ?? ''} ${replayKeywords} ${step.warningBanner ?? ''} ${step.tacticalCallout ? `${step.tacticalCallout.label} ${step.tacticalCallout.text}` : ''} ${rankKeywords} ${routeKeywords} ${bossCardKeywords} ${shopUnlockKeywords} ${fieldNoteKeywords} ${gateKeywords} ${step.scopes.join(' ')}`,
+      `${step.summary} ${mechanicKeywords} ${step.objectives.join(' ')} ${step.tactics ?? ''} ${replayKeywords} ${step.warningBanner ?? ''} ${step.tacticalCallout ? `${step.tacticalCallout.label} ${step.tacticalCallout.text}` : ''} ${rankKeywords} ${routeKeywords} ${bossCardKeywords} ${shopUnlockKeywords} ${fieldNoteKeywords} ${gateKeywords} ${step.scopes.join(' ')}${extraEncounterKeywords}`,
       'walkthrough',
       step.chapter,
       step.id,
@@ -396,12 +402,18 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     const numLabel = entry.lookupOnly
       ? 'Historical Personae (Lookup Only)'
       : `Rubicus #${String(entry.rubicusNumber).padStart(2, '0')}`;
+    const helperKeywords =
+      entry.id === 'best-77'
+        ? spoilerSafe
+          ? ' Crimson Sky Shadow Helpers'
+          : ' The Unseen The Condemned Crimson Sky Shadow Helpers'
+        : '';
     add(
       `search-${entry.id}`,
       'Rubicus Bestiary',
       displayName,
       `${numLabel} · ${entry.category}${entry.isBoss ? ' · Boss' : ''}${entry.baseHp ? ` · HP ${entry.baseHp}` : ''}`,
-      `bestiary rubicus ${numLabel} ${entry.category} ${entry.variants ?? ''} ${entry.locations} ${entry.affinities} ${entry.statusImmunities} ${entry.sightWindow} ${entry.dropsAndPhantoma} ${entry.tactics}`,
+      `bestiary rubicus ${numLabel} ${entry.category} ${entry.variants ?? ''} ${entry.locations} ${entry.affinities} ${entry.statusImmunities} ${entry.sightWindow} ${entry.dropsAndPhantoma} ${entry.tactics}${helperKeywords}`,
       'bestiary',
       undefined,
       entry.id,

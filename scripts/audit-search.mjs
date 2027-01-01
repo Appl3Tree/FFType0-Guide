@@ -313,6 +313,13 @@ const relevanceQueries = [
   ['Formation Charts', 'walkthrough', 'Escaping the Imperial Capital'],
   ['red ruby', 'walkthrough', 'Final Dungeon Descent'],
   ['Seven Avoid', 'collectibles', 'Conquer the Tower of Agito'],
+  ['Glasya Labolas', 'bestiary', 'Wendigo'],
+  ['Juggernaut', 'bestiary', 'Diceratops'],
+  ['Pricklepede', 'bestiary', 'Hundlegs'],
+  ['Creme Brulee', 'bestiary', 'Flame Flan'],
+  ['Dracobaltian', 'bestiary', 'Dracobaltian'],
+  ['Nazuna', 'walkthrough', 'Operation Reconquista'],
+  ['Iron Bangle', 'walkthrough', "The Cadets' First Deployment"],
 ];
 
 for (const [query, expectedView, expectedTitlePart] of relevanceQueries) {

@@ -101,12 +101,26 @@ Following the initial 6-persona review, `FFType0-Guide` was upgraded from sample
 
 ---
 
+## T2-03 Independent Multi-Pass Review (`ReviewType0T203` — Rubicus Bestiary & Ch. 2 `step-03`/`step-05` Deepening)
+
+| ID | Severity | Location | Finding | Resolution |
+|---|---|---|---|---|
+| **T203-01** | **Critical** | `entryBodies.tsx:84,92,99`, `rubicusBestiary.ts:632` | `BestiaryDossierBody` rendered `affinities`, `sightWindow`, and `statusImmunities` raw without `<SpoilerText>`, exposing `"Machina’s Struggle"` in Spoiler-Safe DOM. | Wrapped all three fields in `<SpoilerText>` in `entryBodies.tsx` and rewrote `best-38.affinities` to `"Ch. 7 Code Crimson"`. |
+| **T203-02** | **High** | `rubicusBestiary.ts:139-147`, `campaignWalkthrough.ts:425,437,570,577` | `best-07` (`Sniper`) was linked in Ch. 2 (`step-03`/`step-05`) even though Rubicus #07 spawns exclusively in NG+ Ch. 3 Code Crimson (`1` base HP, neutral ×1.0, 0 Phantoma); Ch. 2 balcony riflemen are regular `Imperial Troopers` (`best-01`). | Restored `best-07` NG+ exclusivity & neutral stats, removed `'best-07'` from `step-03`/`step-05`, and renamed `"balcony Snipers"` to `"balcony riflemen"`. |
+| **T203-03** | **High** | `rubicusBestiary.ts:972-975`, `arsenalAndShops.ts:5281` | Inverted `Pretty Pelt` drop rule claiming `Lesser Coeurl (Leader)` dropped it instead of regular `Lesser Coeurls` surrendering 100% after room Leader defeat. | Corrected both files to instruct defeating the room Leader first (Corsi Cave Area 6/8) and searching surrendered regular `Lesser Coeurls`. |
+| **T203-04** | **High** | `campaignWalkthrough.ts:570` | `step-05` (Ch. 2) told PT1 players to cast `Fire BOM`, which does not unlock until Ch. 3 FT2 (`FRMG-101`). | Changed to `Blizzard BOM or Fire RF/SHG`. |
+| **T203-05** | **High** | `rubicusBestiary.ts:293-294,343-344`, `campaignWalkthrough.ts:185,2578` | Ch. 8 Milites Chapel called the two `Unidentified MA` bosses (`best-18` + `best-20`) `"Overclocked Helldivers"`, bleeding Ch. 8 & Wind ×1.3 onto `best-17` (`Helldiver`). | Updated Milites Chapel route & `step-31` `linkedBestiaryIds` (`best-18`, `best-20`), fixed `best-17` to Ch. 6 + neutral Wind, and clarified `best-20` vs. `#19`. |
+| **T203-06..10** | **Medium** | `campaignWalkthrough.ts`, `collectiblesAndEndgame.ts`, `RubicusBestiaryView.tsx`, `search.ts`, `rubicusBestiary.ts` | Area 1/3 Trooper counts (`3`/`4`), missing Nazuna trigger steps (talk twice + follow southwest), `step-06` duplicate-buy risk after 0h town stops, `NON_RUBICUS_ENCOUNTERS` not filtered by local/global search, and 13+ voice polish (early crystal/spell glosses, `"poise"`, raw resistance integers, `"Compendium"`). | Fixed all counts, Nazuna steps, `step-06` wording, local + global `NON_RUBICUS_ENCOUNTERS` search/filtering, and plain 13+ English (`audit-player-voice --check` = **0 candidates**). |
+| **T203-11..13** | **Low** | `rubicusBestiary.ts`, `RubicusBestiaryView.tsx` | Double-redaction on `NG+ Chapter 7 Code Crimson (Machina’s Struggle)`, `Balberith` → `Baalberith` spelling drift on `best-32`, and unnamed `<section>` landmark on Non-Rubicus section. | Removed redundant prefix before `Machina’s Struggle` (`best-38`, `persona-01`, `nonrub-03`), fixed `Baalberith`, and added `aria-labelledby="non-rubicus-heading"`. |
+
+---
+
 ## Final Automated Verification Telemetry (Post-Final-Edit, Exit Code 0)
 - `npm run typecheck` (`tsc -b`): **0 errors**
 - `npm run lint` (`eslint .`): **0 errors, 0 warnings**
-- `npm test` (`vitest run` v5.1.2): **2 test files, 26/26 passed**
-- `npm run audit:data`: **PASSED** (`224` weapons `16×14`, `253` accessories [`48` tomes] + `2` unobtainable, `60` spells [`44+16`], `123` items across 8 categories [100% drop parity], `23` concrete shops [`390` rows, `0` placeholders], `416/800` trackables 100% labeled & linked, recursive chunk isolation, strict CSP/DOM-sink & Firestore lockstep)
+- `npm test` (`vitest run` v5.1.2): **3 test files, 32/32 passed**
+- `npm run audit:data`: **PASSED** (`81+3` Rubicus, `224` weapons `16×14`, `253` accessories [`48` tomes] + `2` unobtainable, `60` spells [`44+16`], `123` items across 8 categories [100% drop parity], `23` concrete shops [`390` rows, `0` placeholders], `416/800` trackables 100% labeled & linked, recursive chunk isolation, strict CSP/DOM-sink & Firestore lockstep)
 - `npm run audit:missables`: **PASSED**
-- `npm run audit:search`: **PASSED** (`safe=1116`, `full=1116`, `0` spoiler leaks, `42` relevance queries, `4` top-1 tie-breaks & `"2x exp"` folding verified)
-- `npm audit --omit=dev --audit-level=moderate` & `npm audit --audit-level=high`: **0 vulnerabilities**
-- `npm run build` (Vite 6.4.6): **`dist/assets/index-*.js` = `132.05 kB` (`35.08 kB` gzip)**, `dist/404.html` copied.
+- `npm run audit:search`: **PASSED** (`safe=1116`, `full=1116`, `0` spoiler leaks, `53` relevance queries, `4` top-1 tie-breaks & `"2x exp"` folding verified)
+- `node ff-guides-orchestration/scripts/audit-player-voice.mjs --check FFType0-Guide`: **PASSED (0 copy candidates)**
+- `npm run build` (Vite 6.4.6): **`dist/assets/index-*.js` = `157.63 kB` (`42.63 kB` gzip)**, lazy **`dist/assets/rubicusBestiary-*.js` = `72.27 kB` (`19.56 kB` gzip)**, `dist/404.html` copied.

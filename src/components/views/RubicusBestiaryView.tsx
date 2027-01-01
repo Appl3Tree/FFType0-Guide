@@ -3,6 +3,7 @@ import { Compass, Search } from 'lucide-react';
 import { getProgressSummary } from '../../data/progressIds';
 import {
   BESTIARY_CATEGORY_ORDER,
+  NON_RUBICUS_ENCOUNTERS,
   OPTIONAL_DUNGEONS_SUMMARY,
   RUBICUS_BESTIARY,
 } from '../../data/rubicusBestiary';
@@ -59,6 +60,16 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
     [spoilerSafe],
   );
 
+  const nonRubicusHaystack = useMemo(
+    () => NON_RUBICUS_ENCOUNTERS.map((unit) => foldSearch(cleanSpoilerText([
+      safeTitle(unit.name, unit.spoilerSafeName, spoilerSafe),
+      unit.locations,
+      unit.role,
+      unit.tactics,
+    ].join(' '), spoilerSafe))),
+    [spoilerSafe],
+  );
+
   const searchTerm = foldSearch(query.trim());
   const results = useMemo(() => {
     if (category === 'All' && !bossesOnly && !hideCompleted && !searchTerm) return RUBICUS_BESTIARY;
@@ -69,6 +80,12 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
       (!searchTerm || foldedHaystack[index]?.includes(searchTerm)),
     );
   }, [category, bossesOnly, hideCompleted, checked, searchTerm, foldedHaystack]);
+
+  const nonRubicusResults = useMemo(() => {
+    if (category !== 'All' || bossesOnly) return [];
+    if (!searchTerm) return NON_RUBICUS_ENCOUNTERS;
+    return NON_RUBICUS_ENCOUNTERS.filter((_, index) => nonRubicusHaystack[index]?.includes(searchTerm));
+  }, [category, bossesOnly, searchTerm, nonRubicusHaystack]);
 
   useEffect(() => {
     if (pendingNav?.view !== 'bestiary') return;
@@ -89,6 +106,10 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
         Math.ceil((index + 1) / PAGE_SIZE) * PAGE_SIZE,
       );
       setVisibleCount((count) => Math.max(count, requiredCount));
+    } else if (NON_RUBICUS_ENCOUNTERS.some((unit) => unit.id === anchorId)) {
+      setQuery('');
+      setCategory('All');
+      setBossesOnly(false);
     }
     return scheduleAnchorFocus(anchorId, onConsumeNav, { fallbackId: 'bestiary-heading' });
   }, [pendingNav, onConsumeNav, checked, hideCompleted, setHideCompleted]);
@@ -191,9 +212,11 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
       </div>
 
       <p role="status" className="text-xs font-medium text-[var(--text-muted)]">
-        {results.length === 0
+        {results.length === 0 && nonRubicusResults.length === 0
           ? 'No enemies match these filters.'
-          : `Showing ${Math.min(visibleCount, results.length)} of ${results.length} entries`}
+          : results.length === 0
+            ? `No Rubicus entries match; showing ${nonRubicusResults.length} non-Rubicus battlefield ${nonRubicusResults.length === 1 ? 'encounter' : 'encounters'} below`
+            : `Showing ${Math.min(visibleCount, results.length)} of ${results.length} entries`}
       </p>
       <div className="grid gap-3 lg:grid-cols-2">
         {results.slice(0, visibleCount).map((entry) => (
@@ -228,6 +251,31 @@ export function RubicusBestiaryView({ pendingNav, onConsumeNav }: RubicusBestiar
             Show All
           </button>
         </div>
+      )}
+
+      {nonRubicusResults.length > 0 && (
+        <section aria-labelledby="non-rubicus-heading" className="t0-dossier space-y-3 p-3.5 sm:p-4">
+          <h2 id="non-rubicus-heading" className="font-codex text-lg font-bold">
+            Non-Rubicus Battlefield Encounters (Lookup Only)
+          </h2>
+          <p className="text-xs text-[var(--text-secondary)]">
+            These battlefield targets appear during missions or superboss fights but do not occupy a slot in the 81-entry Rubicus enemy list.
+          </p>
+          <div className="grid gap-3 lg:grid-cols-2">
+            {nonRubicusResults.map((unit) => (
+              <article key={unit.id} id={unit.id} tabIndex={-1} className="t0-inset scroll-mt-36 space-y-1.5 p-3 text-xs text-[var(--text-secondary)]">
+                <h3 className="font-codex text-sm font-bold text-[var(--text-primary)]">
+                  <SpoilerRevealTitle safeText={unit.spoilerSafeName} realText={unit.name} />
+                </h3>
+                <p className="font-semibold text-[var(--accent-steel-strong)]">
+                  <SpoilerText text={unit.locations} />
+                </p>
+                <p><SpoilerText text={unit.role} /></p>
+                <p className="text-[var(--text-primary)]"><SpoilerText text={unit.tactics} /></p>
+              </article>
+            ))}
+          </div>
+        </section>
       )}
 
       <section className="t0-dossier space-y-3 border-l-[4px] border-l-[var(--accent-steel)] p-3.5 sm:p-4">

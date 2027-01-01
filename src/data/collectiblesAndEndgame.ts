@@ -33,7 +33,7 @@ export const LCIE_CRYSTALS: LcieCrystalEntry[] = [
     area: 'Aqvi (Rubrum)',
     chapterGate: 'Ch. 2+',
     acquisition:
-      "Complete Nazuna's letter sequence: speak with Nazuna and the child, collect the letter from the Dominion Tribune near the entrance, and return it to Nazuna.",
+      'Complete Nazuna’s letter quest: talk to the girl by the tree twice until the kids gather, talk to a nearby kid, then talk to Nazuna again. Follow her southwest and talk to her once more so the Dominion Tribune spawns near the entrance; speak to him and choose "Of course I know her!" for the Letter to Nazuna, then return it to Nazuna and choose "Yes".',
   },
   {
     id: 'crys-04',

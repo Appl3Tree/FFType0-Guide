@@ -81,7 +81,7 @@ export const BestiaryDossierBody = memo(function BestiaryDossierBody({
             <span>Breaksight / Killsight</span>
           </dt>
           <dd className="font-mono text-[11px] text-[var(--accent-crimson-strong)]">
-            {entry.sightWindow}
+            <SpoilerText text={entry.sightWindow} />
           </dd>
         </div>
         <div>
@@ -89,14 +89,18 @@ export const BestiaryDossierBody = memo(function BestiaryDossierBody({
             <Flame className="h-3.5 w-3.5 text-[var(--accent-brass-strong)]" aria-hidden="true" />
             <span>Damage Affinities</span>
           </dt>
-          <dd>{entry.affinities}</dd>
+          <dd>
+            <SpoilerText text={entry.affinities} />
+          </dd>
         </div>
         <div>
           <dt className="inline-flex items-center gap-1 font-semibold text-[var(--text-primary)]">
             <Shield className="h-3.5 w-3.5 text-[var(--accent-steel-strong)]" aria-hidden="true" />
             <span>Status Immunities</span>
           </dt>
-          <dd>{entry.statusImmunities}</dd>
+          <dd>
+            <SpoilerText text={entry.statusImmunities} />
+          </dd>
         </div>
         <div className="sm:col-span-2">
           <dt className="font-semibold text-[var(--text-primary)]">Drops &amp; Phantoma</dt>
